@@ -10712,6 +10712,26 @@ Durante el Sprint 1, el equipo implementó los tres productos en repositorios se
 
 *Figura: Contributors de la rama `main` del repositorio de la Landing Page al cierre del Sprint 1.*
 
+
+### 7.2.2. Sprint 2
+
+#### 7.2.2.1. Sprint Planning 2
+
+#### 7.2.2.2. Sprint Backlog 2
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
+
+
 ## 7.3. Validation Interviews
 
 Las entrevistas de validación comprueban si la solución propuesta responde al problema que las entrevistas de la sección 2.2 permitieron identificar. Se realizan con las mismas personas entrevistadas en esa sección (tres conductores y un administrador), cuyos datos generales se encuentran en la sección 2.2.2. A diferencia de las primeras entrevistas, que exploraron la situación actual sin mencionar Quadrapp, en estas el entrevistador recorre ante el entrevistado los artefactos de diseño de los capítulos V y VI (los wireframes y wireflows de las vistas del conductor y de administración de la aplicación móvil, y el mock-up y la versión implementada de la Landing Page) y luego le pregunta qué comprendió, qué le pareció útil y qué cambiaría.
