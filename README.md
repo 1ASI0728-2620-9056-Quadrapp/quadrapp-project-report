@@ -14,7 +14,7 @@
 | Profesor | Enrique Alejandro Valdivia Verde |
 | Startup | Integra Labs |
 | Producto | Quadrapp |
-| Mes y año | Noviembre, 2026 |
+| Mes y año | Diciembre, 2026 |
 
 **Integrantes**
 
@@ -85,6 +85,9 @@
 | 3.14 | 2026-11-14 | Sulca Sanchez, Piero Angel | Incorporación del Sprint Planning 1 (7.2.1.1) y de la evidencia de despliegue del Sprint 1 (7.2.1.7). |
 | 3.15 | 2026-11-15 | Sulca Sanchez, Piero Angel | Incorporación del Video About-the-Product (7.4) y actualización del avance de conclusiones con los resultados del tercer hito. |
 | 3.16 | 2026-11-15 | Sulca Sanchez, Piero Angel | Incorporación de la evidencia de colaboración del tercer hito en el Project Report Collaboration Insights. |
+| 3.17 | 2026-12-03 | Sulca Sanchez, Piero Angel | Unificación del contrato de la API REST en los capítulos III, IV y V: convenciones REST, una ruta por recurso y eliminación de endpoints duplicados o por pantalla, con sus diagramas. |
+| 3.18 | 2026-12-03 | Sulca Sanchez, Piero Angel | Incorporación del papel de las tecnologías emergentes y de la orquestación con n8n como mejora futura en el Design Purpose (4.1.1); alineación de los diagramas de contenedores y de despliegue, y de su texto en los capítulos IV y V, con la topología de producción (sin Redis, una réplica del backend, consola web en Vercel, Landing Page en Netlify y gateway en Python por MQTT); wireframe y mock-up de la Landing Page para Mobile Web Browser (6.3); e introducción del Applications Prototyping (6.5) con los criterios de interacción y su relación con el sistema de navegación. |
+| 3.19 | 2026-12-03 | Sulca Sanchez, Piero Angel | Incorporación del Sprint 2 (7.2.2): Sprint Planning 2, Sprint Backlog 2 con una tarea por bloque de trabajo (analítica y notificaciones, ingesta IoT por MQTT, contrato REST unificado, consola web de plataforma y modelo de predicción), y evidencias de desarrollo, pruebas, ejecución, documentación de servicios, despliegue y colaboración del equipo. Retención de las fotos de ocupación unificada en 8 semanas en el diagrama de base de datos de Occupancy. |
 
 # Project Report Collaboration Insights
 
@@ -309,13 +312,14 @@ El informe se elabora de forma colaborativa en el repositorio [https://github.co
     - [7.3.3. Evaluaciones según heurísticas](#733-evaluaciones-según-heurísticas)
   - [7.4. Video About-the-Product](#74-video-about-the-product)
 - [Conclusiones](#conclusiones)
-  - [Avance de conclusiones](#avance-de-conclusiones)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+    - [Recomendaciones](#recomendaciones)
   - [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
-  - [Tablero de diseño estratégico](#tablero-de-diseño-estratégico)
-  - [Enlaces a los artefactos](#enlaces-a-los-artefactos)
-  - [Videos de Exposiciones](#videos-de-exposiciones)
+  - [Anexo A. Tablero de diseño estratégico](#anexo-a-tablero-de-diseño-estratégico)
+  - [Anexo B. Enlaces a los artefactos](#anexo-b-enlaces-a-los-artefactos)
+  - [Anexo C. Videos de Exposiciones](#anexo-c-videos-de-exposiciones)
 
 ---
 
@@ -1897,15 +1901,15 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     cuando el administrador crea una nueva zona,<br>
     entonces la zona queda asociada a ese estacionamiento.<br><br>
     <strong>Escenario 2: Registrar espacio.</strong><br>
-    Dado que existe una zona configurada,<br>
-    cuando el administrador registra un espacio,<br>
-    entonces el espacio queda asociado a dicha zona.<br><br>
+    Dado que existe una zona configurada con al menos un nivel,<br>
+    cuando el administrador registra un espacio en uno de sus niveles,<br>
+    entonces el espacio queda asociado a dicho nivel.<br><br>
     <strong>Escenario 3: Espacio duplicado.</strong><br>
-    Dado que un espacio con la misma etiqueta ya existe dentro de la zona,<br>
+    Dado que un espacio con la misma etiqueta ya existe dentro del nivel,<br>
     cuando el administrador intenta registrarlo nuevamente,<br>
     entonces el sistema impide la duplicación.<br><br>
     <strong>Escenario 4: Publicación de la distribución.</strong><br>
-    Dado que el administrador terminó de configurar las zonas y los espacios,<br>
+    Dado que el administrador terminó de configurar las zonas, los niveles y los espacios,<br>
     cuando publica la distribución del estacionamiento,<br>
     entonces el sistema incrementa su versión y la deja disponible para las aplicaciones.
   </td>
@@ -2462,23 +2466,23 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
 
 <tr>
   <td><strong>TS02</strong></td>
-  <td>Composición de la vista principal de la aplicación móvil</td>
-  <td>Como Developer, quiero exponer un endpoint de composición para la aplicación móvil, para entregar en una sola carga la información que proviene de distintos módulos de Quadrapp.</td>
+  <td>Modelos de lectura de composición</td>
+  <td>Como Developer, quiero exponer modelos de lectura de composición nombrados según el recurso que resumen, para entregar en una sola carga a la vista de operación y a la consola web de plataforma la información que proviene de distintos módulos de Quadrapp.</td>
   <td>
-    <strong>Escenario 1: Composición de la vista principal.</strong><br>
-    Dado que el cliente móvil cuenta con un token de sesión vigente,<br>
-    cuando se envía GET /api/v1/mobile/home con un token válido, el identificador del estacionamiento y el tiempo estimado de llegada expresado en minutos,<br>
-    entonces la respuesta es 200 con el layout, la ocupación actual y la asesoría de llegada correspondiente a ese tiempo estimado, en una sola carga.<br><br>
+    <strong>Escenario 1: Composición de la vista de plataforma.</strong><br>
+    Dado que la solicitud presenta un token con el rol PLATFORM_ADMIN,<br>
+    cuando se envía GET /api/v1/platform/overview,<br>
+    entonces la respuesta es 200 con las instituciones, la ocupación global, la salud de los dispositivos y una fila por institución con sus estacionamientos, en una sola carga.<br><br>
     <strong>Escenario 2: Solicitud sin autenticación.</strong><br>
     Dado que la solicitud proviene de un cliente sin sesión válida,<br>
     cuando se envía una solicitud sin token o con un token inválido,<br>
     entonces la respuesta es 401 y la capa de seguridad del backend la rechaza antes de llegar a los módulos.<br><br>
-    <strong>Escenario 3: Modelo de predicción no disponible.</strong><br>
-    Dado que el modelo de predicción supera su tiempo límite de respuesta,<br>
-    cuando se compone la vista principal,<br>
+    <strong>Escenario 3: Módulo no disponible.</strong><br>
+    Dado que uno de los módulos consultados no responde dentro del tiempo límite,<br>
+    cuando se compone el modelo de lectura,<br>
     entonces la respuesta es 200 con los datos disponibles e indica qué información no pudo obtenerse.
   </td>
-  <td>EP01, EP02, EP03</td>
+  <td>EP01, EP02, EP04</td>
 </tr>
 
 <tr>
@@ -2492,7 +2496,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     entonces la respuesta es 201 y el registro se almacena únicamente en la base de datos del contexto de configuración.<br><br>
     <strong>Escenario 2: Lectura del estado de ocupación.</strong><br>
     Dado que el estacionamiento mantiene datos de ocupación vigentes,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/occupancy,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/occupancy,<br>
     entonces la respuesta es 200 con los datos provenientes del contexto de ocupación, sin consultar el modelo de escritura de otro contexto.<br><br>
     <strong>Escenario 3: Aislamiento por tenant.</strong><br>
     Dado que el token presentado pertenece a una institución distinta,<br>
@@ -2588,7 +2592,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Pronóstico disponible.</strong><br>
     Dado que el estacionamiento cuenta con un pronóstico vigente,<br>
-    cuando se envía GET /api/v1/forecasts?lotId={lotId}&horizon=30,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/forecasts?horizon=30,<br>
     entonces la respuesta es 200 con la ocupación esperada en porcentaje, el nivel de confianza y la versión del modelo utilizada.<br><br>
     <strong>Escenario 2: Horizonte no soportado.</strong><br>
     Dado que los horizontes admitidos son 15, 30, 45 y 60 minutos,<br>
@@ -2600,7 +2604,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     entonces la respuesta es 200 con el resultado de la heurística de respaldo y un nivel de confianza bajo.<br><br>
     <strong>Escenario 4: Tiempo hasta la próxima liberación.</strong><br>
     Dado que el estacionamiento se encuentra sin espacios libres,<br>
-    cuando se envía GET /api/v1/forecasts/{lotId}/next-availability,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/forecasts/next-availability,<br>
     entonces la respuesta es 200 con el rango de minutos estimado y su nivel de confianza, calculados a partir de la velocidad de salidas y del pronóstico vigente; si no existen salidas registradas en la ventana configurada, la respuesta indica que la estimación no está disponible.
   </td>
   <td>EP03</td>
@@ -2634,7 +2638,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Consulta del estado actual.</strong><br>
     Dado que el estacionamiento cuenta con un estado consolidado,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/occupancy,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/occupancy,<br>
     entonces la respuesta es 200 e incluye la marca de tiempo del último dato consolidado.<br><br>
     <strong>Escenario 2: Suscripción a cambios.</strong><br>
     Dado que el cliente se encuentra autenticado y el estacionamiento está disponible para consulta,<br>
@@ -2718,7 +2722,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Layout sin cambios.</strong><br>
     Dado que el dispositivo almacena una versión del layout del estacionamiento,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/layout indicando la versión almacenada en el dispositivo,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/layout indicando la versión almacenada en el dispositivo,<br>
     entonces la respuesta es 304 y la aplicación conserva la copia local.<br><br>
     <strong>Escenario 2: Layout actualizado.</strong><br>
     Dado que el administrador publicó una nueva distribución del estacionamiento,<br>
@@ -2760,11 +2764,11 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Alta de la institución.</strong><br>
     Dado que la solicitud presenta un token con el rol PLATFORM_ADMIN,<br>
-    cuando se envía POST /api/v1/iam/institutions con el nombre de la institución y sus dominios de correo,<br>
+    cuando se envía POST /api/v1/iam/institutions/onboardings con el nombre de la institución, sus dominios de correo y el correo de su primer administrador,<br>
     entonces la respuesta es 201 con la institución creada y la invitación emitida para su primer administrador.<br><br>
     <strong>Escenario 2: Solicitud sin el rol de plataforma.</strong><br>
     Dado que la solicitud presenta un token con otro rol,<br>
-    cuando se envía POST /api/v1/iam/institutions,<br>
+    cuando se envía POST /api/v1/iam/institutions/onboardings,<br>
     entonces la respuesta es 403 y no se crea ninguna institución.<br><br>
     <strong>Escenario 3: Dominio ya utilizado.</strong><br>
     Dado que un dominio de correo ya pertenece a otra institución,<br>
@@ -2802,15 +2806,15 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
 <tr>
   <td><strong>TS17</strong></td>
   <td>Composición de la vista de operación</td>
-  <td>Como Developer, quiero exponer un endpoint de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno.</td>
+  <td>Como Developer, quiero exponer un modelo de lectura de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno.</td>
   <td>
     <strong>Escenario 1: Composición del estado de operación.</strong><br>
     Dado que la solicitud presenta un token con rol de operación,<br>
-    cuando se envía GET /api/v1/console/overview con el identificador del estacionamiento,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/overview,<br>
     entonces la respuesta es 200 con la capacidad, los espacios libres, ocupados y desconocidos, el flujo del periodo y la saturación prevista.<br><br>
     <strong>Escenario 2: Rol sin acceso a la vista de operación.</strong><br>
     Dado que la solicitud presenta un token con rol de conductor,<br>
-    cuando se envía GET /api/v1/console/overview,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/overview,<br>
     entonces la respuesta es 403 y no se entrega información de operación.<br><br>
     <strong>Escenario 3: Modelo de predicción no disponible.</strong><br>
     Dado que el modelo de predicción no responde dentro del tiempo límite,<br>
@@ -2884,12 +2888,12 @@ La estimación utiliza la escala de Fibonacci de 1, 2, 3, 5 y 8 Story Points. El
 | 31 | TS14 | Reconciliación del conteo de accesos con la detección por espacio | Como Developer, quiero reconciliar periódicamente el conteo de entradas y salidas con los estados reportados por los sensores de espacio, para mantener coherente la ocupación del estacionamiento y la velocidad de flujo. | 5 |
 | 32 | US35 | Registrar el calendario académico y los eventos del campus | Como administrador de estacionamientos, quiero registrar el calendario académico y los eventos del campus para que las predicciones consideren los días de mayor demanda. | 3 |
 | 33 | US29 | Monitorear la operación del estacionamiento desde la aplicación móvil | Como operador del estacionamiento, quiero monitorear el estado actual del estacionamiento durante mi turno para anticipar la saturación y coordinar el flujo en los accesos. | 5 |
-| 34 | TS17 | Composición de la vista de operación | Como Developer, quiero exponer un endpoint de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno. | 5 |
+| 34 | TS17 | Composición de la vista de operación | Como Developer, quiero exponer un modelo de lectura de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno. | 5 |
 | 35 | US01 | Iniciar sesión con un correo autorizado | Como usuario autorizado por una institución, quiero iniciar sesión con mi correo verificado y un código de un solo uso para acceder a Quadrapp según el rol que me corresponde. | 5 |
 | 36 | US02 | Cerrar sesión | Como usuario autenticado, quiero cerrar mi sesión para evitar que otra persona pueda acceder a mi cuenta desde el dispositivo. | 1 |
 | 37 | US03 | Gestionar sesión expirada | Como usuario autenticado, quiero que el sistema controle la expiración de mi sesión para mantener protegido mi acceso a Quadrapp. | 2 |
 | 38 | TS01 | Configuración de autenticación y gestión de sesiones | Como Developer, quiero configurar el mecanismo de autenticación y gestión de sesiones de Quadrapp, para garantizar que los usuarios puedan acceder al sistema de forma segura y que las sesiones puedan validarse y finalizarse correctamente. | 5 |
-| 39 | TS02 | Composición de la vista principal de la aplicación móvil | Como Developer, quiero exponer un endpoint de composición para la aplicación móvil, para entregar en una sola carga la información que proviene de distintos módulos de Quadrapp. | 8 |
+| 39 | TS02 | Modelos de lectura de composición | Como Developer, quiero exponer modelos de lectura de composición nombrados según el recurso que resumen, para entregar en una sola carga a la vista de operación y a la consola web de plataforma la información que proviene de distintos módulos de Quadrapp. | 8 |
 | 40 | TS03 | Configuración de persistencia y aislamiento de datos por contexto | Como Developer, quiero configurar la persistencia de datos de cada bounded context de Quadrapp, para mantener separados los datos de cada contexto según sus responsabilidades. | 8 |
 | 41 | US30 | Gestionar los dominios de correo habilitados | Como administrador de estacionamientos, quiero gestionar los dominios de correo institucional habilitados para mi universidad para controlar quién puede registrarse en Quadrapp. | 3 |
 | 42 | US31 | Invitar administradores y operadores | Como administrador de estacionamientos, quiero invitar a otros administradores y a los operadores de mi institución para que accedan a la vista de administración de la aplicación móvil con el rol que les corresponde. | 3 |
@@ -2933,6 +2937,27 @@ El diseño también debe respetar el contexto del negocio. El estacionamiento es
 
 Las decisiones de esta sección orientan el diseño estratégico con Domain-Driven Design (4.2) y las vistas de arquitectura (4.3). Se priorizan los atributos de calidad que más afectan la confianza del conductor en la información: precisión de la asesoría, frescura de los datos de ocupación, tolerancia a fallas de conectividad, desempeño en horas pico y confiabilidad de los datos de los sensores.
 
+#### Papel de las tecnologías emergentes
+
+Quadrapp integra IoT, mensajería MQTT y aprendizaje automático para pasar de informar cuántos espacios hay libres a anticipar si habrá espacio cuando el conductor llegue. Cada tecnología aporta en un punto distinto de la cadena:
+
+- **Sensores IoT en el borde.** Los nodos ESP32, con sensores de cochera en cada espacio y sensores de paso en los accesos, miden la ocupación sin cámaras ni identificación de vehículos. El gateway del campus, un servicio en Python, aplica en el borde las reglas que no conviene enviar a la nube: autentica cada nodo, convierte la distancia medida en el estado del espacio, suprime las lecturas repetidas y guarda cada lectura en disco antes de enviarla, de modo que una caída de la conexión no pierde datos (QAS-03, DD-02).
+- **MQTT.** Es un protocolo ligero de publicación y suscripción, adecuado para dispositivos con pocos recursos y redes inestables. El gateway publica con QoS 1 en el broker de la nube y el backend consume como suscriptor, por lo que los dispositivos y el backend no dependen uno del otro y el campus no necesita abrir puertos de entrada (CON-05).
+- **Ocupación en tiempo casi real.** Las detecciones confirmadas actualizan el read model de disponibilidad y se entregan por WebSocket a las vistas del conductor y de operación en 5 s o menos desde la confirmación (QAS-02, DD-04). Esta ocupación actual es, a la vez, la información que consulta el conductor y el insumo de la predicción.
+- **Predicción con aprendizaje automático.** Un modelo de gradient boosting por horizonte, entrenado en Python con el historial de ocupación, la velocidad de flujo, el calendario académico y los eventos del campus, se exporta a ONNX y se ejecuta dentro del backend con ONNX Runtime (DD-05, DD-10). Con sus pronósticos a 15, 30, 45 y 60 minutos, la asesoría de llegada estima la probabilidad de encontrar espacio para el tiempo estimado de llegada del conductor. Si no hay un modelo cargado o el historial es insuficiente, se aplica una heurística estadística de respaldo por franja horaria y se informa una confianza baja.
+
+La incorporación de inteligencia artificial se justifica si, frente a una regla fija, como alertar cuando los espacios libres bajan de un umbral o repetir la ocupación promedio de la misma franja horaria, permite anticipar la saturación con 15 a 60 minutos de margen y acertar más en la disponibilidad que el conductor encontrará al llegar. Una regla fija solo reacciona cuando el estacionamiento ya está lleno o ignora los días de exámenes y los eventos del campus; el modelo incorpora esas variables y se reentrena a medida que crece el historial. Por eso su aporte se verifica con datos: la meta de QAS-01 es acertar al menos el 80 % de las categorías de disponibilidad frente a la ocupación observada, y Analytics mide el error absoluto medio y el porcentaje de aciertos de cada versión del modelo (US34). Si el modelo no supera a la heurística de respaldo, el sistema puede seguir operando con ella sin cambiar la asesoría ni las aplicaciones.
+
+#### Orquestación de flujos con n8n
+
+n8n es una plataforma de automatización de flujos de trabajo que conecta servicios mediante nodos configurables, como webhooks, llamadas HTTP, condiciones y envíos de correo o de notificaciones. En Quadrapp se podría usar para orquestar las acciones que siguen a los eventos de ocupación, de predicción y de salud de los dispositivos, sin incorporar esa lógica de coordinación en el backend:
+
+- **Alertas de disponibilidad.** Cuando Occupancy publica `LowAvailabilityStarted` o Prediction & Advisory publica `SaturationPredicted`, el backend enviaría el evento a un webhook de n8n. El flujo consultaría en la API de Quadrapp las reglas de alerta del estacionamiento y las suscripciones de cada franja horaria, evaluaría si corresponde avisar y enviaría la alerta push a los conductores mediante Firebase Cloud Messaging y un resumen por correo a los administradores de la institución.
+- **Incidencias de los dispositivos.** Cuando Parking Sensing detecta que un sensor o un gateway dejó de reportar (`DeviceFaultDetected` o `IngestionInterrupted`), n8n abriría la incidencia del dispositivo, notificaría al operador de turno con el estacionamiento, la zona y el sensor afectados, y cerraría la incidencia cuando llegue `SensorCommunicationRestored`.
+- **Registro de las acciones.** Cada ejecución del flujo dejaría registrado el evento recibido, la regla evaluada, los destinatarios y el resultado del envío, de modo que los administradores puedan revisar qué alertas se enviaron y por qué.
+
+Su uso se justifica porque las reglas de notificación y de escalamiento cambian con cada institución, como los canales, los horarios del personal o a quién avisar si un sensor sigue sin reportar después de cierto tiempo. Con n8n, esos flujos se ajustarían de forma visual y sin desplegar una nueva versión del backend, mientras que las reglas de dominio que exigen consistencia, como la detección de ocupación, la idempotencia de las lecturas y la generación de pronósticos, seguirían en los módulos de Quadrapp. A cambio, n8n agregaría un componente más que operar y asegurar, y los envíos dependerían de su disponibilidad. Por ello, el uso de n8n se considera una mejora futura del proyecto, por lo que no forma parte de la solución actual: hoy estas acciones las resuelve el módulo Notifications, a partir de los eventos de dominio de los demás módulos.
+
 
 ### 4.1.2. Attribute-Driven Design Inputs
 
@@ -2973,9 +2998,9 @@ Se identificaron ocho escenarios de atributos de calidad en primera instancia, a
 | QAS-01 | Correctness (precisión de la asesoría) | Conductor de la comunidad educativa | Solicita la asesoría de llegada enviando su tiempo estimado de llegada en minutos | Servicio de asesoría de llegada y servicio de predicción | Operación normal, en horario académico, con historial suficiente | Selecciona el pronóstico del horizonte correspondiente al tiempo estimado, calcula la probabilidad de encontrar espacio y la categoría (HIGH, LIMITED o LOW) e informa el nivel de confianza. Si el historial es insuficiente, usa la heurística de respaldo e informa confianza baja | Al menos 80 % de aciertos en la categoría de disponibilidad frente a la ocupación observada a la hora de llegada, evaluado semanalmente. El error absoluto medio se reporta en puntos porcentuales |
 | QAS-02 | Performance (frescura de la ocupación) | Sensor de un espacio | El espacio cambia de estado y el cambio se mantiene durante el tiempo mínimo configurado | Gateway del campus, broker MQTT, Parking Sensing y Occupancy | Operación normal, con conexión a la nube | El gateway publica la lectura en el broker. Parking Sensing la valida y confirma la detección; Occupancy actualiza el estado del espacio y lo propaga al read model y a los clientes suscritos | Cambio visible en la aplicación móvil, en las vistas del conductor y de operación, en 5 s o menos (percentil 95) desde la confirmación; publicación del gateway al broker en 1 s o menos |
 | QAS-03 | Availability (tolerancia a pérdida de conectividad) | Red del campus o proveedor de conectividad | Se pierde la conexión entre el gateway y el broker | Gateway IoT | Horario académico, incluyendo hora pico | El gateway sigue recibiendo lecturas, las almacena en su búfer local y las reenvía al restablecerse la conexión. Parking Sensing descarta duplicados y eventos fuera de orden. Mientras dure la caída, los clientes muestran el último estado con su antigüedad | 0 % de eventos perdidos; reenvío completo en 5 min o menos tras la reconexión; 100 % de las consultas durante la caída informan la antigüedad del dato |
-| QAS-04 | Performance y Scalability | Conductores de la comunidad educativa | Pico de consultas de disponibilidad y asesoría al inicio o término de clases | Endpoint de composición de la aplicación móvil y read model de ocupación | Hora pico | El endpoint de composición entrega en una sola respuesta el layout, la ocupación y la asesoría desde el read model en caché, y el backend escala horizontalmente con réplicas sin estado | Hasta 500 consultas concurrentes con tiempo de respuesta de 2 s o menos (percentil 95) y tasa de error menor a 1 % |
+| QAS-04 | Performance y Scalability | Conductores de la comunidad educativa | Pico de consultas de disponibilidad y asesoría al inicio o término de clases | Endpoints de consulta de la aplicación móvil (layout, ocupación y asesoría) y read model de ocupación | Hora pico | La aplicación obtiene el layout, la ocupación y la asesoría con consultas en paralelo; la ocupación sale del read model en caché y el layout se revalida con `ETag`, y el backend escala horizontalmente con réplicas sin estado | Hasta 500 consultas concurrentes con tiempo de respuesta de 2 s o menos (percentil 95) y tasa de error menor a 1 % |
 | QAS-05 | Reliability (calidad de los datos de sensores) | Sensor de un espacio | Deja de reportar dentro de su intervalo esperado o informa batería por debajo del umbral | Parking Sensing (salud de dispositivos) y Occupancy | Operación normal | El espacio pasa a UNKNOWN y se excluye del conteo de disponibles. Se registra la incidencia, el dispositivo queda marcado para mantenimiento y la confianza del pronóstico se reduce. El espacio se recupera tras una detección estable | Transición a UNKNOWN en 1 min o menos tras vencer el intervalo; 100 % de los espacios UNKNOWN excluidos del conteo; disponibilidad de datos de ocupación de 95 % o más |
-| QAS-06 | Resilience (degradación controlada) | Proveedor externo (correo, mensajería push) o modelo de predicción | El proveedor no responde dentro del tiempo límite, o el modelo falla o no está cargado | Endpoints de composición de las vistas del conductor y de operación de la aplicación móvil, y módulo de notificaciones | Operación normal | Se abre el circuit breaker de la integración afectada; si falla el modelo, el pronóstico se genera con la heurística de respaldo y confianza baja. El endpoint de composición responde con los datos disponibles e indica qué información no pudo obtenerse. La falla del proveedor de notificaciones no bloquea la actualización de ocupación | 100 % de las solicitudes respondidas en 3 s o menos, sin error visible al usuario; 0 impacto en la frescura de QAS-02 |
+| QAS-06 | Resilience (degradación controlada) | Proveedor externo (correo, mensajería push) o modelo de predicción | El proveedor no responde dentro del tiempo límite, o el modelo falla o no está cargado | Endpoints de pronóstico y asesoría, modelos de lectura de composición de la vista de operación y de la consola de plataforma, y módulo de notificaciones | Operación normal | Se abre el circuit breaker de la integración afectada; si falla el modelo, el pronóstico se genera con la heurística de respaldo y confianza baja. Los modelos de lectura de composición responden con los datos disponibles e indican qué información no pudo obtenerse. La falla del proveedor de notificaciones no bloquea la actualización de ocupación | 100 % de las solicitudes respondidas en 3 s o menos, sin error visible al usuario; 0 impacto en la frescura de QAS-02 |
 | QAS-07 | Security | Usuario sin sesión, con rol insuficiente o de otra institución | Solicita un recurso protegido o excede las solicitudes de código de acceso | Capa de seguridad del backend (Spring Security) y módulo IAM | Operación normal | Rechaza la solicitud sin token (401), con rol o institución que no corresponde (403) o por exceso de solicitudes (429), y registra el intento en auditoría | 100 % de los accesos no autorizados rechazados; registro en 1 s o menos; 100 % de las comunicaciones cifradas con TLS |
 | QAS-08 | Modifiability (multi-institución) | Equipo de Integra Labs | Da de alta una nueva universidad con sus dominios de correo y su primer administrador | Proceso de aprovisionamiento de instituciones | Operación normal con instituciones ya activas | Crea la institución, registra sus dominios y emite la invitación de su primer administrador. La institución configura sus estacionamientos, zonas y sensores sin afectar a las demás | Alta en 1 día hábil o menos, sin cambios de código ni interrupción del servicio; aislamiento de datos del 100 % |
 
@@ -3063,7 +3088,7 @@ Las decisiones de diseño se tomaron en nueve iteraciones (la quinta se dividió
 | Microservicios por Bounded Context con API Gateway y un BFF por cliente | Escala y despliega cada contexto de forma independiente. | Siete servicios, siete bases de datos, gateway, BFF y bus de mensajería que operar; consistencia eventual y observabilidad distribuida; costo de infraestructura que excede el alcance del proyecto. |
 | Serverless (FaaS) | Escalado automático y pago por uso. | Los arranques en frío afectan la latencia; poco adecuado para consumidores de mensajería persistentes; dependencia del proveedor. |
 
-**Decisión:** monolito modular en Spring Boot con un módulo por Bounded Context: IAM, Parking Configuration, Parking Sensing, Occupancy, Prediction & Advisory, Analytics y Notifications. Cada módulo expone una fachada (Open Host Service) para las consultas de otros módulos y publica sus eventos de dominio como eventos de aplicación de Spring, que los módulos interesados consumen en el mismo proceso. Los límites entre módulos se declaran y verifican con Spring Modulith: una prueba con `ApplicationModules.verify()` falla si un módulo usa clases internas de otro. Los módulos consumen los eventos con `@ApplicationModuleListener` y el registro de publicación de eventos en JDBC, que guarda cada evento en la misma transacción que lo origina y vuelve a publicar los pendientes al reiniciar (outbox transaccional). Así, una caída entre la confirmación de la transacción y la entrega del evento no lo pierde (QAS-03). La persistencia es una base de datos PostgreSQL con un esquema por módulo y sin claves foráneas entre esquemas (CON-02). Cada módulo versiona su esquema con sus propias migraciones de Flyway, y Hibernate solo valida el mapeo contra el esquema migrado. Un módulo de composición expone los endpoints que agregan información para las vistas del conductor y de operación de la aplicación móvil. La carga de QAS-04 se atiende con réplicas sin estado del backend y con el read model en caché (iteración 4), sin necesidad de escalar cada contexto por separado. Como hay varias réplicas, cada proceso programado se ejecuta en una sola réplica a la vez, con un bloqueo en la base de datos (ShedLock).
+**Decisión:** monolito modular en Spring Boot con un módulo por Bounded Context: IAM, Parking Configuration, Parking Sensing, Occupancy, Prediction & Advisory, Analytics y Notifications. Cada módulo expone una fachada (Open Host Service) para las consultas de otros módulos y publica sus eventos de dominio como eventos de aplicación de Spring, que los módulos interesados consumen en el mismo proceso. Los límites entre módulos se declaran y verifican con Spring Modulith: una prueba con `ApplicationModules.verify()` falla si un módulo usa clases internas de otro. Los módulos consumen los eventos con `@ApplicationModuleListener` y el registro de publicación de eventos en JDBC, que guarda cada evento en la misma transacción que lo origina y vuelve a publicar los pendientes al reiniciar (outbox transaccional). Así, una caída entre la confirmación de la transacción y la entrega del evento no lo pierde (QAS-03). La persistencia es una base de datos PostgreSQL con un esquema por módulo y sin claves foráneas entre esquemas (CON-02). Cada módulo versiona su esquema con sus propias migraciones de Flyway, y Hibernate solo valida el mapeo contra el esquema migrado. Un módulo de composición expone los endpoints que agregan información para las vistas del conductor y de operación de la aplicación móvil. Como el backend no guarda estado de sesión, la carga de QAS-04 se atiende agregando réplicas del mismo contenedor y con el read model de la iteración 4, sin necesidad de escalar cada contexto por separado; el prototipo en producción ejecuta una sola réplica (iteración 9). Para que agregar réplicas no exija cambios, cada proceso programado se ejecuta en una sola réplica a la vez, con un bloqueo en la base de datos (ShedLock).
 
 **Iteración 2: Ingesta IoT y resiliencia de conectividad** (Drivers: CON-05, FD-02, QAD-02, QAD-03)
 
@@ -3075,10 +3100,10 @@ Las decisiones de diseño se tomaron en nueve iteraciones (la quinta se dividió
 
 **Decisión:** gateway en el campus que publica, mediante una conexión saliente cifrada, en un broker MQTT en la nube con QoS 1, nivel que establece una entrega de al menos una vez (OASIS, 2019), con búfer local y reenvío al reconectar. El campus no expone puertos de entrada. El monitoreo del intervalo de reporte de cada sensor detecta las fallas. La solución se concreta así:
 
-- **Nodos de sensado:** microcontroladores ESP32 con firmware propio en C++ (CON-15), que publican en el gateway por la red Wi-Fi local. Sincronizan la hora por NTP con el gateway y no publican mientras no tengan una hora válida, porque el orden de las lecturas depende de ella. Cada nodo tiene su propia credencial en el broker del gateway, o los sensores usan una red aislada.
-- **Gateway:** Eclipse Mosquitto en modo bridge, con sesión persistente y cola en disco. Retiene hasta 24 horas de lecturas sin conexión, un plazo menor que la retención de identificadores de Parking Sensing, de modo que ningún reenvío tardío se procese dos veces.
+- **Nodos de sensado:** microcontroladores ESP32 con firmware propio en C++ (CON-15), que envían cada medición al gateway por HTTP en la red Wi-Fi local, con una clave por nodo que el gateway valida contra su registro local. El gateway marca la hora de cada lectura en UTC, estrictamente creciente por sensor, porque el orden de las lecturas depende de ella.
+- **Gateway:** un servicio en Python (Flask) que convierte la distancia medida en el estado del espacio, guarda cada lectura en una bandeja de salida en SQLite antes de cualquier envío y la publica en el broker en orden; mientras no hay conexión, reintenta con una espera creciente y conserva las lecturas pendientes hasta entregarlas (Store-and-Forward).
 - **Broker en la nube:** Eclipse Mosquitto con persistencia en disco de cada cambio, un límite de cola dimensionado para una caída del backend en hora pico y reinicio automático. Cada gateway recibe una credencial al registrarse, con permiso para publicar solo bajo el prefijo de su institución y de su gateway; la credencial del backend solo puede suscribirse.
-- **Consumo:** las réplicas del backend comparten una suscripción de MQTT 5 (`$share`), de modo que el broker entrega cada lectura a una sola réplica. Si el backend pierde la conexión con el broker, o ningún gateway reporta, se suspende la detección de sensores vencidos y se emite una sola alerta de infraestructura, en lugar de marcar todos los espacios como desconocidos.
+- **Consumo:** el backend consume las lecturas con una suscripción compartida de MQTT 5 (`$share`), de modo que, cuando se agreguen réplicas, el broker entregue cada lectura a una sola de ellas. Si el backend pierde la conexión con el broker, o ningún gateway reporta, se suspende la detección de sensores vencidos y se emite una sola alerta de infraestructura, en lugar de marcar todos los espacios como desconocidos.
 
 Este diseño protege los datos, pero no la disponibilidad: si el broker cae, no se pierde ninguna lectura, pero la app deja de actualizarse hasta que el broker se recupera. Mosquitto no ofrece clúster, por lo que el prototipo se limita al reinicio automático, con una meta de recuperación de un minuto. Un despliegue comercial usaría un broker en clúster (por ejemplo, EMQX), nodos con magnetómetro y radio LoRaWAN de bajo consumo, y un servidor de red como ChirpStack, que también publica por MQTT y solo requeriría un nuevo traductor en la capa anticorrupción de Parking Sensing.
 
@@ -3100,7 +3125,7 @@ Este diseño protege los datos, pero no la disponibilidad: si el broker cae, no 
 | Consulta directa a la base de datos transaccional | Simple; siempre consistente. | La carga de lectura en hora pico degrada el desempeño. |
 | Materialización batch periódica | Bajo costo de cómputo. | Datos desactualizados; no cumple la frescura de QAS-02. |
 
-**Decisión:** CQRS con read model en caché alimentado por eventos de dominio, suscripción autenticada mediante WebSocket (STOMP) a los cambios de cada estacionamiento, tanto en la vista del conductor como en la de operación de la aplicación móvil, y almacenamiento local en la app del layout con su versión. El mismo canal avisa cuando hay pronósticos nuevos, para que la asesoría de llegada se actualice sin intervención del conductor. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo.
+**Decisión:** CQRS con read model en caché alimentado por eventos de dominio, suscripción autenticada mediante WebSocket (STOMP) a los cambios de cada estacionamiento, tanto en la vista del conductor como en la de operación de la aplicación móvil, y almacenamiento local en la app del layout con su versión. El mismo canal avisa cuando hay pronósticos nuevos, para que la asesoría de llegada se actualice sin intervención del conductor. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo. En el prototipo, el read model es la disponibilidad por estacionamiento y zona guardada en el esquema `occupancy` de PostgreSQL; un almacén en memoria como Redis solo se justifica cuando el backend opere con varias réplicas y la carga de lectura de QAS-04 lo exija.
 
 **Iteración 5a: Predicción de disponibilidad** (Drivers: FD-04, FD-07, FD-09, FD-10, QAD-01)
 
@@ -3170,14 +3195,14 @@ Este diseño protege los datos, pero no la disponibilidad: si el broker cae, no 
 | Plataforma de contenedores gestionada, con base de datos y caché gestionadas | Menos operación y alta disponibilidad a cargo del proveedor. | No todas aceptan TCP ni disco persistente para el broker; el costo excede el crédito disponible. |
 | Clúster de Kubernetes | Escalado y recuperación automáticos. | Complejidad y costo desproporcionados para el alcance. |
 
-**Decisión:** una instancia EC2 de AWS con Docker Compose, que ejecuta el proxy de entrada Caddy (HTTPS y balanceo entre réplicas), dos réplicas del backend, Mosquitto, PostgreSQL y Redis, con volúmenes en disco y una copia diaria de la base de datos en S3. La landing page y la consola web de plataforma se publican como sitios estáticos en S3 con CloudFront. GitHub Actions construye las imágenes, las publica en GitHub Container Registry y actualiza la instancia. Para demostrar QAS-02, el backend registra con Micrometer la latencia de cada tramo (hora del sensor, recepción, guardado y envío por WebSocket), y el broker se supervisa con sus métricas `$SYS`. En un despliegue comercial, la base de datos y la caché serían servicios gestionados y el backend correría en varias máquinas.
+**Decisión:** una instancia EC2 de AWS con Docker Compose, que ejecuta el proxy de entrada Caddy (HTTPS con certificados de Let's Encrypt), una instancia del backend, Mosquitto y PostgreSQL, con volúmenes en disco y copias de seguridad de la base de datos en S3. La landing page se publica como sitio estático en Netlify y la consola web de plataforma, en Vercel. GitHub Actions construye las imágenes, las publica en GitHub Container Registry y actualiza la instancia. Para demostrar QAS-02, el backend registra con Micrometer la latencia de cada tramo (hora del sensor, recepción, guardado y envío por WebSocket), y el broker se supervisa con sus métricas `$SYS`. En un despliegue comercial, la base de datos sería un servicio gestionado, el read model pasaría a un almacén en memoria y el backend correría en varias réplicas y máquinas.
 
 **Resumen de decisiones adoptadas**
 
 | ID | Decisión | Drivers atendidos |
 | --- | --- | --- |
 | DD-01 | Monolito modular con Spring Modulith, un esquema y migraciones de Flyway por Bounded Context, y outbox transaccional de eventos | CON-01, CON-02, QAD-03, QAD-04, FD-06 |
-| DD-02 | Nodos ESP32, gateway Mosquitto con Store-and-Forward y broker MQTT con QoS 1 y suscripción compartida | CON-05, CON-15, FD-02, QAD-02, QAD-03 |
+| DD-02 | Nodos ESP32, gateway de borde en Python con Store-and-Forward y broker MQTT con QoS 1 y suscripción compartida | CON-05, CON-15, FD-02, QAD-02, QAD-03 |
 | DD-03 | Procesamiento idempotente con tiempo mínimo de detección, estado UNKNOWN y reconciliación | FD-02, FD-03, FD-07, QAD-03, QAD-05 |
 | DD-04 | CQRS con read model en caché, suscripción en tiempo real para las vistas del conductor y de operación, y caché local en la app | FD-02, QAD-02, QAD-04 |
 | DD-05 | Modelo de gradient boosting por horizonte de 15 a 60 minutos, con heurística de respaldo por franja horaria | FD-04, FD-07, FD-09, FD-10, QAD-01 |
@@ -3251,8 +3276,8 @@ Al finalizar el Quality Attribute Workshop, las decisiones principales fueron: r
 | Stimulus | Pico de consultas de disponibilidad y asesoría al inicio o término de clases. |
 | Scenario Components: Stimulus Source | Conductores de la comunidad educativa. |
 | Scenario Components: Environment | Hora pico de operación. |
-| Scenario Components: Artifact (if Known) | Endpoint de composición de la aplicación móvil y read model de ocupación. |
-| Scenario Components: Response | El endpoint de composición entrega en una sola respuesta el layout, la ocupación y la asesoría desde el read model en caché, sin consultar el modelo de escritura. Como el backend no guarda estado de sesión, escala horizontalmente agregando réplicas. |
+| Scenario Components: Artifact (if Known) | Endpoints de consulta de la aplicación móvil (layout, ocupación y asesoría) y read model de ocupación. |
+| Scenario Components: Response | La aplicación obtiene el layout, la ocupación y la asesoría con consultas en paralelo: la ocupación sale del read model en caché, sin consultar el modelo de escritura, y el layout se revalida con `ETag`. Como el backend no guarda estado de sesión, escala horizontalmente agregando réplicas. |
 | Scenario Components: Response Measure | Hasta 500 consultas concurrentes con tiempo de respuesta de 2 s o menos (percentil 95) y tasa de error menor a 1 %. |
 | Questions | ¿Cuántos conductores activos tendrá el campus piloto? El valor de 500 es un supuesto por validar. |
 | Issues | Los picos coinciden con el inicio de clases. Costo de infraestructura para escalar en hora pico. |
@@ -3283,8 +3308,8 @@ Al finalizar el Quality Attribute Workshop, las decisiones principales fueron: r
 | Stimulus | El servicio de correo o el proveedor de mensajería push no responden dentro del tiempo límite, o el modelo de predicción falla o no está cargado. |
 | Scenario Components: Stimulus Source | Modelo de predicción o proveedor externo. |
 | Scenario Components: Environment | Operación normal. |
-| Scenario Components: Artifact (if Known) | Endpoints de composición de las vistas del conductor y de operación de la aplicación móvil, y módulo de notificaciones. |
-| Scenario Components: Response | Se abre el circuit breaker de la integración afectada; si falla el modelo, el pronóstico se genera con la heurística de respaldo y confianza baja. El endpoint de composición responde con los datos disponibles e indica cuál no pudo obtenerse. La falla del proveedor de notificaciones no bloquea la actualización de ocupación, y los tokens de dispositivo rechazados se marcan como inválidos. |
+| Scenario Components: Artifact (if Known) | Endpoints de pronóstico y asesoría, modelos de lectura de composición de la vista de operación y de la consola de plataforma, y módulo de notificaciones. |
+| Scenario Components: Response | Se abre el circuit breaker de la integración afectada; si falla el modelo, el pronóstico se genera con la heurística de respaldo y confianza baja. Los modelos de lectura de composición responden con los datos disponibles e indican cuál no pudo obtenerse. La falla del proveedor de notificaciones no bloquea la actualización de ocupación, y los tokens de dispositivo rechazados se marcan como inválidos. |
 | Scenario Components: Response Measure | 100 % de las solicitudes respondidas en 3 s o menos, sin error visible al usuario; 0 impacto en la frescura definida en QAS-02. |
 | Questions | ¿Qué cuotas tienen el servicio de correo y Firebase Cloud Messaging? ¿Qué umbrales abren el circuit breaker? |
 | Issues | Dependencia de terceros para entregar el código de acceso. Retraso en las alertas cuando el proveedor de mensajería falla. |
@@ -3833,8 +3858,8 @@ El Container Diagram descompone Quadrapp en los contenedores que lo conforman, d
 
 - **Clientes:** la Landing Page (HTML5, CSS3 y JavaScript generados con Astro como sitio estático), la aplicación móvil (Flutter), con la vista del conductor y la vista de administración de cada universidad, y la consola web de plataforma (Vue con Vuetify, la biblioteca de Material Design para Vue), con la que el equipo de Integra Labs da de alta las instituciones.
 - **Quadrapp Backend:** un único contenedor Spring Boot con un módulo por bounded context (IAM, Parking Configuration, Parking Sensing, Occupancy, Prediction & Advisory, Analytics y Notifications). La seguridad la aplica Spring Security en el propio backend (DD-08) y un módulo de composición entrega las respuestas agregadas para las vistas del conductor y de operación de la app. La app recibe los cambios en tiempo real mediante WebSocket (STOMP). Los límites entre módulos se verifican con Spring Modulith y cada módulo migra su esquema con Flyway (DD-01).
-- **Ingesta IoT:** el firmware de los nodos de sensado (C++ sobre ESP32, CON-15) publica las lecturas en el gateway del campus por la red Wi-Fi local. El gateway, un Mosquitto en modo bridge, las reenvía al broker MQTT de la nube por una conexión saliente cifrada con QoS 1 y retiene hasta 24 horas de lecturas en una cola en disco mientras no hay conexión (Store-and-Forward). El campus no expone puertos de entrada. Las réplicas del backend comparten una suscripción al broker, de modo que el módulo Parking Sensing recibe cada lectura en una sola réplica (DD-02).
-- **Persistencia:** una base de datos PostgreSQL con un esquema por módulo y sin claves foráneas entre esquemas (CON-02), y Redis para el read model de disponibilidad (iteración 4 del ADD).
+- **Ingesta IoT:** el firmware de los nodos de sensado (C++ sobre ESP32, CON-15) envía cada medición al gateway del campus por HTTP en la red Wi-Fi local. El gateway, un servicio en Python, autentica el nodo, convierte la medición en el estado del espacio, guarda la lectura en una bandeja de salida en SQLite y la publica en el broker MQTT de la nube (Eclipse Mosquitto) por una conexión saliente cifrada con QoS 1; mientras no hay conexión, conserva las lecturas pendientes y las reenvía en orden (Store-and-Forward). El campus no expone puertos de entrada. El backend recibe las lecturas en el módulo Parking Sensing mediante una suscripción compartida, que permite agregar réplicas sin procesar dos veces una lectura (DD-02).
+- **Persistencia:** una base de datos PostgreSQL con un esquema por módulo y sin claves foráneas entre esquemas (CON-02). El read model de disponibilidad de la iteración 4 del ADD se guarda en el esquema `occupancy` de la misma base de datos.
 - **Entrenamiento del modelo:** un trabajo programado en Python que entrena un modelo por horizonte con scikit-learn y lo exporta a ONNX con su versión. No es un servicio web: Prediction & Advisory ejecuta el modelo dentro del backend con ONNX Runtime y, si no hay un modelo cargado, aplica la heurística de respaldo (DD-05 y DD-10). Así, el único servicio web de Quadrapp es el backend en Spring Boot (CON-12).
 - **Servicios externos:** el servicio de correo (Brevo, por SMTP) para los códigos de acceso y las invitaciones, Firebase Cloud Messaging para las alertas push de la app, a conductores y al personal del estacionamiento, y OpenRouteService, que solo consulta la app.
 
@@ -3846,11 +3871,12 @@ Dentro del backend, los módulos se comunican de dos formas, según las relacion
 
 El Deployment Diagram representa dónde se ejecuta cada contenedor en producción:
 
-- **Dispositivos de los usuarios:** la aplicación móvil se ejecuta en el teléfono del conductor y del administrador (Android o iOS), y la consola web de plataforma, en el navegador del equipo de Integra Labs.
-- **Campus universitario:** el firmware se ejecuta en los nodos ESP32 y el gateway en un equipo de borde con Linux, ambos en la red local, que solo abre conexiones salientes hacia el broker MQTT de la nube.
-- **Amazon Web Services:** la Landing Page y los archivos de la consola web de plataforma se publican en S3 con CloudFront. Una instancia EC2 ejecuta con Docker Compose el proxy de entrada Caddy, dos réplicas sin estado del backend (QAS-04), el trabajo de entrenamiento del modelo, Mosquitto, PostgreSQL y Redis, con volúmenes en disco y una copia diaria de la base de datos en S3. GitHub Actions publica las imágenes y actualiza la instancia (DD-11).
+- **Dispositivos de los usuarios:** la aplicación móvil se ejecuta en el teléfono del conductor y del administrador (Android o iOS).
+- **Hosting de los sitios web:** la Landing Page se publica como sitio estático en Netlify y la consola web de plataforma, en Vercel; ambas se ejecutan en el navegador de quien las visita.
+- **Campus universitario:** el firmware se ejecuta en los nodos ESP32 y el gateway en Python, en un equipo de borde con Linux, ambos en la red local; el gateway solo abre conexiones salientes hacia el broker MQTT de la nube.
+- **Amazon Web Services:** una instancia EC2 ejecuta con Docker Compose cinco contenedores: el proxy de entrada Caddy (HTTPS hacia el backend y hacia el gateway de borde), una instancia del backend, Mosquitto (puerto 8883 con TLS), PostgreSQL y el gateway de borde de demostración, que recibe las lecturas del nodo sensor de Wokwi y las publica por MQTT, con volúmenes en disco y copias de seguridad de la base de datos en S3. GitHub Actions publica las imágenes y actualiza la instancia (DD-11). El entrenamiento del modelo se ejecuta fuera del despliegue (`tools/model`) y el backend carga el artefacto `model-v1` en ONNX desde un directorio montado; si el modelo no estuviera disponible, Prediction & Advisory aplica la heurística de respaldo (DD-05).
 
-Este despliegue corresponde al prototipo. La instancia es un punto único de falla que el reinicio automático de los contenedores solo mitiga; un despliegue comercial usaría base de datos y caché gestionadas, varias máquinas y un broker MQTT en clúster.
+Este despliegue corresponde al prototipo. La instancia es un punto único de falla que el reinicio automático de los contenedores solo mitiga; un despliegue comercial usaría una base de datos gestionada, un read model en memoria, varias réplicas del backend en varias máquinas y un broker MQTT en clúster.
 
 ![Deployment diagram de Quadrapp - Producción](assets/capitulo-04/c4/c4-deployment.png)
 
@@ -3886,10 +3912,10 @@ La siguiente tabla resume las clases e interfaces principales de IAM. Los atribu
 | TenantRepository, UserAccountRepository, InvitationRepository, OtpChallengeRepository, RefreshTokenRepository | Domain | Repository. Abstracciones de persistencia de cada agregado. | — | save(), findById(), findBy…(), countByEmailSince() |
 | TenantProvisioned, EmailDomainEnabled, EmailDomainRetired, UserAccountCreated, RoleAssigned, InvitationIssued, InvitationAccepted, AccessGranted, AccessDenied, SessionRevoked, UserIdentityProvided, AuthorizedContextProvided | Domain | Domain Events publicados (Published Language). | Ver 5.1.1 | — |
 | *Command y *CommandHandler | Application | Casos de uso de escritura: acceso con código, sesión, instituciones, dominios, roles e invitaciones. | Dependencies | handle() |
-| *Query y *QueryHandler | Application | Casos de uso de lectura: validación de la sesión y claves de verificación de los tokens. | Dependencies | handle() |
+| *Query y *QueryHandler | Application | Casos de uso de lectura: validación de la sesión. | Dependencies | handle() |
 | AccessDeniedEventHandler | Application | Event Handler. Registra en la auditoría cada acceso rechazado por código inválido. | Dependencies | handle() |
 | EmailSender, TokenIssuer, CodeHasher, AuditLog, IamEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.1.3 |
-| AuthController, UserController, TenantController, EmailDomainController, InvitationController, KeyController | Interface | Controllers REST. | Handler dependencies | Ver 5.1.2 |
+| AuthController, UserController, TenantController, EmailDomainController, InvitationController | Interface | Controllers REST. | Handler dependencies | Ver 5.1.2 |
 | AuditEventListener | Interface | Consumer del evento `AccessDenied`. | Event Handler dependency | on() |
 | *RepositoryAdapter | Infrastructure | Implementan los repositorios sobre el esquema `iam`. | Persistence dependency | save(), find…() |
 | JwtTokenIssuer, EmailGatewayAdapter, HashingCodeHasher, PersistentAuditLog, IamEventPublisherAdapter | Infrastructure | Implementaciones de los puertos de salida. | Integration dependencies | Ver 5.1.4 |
@@ -4157,7 +4183,11 @@ Los atributos de cada evento salen solo de datos que el agregado ya guarda o que
 
 ### 5.1.2. Interface Layer
 
-La Interface Layer expone las capacidades de IAM a las vistas del conductor y de administración de la aplicación móvil y a la consola web de plataforma del equipo de Integra Labs, y recibe el evento propio que alimenta la auditoría. Recibe solicitudes, valida su forma, las transforma en Commands o Queries, delega en la Application Layer y representa el resultado. No contiene reglas de negocio. La API se documenta con OpenAPI (CON-12) y los textos devueltos respetan el idioma de la solicitud (es_419 o en_US). Las rutas de inicio de sesión, renovación, aceptación de invitación y claves públicas se autentican con su propio secreto (código, token de refresco o token de invitación) o son públicas; las demás exigen un token de acceso válido; el alta de instituciones exige además el rol `PLATFORM_ADMIN`.
+La Interface Layer expone las capacidades de IAM a las vistas del conductor y de administración de la aplicación móvil y a la consola web de plataforma del equipo de Integra Labs, y recibe el evento propio que alimenta la auditoría. Recibe solicitudes, valida su forma, las transforma en Commands o Queries, delega en la Application Layer y representa el resultado. No contiene reglas de negocio. La API se documenta con OpenAPI (CON-12) y los textos devueltos respetan el idioma de la solicitud (es_419 o en_US). Las rutas de inicio de sesión, renovación y aceptación de invitación se autentican con su propio secreto (código, token de refresco o token de invitación) o son públicas; las demás exigen un token de acceso válido; el alta de instituciones exige además el rol `PLATFORM_ADMIN`.
+
+**Convenciones REST de la API**
+
+Todas las rutas de Quadrapp siguen las mismas reglas en los siete bounded contexts. Viven bajo `/api/v1` y nombran recursos con sustantivos en plural y en kebab-case. No llevan verbos: una acción se modela como un recurso que se crea (`publications`, `replacements`, `acceptances`, `onboardings`). El anidamiento es superficial, con un solo recurso padre como máximo (`/parking-lots/{parkingLotId}/zones`, `/zones/{zoneId}/levels`, `/levels/{levelId}/spaces`). Los filtros viajan como parámetros de consulta, y el estacionamiento se filtra siempre con el nombre `parkingLotId`; cada concepto tiene un solo nombre en todas las rutas. GET no modifica datos, PUT reemplaza el recurso completo, PATCH lo modifica en parte y DELETE es idempotente. Una creación responde 201 con el encabezado `Location`; una eliminación, 204; y los errores usan 400, 401, 403, 404, 409 o 422 con el cuerpo de error común de la API. Las vistas que combinan datos de varios módulos solo existen como modelos de lectura de composición declarados en TS02 y llevan el nombre del recurso que resumen (`/parking-lots/{parkingLotId}/overview` para la vista de operación; `/platform/overview`, `/platform/institutions/{institutionId}` y `/platform/devices` para la consola web de plataforma). Las rutas `/iam/auth/*` son la única excepción aceptada, porque representan operaciones sobre tokens.
 
 **Controllers REST**
 
@@ -4169,17 +4199,16 @@ La Interface Layer expone las capacidades de IAM a las vistas del conductor y de
 |AuthController|`POST /api/v1/iam/auth/sign-out`|Envía `CloseSessionCommand`; 204 y revocación del token de refresco|US02|
 |UserController|`GET /api/v1/iam/users/me`|`SessionValidated`: ejecuta `ValidateSessionQuery`; 200 con usuario, institución, rol y permisos vigentes; 401 si la sesión no es válida|Canvas|
 |UserController|`GET /api/v1/iam/users/{userId}` y `GET /api/v1/iam/users?email=`|Consultan una cuenta por identificador o por correo; 200 con una sola cuenta; 404 si no existe; 403 si pertenece a otra institución|US31|
-|UserController|`PUT /api/v1/iam/users/{userId}/role`|`RoleAssignmentRequested`: envía `AssignRoleCommand`; 200 con el rol asignado; 403 si quien lo solicita no tiene el rol ADMIN|Canvas, US31 (ruta propuesta)|
-|InstitutionController|`POST /api/v1/iam/institutions`|Envía `ProvisionTenantCommand`; 201 con la institución y la invitación de su primer administrador; 403 si el token no tiene el rol PLATFORM_ADMIN; 409 si un dominio ya pertenece a otra institución|TS15|
-|InstitutionController|`GET /api/v1/iam/institutions/{institutionId}`|200 con la institución; 403 si no es la institución del token y el rol no es PLATFORM_ADMIN; 404 si no existe|TS15, US30|
+|UserController|`PATCH /api/v1/iam/users/{userId}`|`RoleAssignmentRequested`: con el cuerpo `{"role":"OPERATOR"}` envía `AssignRoleCommand`; 200 con la cuenta y el rol asignado; 403 si quien lo solicita no tiene el rol ADMIN|Canvas, US31 (ruta propuesta)|
+|InstitutionController|`GET` y `POST /api/v1/iam/institutions`|Listan las instituciones de la plataforma o crean una institución activa sin dominios; 200 o 201; 403 si el token no tiene el rol PLATFORM_ADMIN|TS15|
+|InstitutionController|`POST /api/v1/iam/institutions/onboardings`|Envía `ProvisionTenantCommand`: crea la institución con sus dominios de correo y emite la invitación de su primer administrador; 201 con la institución y la invitación; 403 si el token no tiene el rol PLATFORM_ADMIN; 409 si un dominio ya pertenece a otra institución|TS15|
+|InstitutionController|`GET` y `PATCH /api/v1/iam/institutions/{institutionId}`|Consultan la institución o cambian su nombre o su estado; 200; 403 si no es la institución del token y el rol no es PLATFORM_ADMIN (el cambio exige PLATFORM_ADMIN); 404 si no existe|TS15, US30|
 |InstitutionController|`GET` y `POST /api/v1/iam/institutions/{institutionId}/domains`|Listan los dominios o envían `AddEmailDomainCommand`; 200 o 201; 403 si `institutionId` no es la institución del token; 409 si el dominio pertenece a otra institución|US30|
-|InstitutionController|`PATCH /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Con el cuerpo `{"status":"VERIFIED"}` marca el dominio como verificado; 200; 400 con otro estado; 403 si el token no tiene el rol PLATFORM_ADMIN; 404 si el dominio no pertenece a esa institución|US30|
-|InstitutionController|`DELETE /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Envía `RetireEmailDomainCommand`; 204; 403 si el dominio es de otra institución|US30 (ruta propuesta)|
+|InstitutionController|`PATCH /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Con el cuerpo `{"status":"VERIFIED"}` marca el dominio como verificado (exige el rol PLATFORM_ADMIN) y con `{"status":"RETIRED"}` envía `RetireEmailDomainCommand` para retirarlo; 200; 400 con otro estado; 403 si el rol no puede aplicar ese cambio o el dominio es de otra institución; 404 si el dominio no pertenece a esa institución|US30|
 |InstitutionController|`GET /api/v1/iam/institutions/{institutionId}/users`|Lista las cuentas de la institución; 200; 403 si no es la institución del token|US31|
 |InvitationController|`POST /api/v1/iam/invitations`|Envía `IssueInvitationCommand`; 201 con la invitación registrada y el enlace enviado al correo|US31, escenario 1|
-|InvitationAcceptanceController|`POST /api/v1/iam/invitation-acceptances`|Ruta pública: recibe el token del enlace (`invitationToken`) y el nombre (`fullName`), y envía `AcceptInvitationCommand`; 200 con la cuenta creada; 404 si el token no corresponde a ninguna invitación; 409 si ya se usó; 410 si venció|US31, escenarios 2 y 3|
+|InvitationAcceptanceController|`POST /api/v1/iam/invitation-acceptances`|Ruta pública: recibe el token del enlace (`invitationToken`) y el nombre (`fullName`), y envía `AcceptInvitationCommand`; 201 con la cuenta creada; 404 si el token no corresponde a ninguna invitación; 409 si ya se usó; 410 si venció|US31, escenarios 2 y 3|
 |RoleController|`GET /api/v1/iam/roles`|Lista los roles que se pueden asignar por invitación (ADMIN y OPERATOR); 200; solo para ADMIN y PLATFORM_ADMIN|US31|
-|KeyController|`GET /.well-known/jwks.json`|Ejecuta `GetSigningKeysQuery`; 200 con las claves públicas con las que la capa de seguridad valida los tokens|DD-08 (ruta propuesta)|
 
 Solicitud de `POST /api/v1/iam/invitation-acceptances`:
 
@@ -4224,7 +4253,6 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |Query|Atributos|Query Handler|Resultado|
 |-|-|-|-|
 |ValidateSessionQuery|accessToken|ValidateSessionQueryHandler|SessionView (userId, tenantId, role, permissions)|
-|GetSigningKeysQuery|—|GetSigningKeysQueryHandler|JwkSetView (claves públicas vigentes)|
 
 **Event Handlers**
 
@@ -4276,7 +4304,7 @@ IAM no consume eventos de otros contextos: su único Event Handler procesa un ev
 |-|-|-|-|
 |TenantRepository, UserAccountRepository, InvitationRepository, OtpChallengeRepository, RefreshTokenRepository|Puertos (Domain Layer)|Ver 5.1.1|Persistencia de los agregados.|
 |EmailSender|Puerto hacia el servicio de correo|sendCode(email, code, locale); sendInvitation(email, link, locale)|Envía los códigos de acceso y los enlaces de invitación.|
-|TokenIssuer|Puerto de emisión de tokens|issueAccessToken(claims: TokenClaims): String; verify(accessToken: String): TokenClaims; publicKeys(): JwkSetView|Firma y verifica los tokens de acceso y publica sus claves.|
+|TokenIssuer|Puerto de emisión de tokens|issueAccessToken(claims: TokenClaims): String; verify(accessToken: String): TokenClaims|Firma y verifica los tokens de acceso.|
 |CodeHasher|Puerto criptográfico|generateCode(): String; generateToken(): String; hash(value: String): String|Genera los códigos de acceso y los tokens de invitación y de refresco, y calcula su hash; IAM guarda solo hashes.|
 |AuditLog|Puerto de auditoría|record(entry: AuditEntry)|Registra los accesos rechazados (401, 403 y 429).|
 |IamEventPublisher|Puerto de eventos|publish(events: `List<DomainEvent>`)|Publica los eventos de dominio.|
@@ -4295,12 +4323,12 @@ La Infrastructure Layer implementa los repositorios, la emisión de tokens, el c
 |InvitationRepositoryAdapter|Repository (implementación)|InvitationRepository|Spring Data JPA, PostgreSQL|Guarda la invitación en `invitations`; `findByTokenHash` usa el índice único de `token_hash`.|
 |OtpChallengeRepositoryAdapter|Repository (implementación)|OtpChallengeRepository|Spring Data JPA, PostgreSQL|Guarda el desafío en `otp_challenges`, con `OneTimeCode` y `AttemptCounter` en columnas propias; `countByEmailSince` usa el índice por correo y fecha.|
 |RefreshTokenRepositoryAdapter|Repository (implementación)|RefreshTokenRepository|Spring Data JPA, PostgreSQL|Guarda la sesión en `refresh_tokens`; `findByTokenHash` usa el índice único de `token_hash`.|
-|JwtTokenIssuer|Adapter (tokens)|TokenIssuer|Nimbus JOSE + JWT|Firma tokens de acceso con los claims de usuario, institución, rol y permisos (`UserIdentityProvided`, `AuthorizedContextProvided`) y publica las claves de verificación.|
+|JwtTokenIssuer|Adapter (tokens)|TokenIssuer|Nimbus JOSE + JWT|Firma tokens de acceso con los claims de usuario, institución, rol y permisos (`UserIdentityProvided`, `AuthorizedContextProvided`) con una clave secreta del backend (HMAC), por lo que no publica claves de verificación.|
 |HashingCodeHasher|Adapter (criptografía)|CodeHasher|`SecureRandom`, HMAC-SHA-256|Genera códigos y tokens aleatorios y calcula el hash de los códigos de un solo uso, de los tokens guardados y de los secretos de plataforma.|
 |EmailGatewayAdapter|Adapter (anti-corruption)|EmailSender|Cliente SMTP (Spring Mail) hacia Brevo, Resilience4j|Capa anticorrupción hacia el servicio de correo externo; aísla el modelo del proveedor del dominio y permite reemplazarlo (CON-03, CON-06). Si el proveedor falla, no se afecta la consulta de disponibilidad ni la predicción.|
 |PersistentAuditLog|Adapter (persistencia)|AuditLog|Spring Data JPA, PostgreSQL|Guarda en `audit_log` los accesos rechazados (401, 403 y 429), incluidos los `AccessDenied` del inicio de sesión, sin almacenar datos personales innecesarios.|
 |IamEventPublisherAdapter|Adapter (eventos)|IamEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos de dominio; los consumidores, como el de `TenantProvisioned` en Parking Configuration, los reciben con `@ApplicationModuleListener` después de confirmar la transacción.|
-|SecurityFilterChain|Configuración transversal|—|Spring Security|Valida el JWT con las claves de `JwtTokenIssuer`, el rol y la institución antes de cada controlador del backend, y registra en `AuditLog` los rechazos 401 y 403 (DD-08).|
+|SecurityFilterChain|Configuración transversal|—|Spring Security|Valida la firma del JWT con `JwtTokenIssuer`, el rol y la institución antes de cada controlador del backend, y registra en `AuditLog` los rechazos 401 y 403 (DD-08).|
 
 **Consideraciones**
 
@@ -4369,8 +4397,9 @@ La siguiente tabla resume las clases e interfaces principales de Parking Configu
 
 | Class / Interface | Layer | Purpose | Main attributes | Main operations |
 |---|---|---|---|---|
-| ParkingLot | Domain | Aggregate Root. Estacionamiento de una institución con sus zonas, espacios, accesos y parámetros de operación. | parkingLotId, tenantId, name, address, campus, location, timeZone, status, settings, layoutVersion, zones, accessPoints | register(), addZone(), addSpace(), configureAccessPoint(), enableFlowCounting(), updateSettings(), publishLayout(), capacity() |
-| ParkingZone | Domain | Entity. Sector, nivel o bloque que agrupa espacios. | zoneId, name, spaces | addSpace(), hasSpaceLabeled(), capacity() |
+| ParkingLot | Domain | Aggregate Root. Estacionamiento de una institución con sus zonas, niveles, espacios, accesos y parámetros de operación. | parkingLotId, tenantId, name, address, campus, location, timeZone, status, settings, layoutVersion, zones, accessPoints | register(), addZone(), addLevel(), addSpace(), configureAccessPoint(), enableFlowCounting(), updateSettings(), publishLayout(), capacity() |
+| ParkingZone | Domain | Entity. Sector o bloque que agrupa niveles. | zoneId, name, levels | addLevel(), capacity() |
+| ParkingLevel | Domain | Entity. Piso o nivel de una zona que agrupa espacios. | levelId, name, spaces | addSpace(), hasSpaceLabeled(), capacity() |
 | ParkingSpace | Domain | Entity. Lugar individual para estacionar. | spaceId, label, position | label() |
 | AccessPoint | Domain | Entity. Entrada o salida vehicular con sensores de paso. | accessPointId, name, type, flowCountingEnabled | enableFlowCounting(), countsFlow() |
 | Device | Domain | Aggregate Root. Sensor o gateway registrado en la institución. | deviceId, tenantId, parkingLotId, hardwareId, type, directional, reportInterval, status, currentAssignment, assignmentHistory | register(), assignTo(), releaseAssignment(), decommission(), isActive() |
@@ -4424,7 +4453,7 @@ Attributes
 |status|ParkingLotStatus|Private|DRAFT mientras no tiene layout publicado; PUBLISHED después de la primera publicación.|
 |settings|OperatingSettings|Private|Umbral de saturación, ventana de flujo, tiempo mínimo de detección y margen de precisión.|
 |layoutVersion|LayoutVersion|Private|Última versión publicada del layout; 0 si aún no se publicó.|
-|zones|`List<ParkingZone>`|Private|Zonas del estacionamiento con sus espacios.|
+|zones|`List<ParkingZone>`|Private|Zonas del estacionamiento con sus niveles y espacios.|
 |accessPoints|`List<AccessPoint>`|Private|Accesos vehiculares del estacionamiento.|
 |domainEvents|`List<DomainEvent>`|Private|Eventos de dominio pendientes de publicación.|
 
@@ -4434,7 +4463,8 @@ Methods
 |-|-|-|-|
 |register(tenantId: UUID, name: ParkingLotName, address: String, campus: CampusName, location: GeoPoint, settings: OperatingSettings)|ParkingLot|Public (static)|Crea el estacionamiento en estado DRAFT con la versión 0.|
 |addZone(name: String)|ParkingZone|Public|Agrega una zona; el nombre no puede repetirse dentro del estacionamiento.|
-|addSpace(zoneId: UUID, label: SpaceLabel, position: SpacePosition)|ParkingSpace|Public|Registra un espacio en la zona; rechaza una etiqueta repetida en la misma zona (US17, escenario 3).|
+|addLevel(zoneId: UUID, name: String)|ParkingLevel|Public|Agrega un nivel a la zona; el nombre no puede repetirse dentro de la zona.|
+|addSpace(levelId: UUID, label: SpaceLabel, position: SpacePosition)|ParkingSpace|Public|Registra un espacio en el nivel; rechaza una etiqueta repetida en el mismo nivel (US17, escenario 3).|
 |configureAccessPoint(name: String, type: AccessPointType)|AccessPoint|Public|Registra un acceso vehicular asociado al estacionamiento (US19, escenario 1).|
 |enableFlowCounting(accessPointId: UUID, directional: Boolean)|Void|Public|Habilita el acceso para el conteo de flujo solo si sus sensores distinguen la dirección (US19, escenarios 2 y 3).|
 |updateSettings(settings: OperatingSettings)|Void|Public|Reemplaza los parámetros de operación validados.|
@@ -4447,7 +4477,8 @@ Methods
 
 |Nombre|Categoría|Atributos|Métodos|Descripción|
 |-|-|-|-|-|
-|ParkingZone|Entity|zoneId: UUID, name: String, spaces: `List<ParkingSpace>`|addSpace(label, position): ParkingSpace; hasSpaceLabeled(label): Boolean; capacity(): Integer|Sector, nivel o bloque. Su capacidad es la cantidad de espacios que agrupa.|
+|ParkingZone|Entity|zoneId: UUID, name: String, levels: `List<ParkingLevel>`|addLevel(name): ParkingLevel; capacity(): Integer|Sector o bloque. Su capacidad es la cantidad de espacios de sus niveles.|
+|ParkingLevel|Entity|levelId: UUID, name: String, spaces: `List<ParkingSpace>`|addSpace(label, position): ParkingSpace; hasSpaceLabeled(label): Boolean; capacity(): Integer|Piso o nivel de una zona. Su capacidad es la cantidad de espacios que agrupa.|
 |ParkingSpace|Entity|spaceId: UUID, label: SpaceLabel, position: SpacePosition|label(): SpaceLabel|Lugar individual. Su identidad (`spaceId`) no cambia aunque se reemplace el sensor que lo vigila.|
 |AccessPoint|Entity|accessPointId: UUID, name: String, type: AccessPointType, flowCountingEnabled: Boolean|enableFlowCounting(directional): Void; countsFlow(): Boolean|Entrada o salida vehicular. Solo alimenta la velocidad de flujo cuando está habilitado.|
 
@@ -4587,7 +4618,7 @@ Methods
 
 1. Todo estacionamiento, dispositivo y calendario pertenece a una institución, y toda operación se hace dentro de la institución del usuario autenticado (CON-08).
 2. El nombre de un estacionamiento es único dentro de la institución (US16, escenario 3).
-3. La etiqueta de un espacio es única dentro de su zona (US17, escenario 3).
+3. La etiqueta de un espacio es única dentro de su nivel (US17, escenario 3).
 4. Cada publicación del layout crea una nueva versión inmutable; la versión publicada no se modifica (US17, escenario 4).
 5. Un layout sin espacios no se publica.
 6. Un sensor se asocia a un solo espacio o acceso, y un espacio tiene a lo sumo un sensor activo (US18, escenario 2). Un acceso puede tener varios sensores de paso.
@@ -4610,34 +4641,37 @@ La Interface Layer expone las capacidades del contexto a las vistas de operació
 |-|-|-|-|
 |ParkingLotController|`POST /api/v1/parking-lots`|201 con el estacionamiento creado; 400 si faltan datos; 409 si el nombre ya existe en la institución|US16|
 |ParkingLotController|`GET /api/v1/parking-lots`|200 con los estacionamientos de la institución, su sede, su ubicación, su estado y su versión de layout; lista vacía si no hay ninguno|US04|
-|ParkingLotController|`PUT /api/v1/parking-lots/{lotId}/settings`|200 con los parámetros actualizados; 400 si un valor está fuera de rango|US16 (ruta propuesta)|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/zones`|201 con la zona creada; 409 si el nombre se repite|US17, escenario 1|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/zones/{zoneId}/spaces`|201 con el espacio; 409 si la etiqueta ya existe en la zona|US17, escenarios 2 y 3|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/layout/publications`|201 con la nueva versión; 422 si el layout no tiene espacios|US17, escenario 4|
-|LayoutController|`GET /api/v1/parking-lots/{lotId}/layout`|200 con zonas, espacios, accesos y versión, con el encabezado `ETag`; 304 si la versión de la aplicación sigue vigente|US04, TS13|
-|AccessPointController|`POST /api/v1/parking-lots/{lotId}/access-points`|201 con el acceso registrado|US19, escenario 1|
-|AccessPointController|`PUT /api/v1/parking-lots/{lotId}/access-points/{accessPointId}/flow-counting`|200 con el acceso habilitado; 422 si sus sensores no distinguen la dirección|US19, escenarios 2 y 3|
+|ParkingLotController|`GET` y `PATCH /api/v1/parking-lots/{parkingLotId}`|Consultan el estacionamiento o cambian en parte sus datos y sus parámetros de operación (`settings`, mediante `UpdateOperatingSettingsCommand`); 200; 400 si un valor está fuera de rango; 404 si no existe o es de otra institución|US16 (ruta propuesta)|
+|LayoutController|`GET` y `POST /api/v1/parking-lots/{parkingLotId}/zones`|Listan las zonas o registran una; 200 o 201 con la zona creada; 409 si el nombre se repite|US17, escenario 1|
+|LayoutController|`GET` y `POST /api/v1/zones/{zoneId}/levels`|Listan los niveles de la zona o registran uno; 200 o 201 con el nivel creado; 409 si el nombre se repite en la zona|US17|
+|LayoutController|`GET` y `POST /api/v1/levels/{levelId}/spaces`|Listan los espacios del nivel o registran uno; 200 o 201 con el espacio creado; 409 si la etiqueta ya existe en el nivel|US17, escenarios 2 y 3|
+|LayoutController|`POST /api/v1/parking-lots/{parkingLotId}/layout/publications`|201 con la nueva versión; 422 si el layout no tiene espacios|US17, escenario 4|
+|LayoutController|`GET /api/v1/parking-lots/{parkingLotId}/layout`|200 con zonas, niveles, espacios, accesos y versión, con el encabezado `ETag`; 304 si la versión de la aplicación sigue vigente|US04, TS13|
+|AccessPointController|`GET` y `POST /api/v1/parking-lots/{parkingLotId}/accesses`|Listan los accesos vehiculares o registran uno; 200 o 201 con el acceso registrado|US19, escenario 1|
+|AccessPointController|`PATCH /api/v1/accesses/{accessId}`|Con el cuerpo `{"flowCountingEnabled":true}` envía `EnableFlowCountingCommand`; 200 con el acceso habilitado; 422 si sus sensores no distinguen la dirección|US19, escenarios 2 y 3|
 |DeviceInventoryController|`POST /api/v1/devices`|201 con el dispositivo registrado; 409 si el identificador técnico ya existe|US32, escenario 1|
-|DeviceInventoryController|`GET /api/v1/devices?parkingLotId={lotId}` o `GET /api/v1/devices?hardwareId={hardwareId}`|200 con el inventario y la asociación vigente de cada dispositivo; con `hardwareId`, una lista de cero o un dispositivo; 400 si no se indica ninguno de los dos parámetros|US32|
+|DeviceInventoryController|`GET /api/v1/devices?parkingLotId={parkingLotId}` o `GET /api/v1/devices?hardwareId={hardwareId}`|200 con el inventario y la asociación vigente de cada dispositivo; con `hardwareId`, una lista de cero o un dispositivo; 400 si no se indica ninguno de los dos parámetros|US32|
+|DeviceInventoryController|`GET /api/v1/devices/{deviceId}`|200 con el dispositivo y su asociación vigente; 404 si no existe o es de otra institución|US32|
 |DeviceInventoryController|`PUT /api/v1/devices/{deviceId}/assignment`|200 con la asociación; 409 si el sensor o el espacio ya tienen una asociación vigente; 422 si el tipo no coincide con el destino|US18, escenarios 1 y 2|
-|DeviceInventoryController|`POST /api/v1/devices/{deviceId}/replacement`|200 con la asociación trasladada al dispositivo indicado en `replacementDeviceId`|US32, escenario 2 (ruta propuesta)|
-|DeviceInventoryController|`DELETE /api/v1/devices/{deviceId}`|Baja lógica: 200 con el dispositivo dado de baja, que deja de aceptar lecturas y deja su espacio sin sensor operativo|US18, escenario 3; US32, escenario 3|
+|DeviceInventoryController|`POST /api/v1/devices/{deviceId}/replacements`|201 con el reemplazo registrado: la asociación pasa al dispositivo indicado en `replacementDeviceId`|US32, escenario 2 (ruta propuesta)|
+|DeviceInventoryController|`DELETE /api/v1/devices/{deviceId}`|Baja lógica: 204; el dispositivo deja de aceptar lecturas y su espacio queda sin sensor operativo|US18, escenario 3; US32, escenario 3|
 |CalendarEventController|`POST /api/v1/calendar-events`|201 con el periodo académico (`CLASSES`, `EXAMS` o `RECESS`) o el evento del campus (`CAMPUS_EVENT`) registrado|US35, escenarios 1 y 2|
 |CalendarEventController|`PATCH /api/v1/calendar-events/{calendarEventId}`|Con el cuerpo `{"status":"CANCELLED"}` cancela el evento, que se conserva; 200 con el evento cancelado; 400 con otro estado|US35, escenario 3|
-|CalendarEventController|`GET /api/v1/calendar-events?from={from}&to={to}`|200 con los eventos del intervalo|US35|
+|CalendarEventController|`GET /api/v1/calendar-events?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con los eventos del intervalo; `parkingLotId` es opcional y limita los eventos del campus a un estacionamiento|US35|
 
-Respuesta de `GET /api/v1/parking-lots/{lotId}/layout`:
+Respuesta de `GET /api/v1/parking-lots/{parkingLotId}/layout`:
 
 ```json
 {
-  "lotId": "5b0e…",
+  "parkingLotId": "5b0e…",
   "layoutVersion": 4,
   "publishedAt": "2026-10-05T14:02:11Z",
   "zones": [
-    { "zoneId": "a1f3…", "name": "Sótano 1", "capacity": 42,
-      "spaces": [ { "spaceId": "c7d2…", "label": "A01", "x": 12.5, "y": 4.0 } ] }
+    { "zoneId": "a1f3…", "name": "Bloque A", "capacity": 42,
+      "levels": [ { "levelId": "d4e8…", "name": "Sótano 1",
+        "spaces": [ { "spaceId": "c7d2…", "label": "A01", "x": 12.5, "y": 4.0 } ] } ] }
   ],
-  "accessPoints": [ { "accessPointId": "e9b4…", "name": "Puerta Norte", "type": "ENTRY_EXIT", "flowCountingEnabled": true } ]
+  "accesses": [ { "accessId": "e9b4…", "name": "Puerta Norte", "type": "ENTRY_EXIT", "flowCountingEnabled": true } ]
 }
 ```
 
@@ -4656,7 +4690,7 @@ Methods
 |profileOf(tenantId: UUID, parkingLotId: UUID)|ParkingLotProfileView|Public|Prediction & Advisory, Analytics, Occupancy|Umbral de saturación, umbral de poca disponibilidad, ventana de flujo y margen de precisión.|
 |activeLots()|`List<ActiveLotView>`|Public|Prediction & Advisory, Notifications|Estacionamientos con layout publicado, con su institución.|
 |calendarEventsAround(tenantId: UUID, from: Instant, to: Instant)|`List<CalendarEventView>`|Public|Prediction & Advisory|Periodos académicos y eventos programados del intervalo.|
-|lotsOf(tenantId: UUID)|`List<ParkingLotSummaryView>`|Public|Módulo de composición, Notifications|Con su sede, ubicación y zona horaria. Estacionamientos para la pantalla de inicio y la vista de operación.|
+|lotsOf(tenantId: UUID)|`List<ParkingLotSummaryView>`|Public|Módulo de composición, Notifications|Con su sede, ubicación y zona horaria. Estacionamientos para los modelos de lectura de composición (TS02, TS17).|
 |layoutOf(tenantId: UUID, parkingLotId: UUID)|LayoutView|Public|Módulo de composición, Occupancy y Notifications|Layout publicado vigente, con sus zonas, espacios, asociaciones y accesos. Occupancy lo lee al recibir `ParkingLayoutProvided`.|
 |resolveDevice(hardwareId: String)|DeviceDirectoryEntry?|Public|Parking Sensing|Dispositivo, institución, estacionamiento, estado, destino vigente y tiempo mínimo de detección. Responde vacío si el identificador no está registrado.|
 
@@ -4677,7 +4711,8 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |RegisterParkingLotCommand|tenantId, name, address, campus, location, settings|RegisterParkingLotCommandHandler|ParkingLotRepository, ConfigurationEventPublisher|US16|
 |UpdateOperatingSettingsCommand|tenantId, parkingLotId, settings|UpdateOperatingSettingsCommandHandler|ParkingLotRepository|US16|
 |AddZoneCommand|tenantId, parkingLotId, name|AddZoneCommandHandler|ParkingLotRepository|US17|
-|AddSpaceCommand|tenantId, parkingLotId, zoneId, label, position|AddSpaceCommandHandler|ParkingLotRepository|US17|
+|AddLevelCommand|tenantId, zoneId, name|AddLevelCommandHandler|ParkingLotRepository|US17|
+|AddSpaceCommand|tenantId, levelId, label, position|AddSpaceCommandHandler|ParkingLotRepository|US17|
 |PublishLayoutCommand|tenantId, parkingLotId|PublishLayoutCommandHandler|ParkingLotRepository, DeviceRepository, LayoutPublicationService, ConfigurationEventPublisher, Clock|US17|
 |ConfigureAccessPointCommand|tenantId, parkingLotId, name, type|ConfigureAccessPointCommandHandler|ParkingLotRepository|US19|
 |EnableFlowCountingCommand|tenantId, parkingLotId, accessPointId|EnableFlowCountingCommandHandler|ParkingLotRepository, DeviceRepository, DeviceAssignmentService|US19|
@@ -4747,7 +4782,7 @@ La Infrastructure Layer implementa los repositorios y la publicación de eventos
 
 |Nombre|Categoría|Implementa|Tecnología|Descripción|
 |-|-|-|-|-|
-|ParkingLotRepositoryAdapter|Repository (implementación)|ParkingLotRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `parking_lots`, `parking_zones`, `parking_spaces` y `access_points`, y cada versión publicada en `layout_versions`.|
+|ParkingLotRepositoryAdapter|Repository (implementación)|ParkingLotRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `parking_lots`, `parking_zones`, `parking_levels`, `parking_spaces` y `access_points`, y cada versión publicada en `layout_versions`.|
 |DeviceRepositoryAdapter|Repository (implementación)|DeviceRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `devices` y su historial en `device_assignments`. Los índices únicos parciales impiden dos asociaciones activas para el mismo sensor o el mismo espacio, aun con solicitudes simultáneas.|
 |AcademicCalendarRepositoryAdapter|Repository (implementación)|AcademicCalendarRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `academic_calendars`, `academic_periods` y `campus_events`.|
 |ConfigurationEventPublisherAdapter|Adapter (eventos)|ConfigurationEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos de dominio. Los consumidores los reciben con `@ApplicationModuleListener` después de confirmar la transacción.|
@@ -5098,18 +5133,18 @@ El mensaje no contiene etiquetas de espacios ni datos de vehículos (CON-15, CON
 
 |Controller|Endpoint|Resultado|Origen|
 |-|-|-|-|
-|DeviceHealthController|`GET /api/v1/devices/health?parkingLotId={lotId}`|200 con el estado, el nivel de batería, la señal, la última comunicación, el motivo de falla y la marca de mantenimiento de cada dispositivo|TS10, escenario 1; US20 (ruta propuesta)|
-|DeviceIncidentController|`POST /api/v1/device-incidents`|201 con la incidencia reportada para un dispositivo|US20|
-|DeviceIncidentController|`GET /api/v1/device-incidents?parkingLotId={lotId}&status={status}`|200 con las incidencias de la institución, de la más reciente a la más antigua; `parkingLotId` y `status` (OPEN o RESOLVED) son opcionales; 400 con otro estado|TS04, US20|
+|DeviceHealthController|`GET /api/v1/devices/health?parkingLotId={parkingLotId}`|200 con el estado, el nivel de batería, la señal, la última comunicación, el motivo de falla y la marca de mantenimiento de cada dispositivo|TS10, escenario 1; US20 (ruta propuesta)|
+|DeviceIncidentController|`POST /api/v1/device-incidents`|201 con la incidencia reportada para un dispositivo y el encabezado `Location`|US20|
+|DeviceIncidentController|`GET /api/v1/device-incidents?parkingLotId={parkingLotId}&status={status}`|200 con las incidencias de la institución, de la más reciente a la más antigua; `parkingLotId` y `status` (OPEN o RESOLVED) son opcionales; 400 con otro estado|TS04, US20|
 |DeviceIncidentController|`PATCH /api/v1/device-incidents/{incidentId}`|Con el cuerpo `{"status":"RESOLVED"}` resuelve la incidencia; 200; 400 con otro estado|US20|
 
-Ambas rutas exigen el rol `ADMIN` o `OPERATOR`. `tenantId` se toma del token.
+Todas estas rutas exigen el rol `ADMIN` o `OPERATOR`. `tenantId` se toma del token.
 
 **Open Host Service: ParkingSensingFacade**
 
 |Nombre|Tipo de retorno|Consumidor|Descripción|
 |-|-|-|-|
-|healthSummaryOf(tenantId: UUID, parkingLotId: UUID)|DeviceHealthSummaryView|Módulo de composición (`GET /console/overview`, TS17)|Cantidad de dispositivos operativos, en falla y marcados para mantenimiento, y gateways desconectados.|
+|healthSummaryOf(tenantId: UUID, parkingLotId: UUID)|DeviceHealthSummaryView|Módulo de composición (`GET /api/v1/parking-lots/{parkingLotId}/overview`, TS17)|Cantidad de dispositivos operativos, en falla y marcados para mantenimiento, y gateways desconectados.|
 
 **Procesos programados: SensingSchedulers**
 
@@ -5199,7 +5234,7 @@ La Infrastructure Layer contiene la conexión con el broker, la traducción de l
 |SensorFeedRepositoryAdapter, DeviceHealthRepositoryAdapter, GatewayLinkRepositoryAdapter|Repository (implementación)|Repositorios del dominio|Spring Data JPA, PostgreSQL|Persisten los agregados con bloqueo optimista (`version`), para que dos lecturas simultáneas del mismo sensor no se sobrescriban.|
 |JdbcReadingDeduplicationStore|Adapter (persistencia)|ReadingDeduplicationStore|JDBC, PostgreSQL|`INSERT … ON CONFLICT DO NOTHING` sobre `processed_readings`; un proceso diario elimina las filas con más de 7 días. Esa retención supera la autonomía de 24 horas del gateway, de modo que ningún reenvío tardío se procesa dos veces.|
 |JpaIncidentLog, JpaRejectedReadingStore|Adapter (persistencia)|IncidentLog, RejectedReadingStore|Spring Data JPA|Guardan incidencias y mensajes rechazados.|
-|DeviceDirectoryAdapter|Adapter (anti-corruption)|DeviceDirectory|Llamada en proceso a `ParkingConfigurationFacade`, caché Caffeine|Consulta `resolveDevice` y guarda el resultado en caché; los eventos de Parking Configuration invalidan las entradas afectadas en todas las réplicas mediante un mensaje por Redis pub/sub, y cada entrada vence a los 60 s como respaldo.|
+|DeviceDirectoryAdapter|Adapter (anti-corruption)|DeviceDirectory|Llamada en proceso a `ParkingConfigurationFacade`, caché Caffeine|Consulta `resolveDevice` y guarda el resultado en caché; los eventos de Parking Configuration invalidan las entradas afectadas, y cada entrada vence a los 60 s como respaldo.|
 |SensingEventPublisherAdapter|Adapter (eventos)|SensingEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Guarda los eventos de dominio en el registro de publicación dentro de la misma transacción; Occupancy los recibe con `@ApplicationModuleListener` después de confirmarla, y los pendientes se vuelven a publicar al reiniciar.|
 
 **Consideraciones**
@@ -5285,7 +5320,7 @@ Las principales responsabilidades del Bounded Context Occupancy son:
 - Recalcular la disponibilidad por zona y por estacionamiento con cada cambio de estado, y publicar `OccupancyUpdated`.
 - Registrar los ingresos y salidas de los accesos habilitados para el conteo de flujo, y publicar `EntryExitRecorded`.
 - Reconciliar periódicamente el conteo de accesos con la detección por espacio, que prevalece.
-- Actualizar el read model en Redis y entregar los cambios a los clientes suscritos.
+- Actualizar el read model de disponibilidad y entregar los cambios a los clientes suscritos.
 - Indicar la antigüedad del dato y marcarlo como desactualizado cuando supera el tiempo máximo de vigencia.
 - Responder, mediante su fachada (Open Host Service), las consultas de Prediction & Advisory y del módulo de composición.
 
@@ -5309,19 +5344,19 @@ La siguiente tabla resume las clases e interfaces principales de Occupancy.
 | *Query y *QueryHandler | Application | Casos de uso de lectura. | Dependencies | handle() |
 | SensingEventHandler, LayoutProvidedEventHandler, SpaceStatusChangedEventHandler | Application | Event Handlers. | Dependencies | handle() |
 | LayoutReader, AvailabilityReadModel, OccupancyEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.4.3 |
-| OccupancyQueryController | Interface | Controller REST de disponibilidad, espacios y flujo. | Query Handler dependencies | getOccupancy(), getSpaces(), getFlow() |
+| OccupancyQueryController | Interface | Controller REST de disponibilidad por estacionamiento, zona y nivel, estado de los espacios e historial por zona. | Query Handler dependencies | getOccupancy(), getSpaces(), getZoneOccupancy(), getLevelOccupancy(), getZoneSnapshots() |
 | OccupancyRealtimeEndpoint | Interface | Suscripción en tiempo real a un estacionamiento. | Read model dependency | subscribe() |
 | OccupancyFacade | Interface | Open Host Service en proceso. | Query Handler dependencies | currentOccupancy(), freeSpaces(), exitsInWindow(), recentSnapshots(), availabilityOf() |
 | SensingEventListener, LayoutEventListener | Interface | Consumers de los eventos de Parking Sensing y Parking Configuration. | Event Handler dependencies | on() |
 | OccupancySchedulers | Interface | Reconciliación y registro del historial. | Command Handler dependencies | reconcile(), recordSnapshots() |
 | *RepositoryAdapter | Infrastructure | Persistencia en el esquema `occupancy`. | Persistence dependency | save(), find…() |
-| RedisAvailabilityReadModel | Infrastructure | Read model en Redis y difusión entre réplicas. | Redis dependency | write(), read(), broadcast() |
+| ThrottledOccupancyBroadcaster | Infrastructure | Entrega los cambios de disponibilidad a los clientes suscritos, como máximo un mensaje por zona por segundo. | STOMP dependency | publish() |
 | ConfigurationLayoutReaderAdapter | Infrastructure | Lee el layout publicado mediante la fachada de Parking Configuration. | Facade dependency | layoutOf() |
 | OccupancyEventPublisherAdapter | Infrastructure | Publica los eventos tras confirmar la transacción. | Messaging dependency | publish() |
 
 ### 5.4.1. Domain Layer
 
-La Domain Layer contiene las reglas del estado de los espacios, de la disponibilidad y del flujo. No depende de Redis, de WebSocket, de la base de datos ni de Spring. Los dos agregados salen del paso 9 del EventStorming (sección 4.2.1): `SpaceOccupancy` y `LotOccupancy`. Se separaron porque cambian con estímulos distintos: un espacio cambia con su detección, y el estacionamiento cambia con el recálculo de sus zonas, con los pasos de vehículos y con la reconciliación. Además, separarlos evita que cada detección bloquee el estacionamiento completo.
+La Domain Layer contiene las reglas del estado de los espacios, de la disponibilidad y del flujo. No depende de WebSocket, de la base de datos ni de Spring. Los dos agregados salen del paso 9 del EventStorming (sección 4.2.1): `SpaceOccupancy` y `LotOccupancy`. Se separaron porque cambian con estímulos distintos: un espacio cambia con su detección, y el estacionamiento cambia con el recálculo de sus zonas, con los pasos de vehículos y con la reconciliación. Además, separarlos evita que cada detección bloquee el estacionamiento completo.
 
 **Aggregate 1: SpaceOccupancy**
 
@@ -5409,7 +5444,7 @@ Methods
 |ReconciliationPolicy|Value Object|toleranceSpaces: Integer, periodMinutes: Integer|Diferencia tolerada (3 espacios por defecto) y frecuencia de la reconciliación (5 min).|
 |ReconciliationResult|Value Object|countedOccupied, detectedOccupied, difference: Integer, divergent: Boolean, reconciledAt: Instant|Resultado de una reconciliación.|
 |FreshnessPolicy|Value Object|staleAfterSeconds: Integer|Tiempo máximo de vigencia del dato consolidado (300 s por defecto).|
-|OccupancySnapshot|Value Object|parkingLotId: UUID, takenAt: Instant, availability: Availability|Foto de la disponibilidad de un minuto, para el historial reciente que consulta Prediction & Advisory.|
+|OccupancySnapshot|Value Object|parkingLotId: UUID, zoneId: UUID?, takenAt: Instant, availability: Availability|Foto de la disponibilidad de un minuto del estacionamiento (sin `zoneId`) o de una zona, para el historial reciente que consultan Prediction & Advisory y la vista de operación.|
 |PassageDirection|Enumeration|IN, OUT|Dirección del paso.|
 
 **Domain Services**
@@ -5423,7 +5458,7 @@ El contexto no necesita Domain Services: cada regla se resuelve dentro de un agr
 |SpaceOccupancyRepository|save(space), findById(spaceId), findByParkingLot(parkingLotId), countByZone(parkingLotId)|Persistencia de `SpaceOccupancy` y conteo por zona y estado.|
 |LotOccupancyRepository|save(lot), findById(parkingLotId), findAll()|Persistencia de `LotOccupancy`.|
 |VehiclePassageRepository|append(passage), countBetween(parkingLotId, direction, from, to)|Registro de los pasos; `append` devuelve falso si el `eventId` ya existía.|
-|OccupancySnapshotRepository|append(snapshot), findBetween(parkingLotId, from, to)|Historial reciente por minuto.|
+|OccupancySnapshotRepository|append(snapshot), findBetween(parkingLotId, from, to), findZoneBetween(zoneId, from, to)|Historial reciente por minuto del estacionamiento y de cada zona.|
 
 **Domain Events**
 
@@ -5461,15 +5496,19 @@ La Interface Layer expone la ocupación a las vistas del conductor y de operaci�
 
 |Controller|Endpoint|Resultado|Origen|
 |-|-|-|-|
-|OccupancyQueryController|`GET /api/v1/parking-lots/{lotId}/occupancy`|200 con la disponibilidad del estacionamiento y de cada zona, `consolidatedAt` y `stale`|TS09, escenarios 1 y 3; US05; US06|
+|OccupancyQueryController|`GET /api/v1/parking-lots/{parkingLotId}/occupancy`|200 con la disponibilidad del estacionamiento y de cada zona, `consolidatedAt` y `stale`|TS09, escenarios 1 y 3; US05; US06|
 |OccupancyQueryController|`GET /api/v1/parking-lots/{parkingLotId}/space-statuses`|200 con el estado y el motivo de UNKNOWN de cada espacio, para superponerlos al layout|US05, US08|
-|OccupancyQueryController|`GET /api/v1/parking-lots/{lotId}/flow?windowMinutes={n}`|200 con los ingresos y salidas de la ventana|TS14, US29 (ruta propuesta)|
+|OccupancyQueryController|`GET /api/v1/zones/{zoneId}/occupancy`|Ejecuta `GetZoneOccupancyQuery`; 200 con la capacidad y los espacios libres, ocupados y desconocidos de la zona, `consolidatedAt` y `stale`; 404 si la zona no existe o es de otra institución|US05, US06|
+|OccupancyQueryController|`GET /api/v1/levels/{levelId}/occupancy`|Ejecuta `GetLevelOccupancyQuery`; 200 con la capacidad y los espacios libres, ocupados y desconocidos del nivel; 404 si el nivel no existe o es de otra institución|US05|
+|OccupancyQueryController|`GET /api/v1/zones/{zoneId}/occupancy-snapshots?from={from}&to={to}`|Ejecuta `GetZoneSnapshotsQuery`; 200 con las fotos por minuto de la zona en el intervalo, o de las últimas 24 horas si no se indica; 400 si solo se indica uno de los dos límites o `from` es posterior a `to`; 404 si la zona no existe o es de otra institución|US29 (ruta propuesta)|
 
-Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
+Los ingresos y las salidas de la ventana de flujo (TS14, US29) no tienen una ruta propia: se entregan en el modelo de lectura de la vista de operación (`GET /api/v1/parking-lots/{parkingLotId}/overview`, TS17), que los obtiene de `OccupancyFacade`.
+
+Respuesta de `GET /api/v1/parking-lots/{parkingLotId}/occupancy`:
 
 ```json
 {
-  "lotId": "5b0e…",
+  "parkingLotId": "5b0e…",
   "capacity": 180,
   "free": 23,
   "occupied": 150,
@@ -5489,7 +5528,7 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 
 |Nombre|Categoría|Descripción|
 |-|-|-|
-|OccupancyRealtimeEndpoint|Endpoint WebSocket (STOMP)|El cliente autenticado se suscribe a `/topic/parking-lots/{lotId}/occupancy` y recibe un mensaje por cada cambio de estado de un espacio y por cada recálculo de la disponibilidad (TS09, escenario 2). La suscripción se autoriza con el mismo token y solo para estacionamientos de su institución. Ambas vistas de la app usan el mismo canal. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo.|
+|OccupancyRealtimeEndpoint|Endpoint WebSocket (STOMP)|El cliente autenticado se suscribe a `/topic/parking-lots/{parkingLotId}/occupancy` y recibe un mensaje por cada cambio de estado de un espacio y por cada recálculo de la disponibilidad (TS09, escenario 2). La suscripción se autoriza con el mismo token y solo para estacionamientos de su institución. Ambas vistas de la app usan el mismo canal. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo.|
 
 **Open Host Service: OccupancyFacade**
 
@@ -5499,7 +5538,8 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 |freeSpaces(parkingLotId: UUID)|Integer|Prediction & Advisory|Espacios libres; los desconocidos no cuentan.|
 |exitsInWindow(parkingLotId: UUID, windowMinutes: Integer)|Integer|Prediction & Advisory|Salidas registradas en la ventana.|
 |recentSnapshots(parkingLotId: UUID, from: Instant, to: Instant)|`List<OccupancySnapshotView>`|Prediction & Advisory|Historial por minuto del intervalo (hasta 8 semanas), del que sale la heurística de respaldo.|
-|availabilityOf(tenantId: UUID, parkingLotId: UUID)|OccupancyView|Módulo de composición|Disponibilidad por zona para la pantalla de inicio y la vista de operación (TS02, TS17).|
+|availabilityOf(tenantId: UUID, parkingLotId: UUID)|OccupancyView|Módulo de composición|Disponibilidad por zona para los modelos de lectura de composición (TS02, TS17).|
+|flowOf(tenantId: UUID, parkingLotId: UUID, windowMinutes: Integer)|FlowView|Módulo de composición|Ingresos y salidas de la ventana para la vista de operación (TS14, TS17, US29).|
 
 **Event Consumers**
 
@@ -5513,7 +5553,7 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 |Método|Frecuencia|Command|Descripción|
 |-|-|-|-|
 |reconcile()|Cada 5 min|ReconcileAccessCountCommand|Reconcilia el conteo de accesos de cada estacionamiento (TS14, escenario 3).|
-|recordSnapshots()|Cada 1 min|RecordSnapshotCommand|Guarda una foto de la disponibilidad de cada estacionamiento.|
+|recordSnapshots()|Cada 1 min|RecordSnapshotCommand|Guarda una foto de la disponibilidad de cada estacionamiento y de cada una de sus zonas.|
 
 En el despliegue con varias réplicas, cada proceso se ejecuta en una sola réplica a la vez, con un bloqueo en la base de datos (ShedLock).
 
@@ -5542,6 +5582,9 @@ La Application Layer coordina la traducción de los eventos de entrada, la actua
 |GetSpaceStatusesQuery|tenantId, parkingLotId|GetSpaceStatusesQueryHandler|`List<SpaceStatusView>`|
 |GetFlowQuery|tenantId, parkingLotId, windowMinutes|GetFlowQueryHandler|FlowView (ingresos y salidas)|
 |GetRecentSnapshotsQuery|parkingLotId, from, to|GetRecentSnapshotsQueryHandler|`List<OccupancySnapshotView>`|
+|GetZoneOccupancyQuery|tenantId, zoneId|GetZoneOccupancyQueryHandler|ZoneOccupancyView, leído del read model|
+|GetLevelOccupancyQuery|tenantId, levelId|GetLevelOccupancyQueryHandler|LevelOccupancyView: cuenta el estado de los espacios del nivel según el layout publicado|
+|GetZoneSnapshotsQuery|tenantId, zoneId, from, to|GetZoneSnapshotsQueryHandler|`List<OccupancySnapshotView>` de la zona|
 
 **Event Handlers**
 
@@ -5561,7 +5604,7 @@ La Application Layer coordina la traducción de los eventos de entrada, la actua
 1. Carga el `SpaceOccupancy` y aplica `applyDetection`; si el evento ya fue aplicado o está fuera de orden, termina sin cambios.
 2. Guarda el espacio y, al confirmar la transacción, publica `SpaceMarkedOccupied` o `SpaceMarkedFree`.
 3. `SpaceStatusChangedEventHandler` envía el cambio del espacio a los suscriptores y ejecuta `RecalculateAvailabilityCommand`.
-4. El recálculo obtiene los conteos con `countByZone`, llama a `LotOccupancy.recalculate`, actualiza el read model en Redis y publica `OccupancyUpdated`. Como recalcula desde los espacios guardados, es idempotente: repetirlo no altera el resultado.
+4. El recálculo obtiene los conteos con `countByZone`, llama a `LotOccupancy.recalculate`, guarda la disponibilidad resultante en el read model y publica `OccupancyUpdated`. Como recalcula desde los espacios guardados, es idempotente: repetirlo no altera el resultado.
 
 `ApplyLayoutCommandHandler`:
 
@@ -5592,9 +5635,9 @@ La Infrastructure Layer implementa la persistencia, el read model, la difusión 
 |-|-|-|-|-|
 |SpaceOccupancyRepositoryAdapter, LotOccupancyRepositoryAdapter|Repository (implementación)|SpaceOccupancyRepository, LotOccupancyRepository|Spring Data JPA, PostgreSQL|Persisten los agregados con bloqueo optimista (`version`). `countByZone` es una consulta agrupada por zona y estado.|
 |JdbcVehiclePassageRepository|Repository (implementación)|VehiclePassageRepository|JDBC, PostgreSQL|`INSERT … ON CONFLICT DO NOTHING` sobre `vehicle_passages`; elimina los registros con más de 7 días.|
-|JdbcOccupancySnapshotRepository|Repository (implementación)|OccupancySnapshotRepository|JDBC, PostgreSQL|Guarda una foto por minuto; elimina las de más de 8 semanas, el período que usa la heurística de respaldo de Prediction & Advisory.|
-|RedisAvailabilityReadModel|Adapter (read model)|AvailabilityReadModel|Spring Data Redis, Redis Pub/Sub|Guarda la disponibilidad por estacionamiento y zona y el estado de los espacios. Publica cada cambio en un canal de Redis para que todas las réplicas lo entreguen a sus clientes conectados (QAS-04).|
-|StompRealtimeConfiguration|Configuración de mensajería|—|Spring WebSocket, STOMP|Expone el endpoint de suscripción y entrega a cada cliente los cambios recibidos del canal de Redis.|
+|JdbcOccupancySnapshotRepository|Repository (implementación)|OccupancySnapshotRepository|JDBC, PostgreSQL|Guarda una foto por minuto del estacionamiento (`occupancy_snapshots`) y de cada zona (`zone_occupancy_snapshots`); elimina las de más de 8 semanas, el período que usa la heurística de respaldo de Prediction & Advisory.|
+|ThrottledOccupancyBroadcaster|Adapter (tiempo real)|OccupancyRealtimePort|Spring WebSocket, STOMP|Entrega a los clientes suscritos a un estacionamiento los cambios de disponibilidad confirmados, como máximo un mensaje por zona por segundo; la disponibilidad por estacionamiento y zona se lee del esquema `occupancy`. Con un broker STOMP en memoria, cada réplica entrega los cambios que procesó a sus propios clientes.|
+|StompRealtimeConfiguration|Configuración de mensajería|—|Spring WebSocket, STOMP|Expone el endpoint de suscripción y autoriza cada suscripción según la institución del token.|
 |ConfigurationLayoutReaderAdapter|Adapter (anti-corruption)|LayoutReader|Llamada en proceso a `ParkingConfigurationFacade`|Traduce el layout publicado al modelo de Occupancy.|
 |OccupancyEventPublisherAdapter|Adapter (eventos)|OccupancyEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos; Analytics los recibe con `@ApplicationModuleListener` después de confirmar la transacción.|
 
@@ -5602,29 +5645,28 @@ La Infrastructure Layer implementa la persistencia, el read model, la difusión 
 
 |Tema|Decisión|
 |-|-|
-|CQRS|Las escrituras actualizan PostgreSQL y luego el read model en Redis; las consultas de ambas vistas de la aplicación leen Redis (DD-04). Si Redis no responde, la consulta se resuelve en PostgreSQL y se informa igual la antigüedad del dato (QAS-06).|
-|Frescura|La cadena detección confirmada, guardado, recálculo, Redis y notificación se hace en el mismo proceso, para cumplir 5 s o menos desde la confirmación hasta la aplicación móvil (QAS-02).|
+|CQRS|Las escrituras actualizan el estado de los espacios y luego la disponibilidad por estacionamiento y zona, que es el read model que leen ambas vistas de la aplicación (DD-04). En el prototipo, ese read model se guarda en el esquema `occupancy` de PostgreSQL; cada respuesta informa la antigüedad del dato (QAS-06).|
+|Frescura|La cadena detección confirmada, guardado, recálculo y notificación se hace en el mismo proceso, para cumplir 5 s o menos desde la confirmación hasta la aplicación móvil (QAS-02).|
 |Propiedad de datos|Este contexto es el único que escribe en el esquema `occupancy` y en el read model. El historial de largo plazo pertenece a Analytics; aquí solo se conservan las fotos por minuto de 8 semanas y los pasos de 7 días. Prediction & Advisory no consulta a Analytics, porque Analytics ya depende de sus eventos y la consulta crearía un ciclo entre módulos que Spring Modulith rechaza.|
-|Multi-tenancy|`tenant_id` se guarda en todas las tablas, y las claves de Redis incluyen la institución. Las consultas filtran por el tenant del token.|
-|Tecnología|Módulo del monolito modular en Java 25 y Spring Boot 4, con el esquema `occupancy` de PostgreSQL y Redis, según DD-01 y DD-04.|
+|Multi-tenancy|`tenant_id` se guarda en todas las tablas. Las consultas y las suscripciones en tiempo real filtran por el tenant del token.|
+|Tecnología|Módulo del monolito modular en Java 25 y Spring Boot 4, con el esquema `occupancy` de PostgreSQL, según DD-01 y DD-04.|
 
 ### 5.4.6. Bounded Context Software Architecture Component Level Diagrams
 
-El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backend, organizado por capas. Muestra la entrada de las detecciones desde Parking Sensing y del layout desde Parking Configuration, el recálculo y la publicación de la disponibilidad, el read model en Redis con la suscripción en tiempo real de la aplicación, y las consultas de Prediction & Advisory y del módulo de composición a través de la fachada.
+El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backend, organizado por capas. Muestra la entrada de las detecciones desde Parking Sensing y del layout desde Parking Configuration, el recálculo y la publicación de la disponibilidad, el read model de disponibilidad con la suscripción en tiempo real de la aplicación, y las consultas de Prediction & Advisory y del módulo de composición a través de la fachada.
 
 #### Containers considerados
 
 | Container | Tecnología | Responsabilidad |
 |---|---|---|
 | Quadrapp Backend | Java 25, Spring Boot 4 (monolito modular) | Mantiene el estado de los espacios, la disponibilidad y el flujo. |
-| Base de datos | PostgreSQL (esquema `occupancy`) | Almacena el estado de los espacios y las zonas, los pasos, el historial reciente y las reconciliaciones. |
-| Read model de disponibilidad | Redis | Sirve la disponibilidad a ambas vistas de la aplicación, y difunde los cambios entre réplicas. |
+| Base de datos | PostgreSQL (esquema `occupancy`) | Almacena el estado de los espacios y las zonas, el read model de disponibilidad, los pasos, el historial reciente y las reconciliaciones. |
 
 #### Componentes del módulo Occupancy
 
 | Componente | Capa | Responsabilidad | Tecnología | Clases que lo componen |
 |---|---|---|---|---|
-| Occupancy Query Controller | Interface | Disponibilidad, estado de los espacios y flujo. | Spring MVC `@RestController` | OccupancyQueryController |
+| Occupancy Query Controller | Interface | Disponibilidad por estacionamiento, zona y nivel, estado de los espacios e historial por zona. | Spring MVC `@RestController` | OccupancyQueryController |
 | Occupancy Realtime Endpoint | Interface | Suscripción a los cambios de un estacionamiento. | Spring WebSocket, STOMP | OccupancyRealtimeEndpoint, StompRealtimeConfiguration |
 | Occupancy Facade | Interface | Open Host Service en proceso. | Spring bean | OccupancyFacade y las vistas `*View` |
 | Sensing Event Listener | Interface | Capa anticorrupción de los eventos de Parking Sensing. | `@ApplicationModuleListener` | SensingEventListener |
@@ -5634,7 +5676,7 @@ El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backe
 | Occupancy Query Handlers | Application | Casos de uso de lectura. | Spring `@Service` | Queries y Query Handlers |
 | Occupancy Aggregates | Domain | Reglas del estado, la disponibilidad y el flujo. | Java (dominio puro) | SpaceOccupancy, LotOccupancy, Value Objects y enumeraciones |
 | Occupancy Repositories | Infrastructure | Persistencia en el esquema `occupancy`. | Spring Data JPA, JDBC | *RepositoryAdapter, JdbcVehiclePassageRepository, JdbcOccupancySnapshotRepository |
-| Availability Read Model | Infrastructure | Read model y difusión entre réplicas. | Spring Data Redis, Pub/Sub | RedisAvailabilityReadModel |
+| Availability Read Model | Infrastructure | Mantiene la disponibilidad por estacionamiento y zona y avisa cada cambio al endpoint en tiempo real. | Spring Data JPA, STOMP | LotOccupancyRepositoryAdapter, ThrottledOccupancyBroadcaster |
 | Layout Reader Adapter | Infrastructure | Lee el layout publicado. | Adaptador Java | ConfigurationLayoutReaderAdapter |
 | Occupancy Event Publisher | Infrastructure | Publica `OccupancyUpdated` y `EntryExitRecorded`. | Eventos de aplicación de Spring | OccupancyEventPublisherAdapter |
 
@@ -5653,7 +5695,7 @@ El diagrama presenta los dos agregados con su entidad, Value Objects y enumeraci
 
 #### 5.4.7.2. Bounded Context Database Design Diagram
 
-El esquema `occupancy` de PostgreSQL separa el estado de cada espacio (`space_occupancy`) del estado del estacionamiento (`lot_occupancy` y `zone_occupancy`), igual que los agregados. `vehicle_passages` usa el `eventId` de Parking Sensing como clave para no registrar dos veces un paso, y `occupancy_snapshots` guarda el historial reciente por minuto. No hay claves foráneas hacia otros esquemas: la estructura del estacionamiento se referencia por identificador (CON-02). El read model de Redis no se incluye porque es una proyección que se reconstruye desde estas tablas.
+El esquema `occupancy` de PostgreSQL separa el estado de cada espacio (`space_occupancy`) del estado del estacionamiento (`lot_occupancy` y `zone_occupancy`), igual que los agregados. `vehicle_passages` usa el `eventId` de Parking Sensing como clave para no registrar dos veces un paso, y `occupancy_snapshots` y `zone_occupancy_snapshots` guardan el historial reciente por minuto del estacionamiento y de cada zona. No hay claves foráneas hacia otros esquemas: la estructura del estacionamiento se referencia por identificador (CON-02). El read model de Redis no se incluye porque es una proyección que se reconstruye desde estas tablas.
 
 ![Occupancy Database Design Diagram](./assets/capitulo-05/OccupancyDatabaseDesignDiagram.png)
 
@@ -5671,7 +5713,7 @@ Este Bounded Context soporta principalmente:
 - US13, US14 y US15 — Recibir asesoría de llegada (probabilidad de encontrar espacio, categoría y confianza) a partir del tiempo estimado de llegada (ETA).
 - US36 — Conocer la próxima disponibilidad cuando el estacionamiento está lleno.
 - TS07 — Servicio de predicción de ocupación con modelo principal y respaldo (FALLBACK).
-- TS02 — Es consumido por el módulo de composición (`GET /mobile/home`) para componer la pantalla de inicio.
+- TS02 y TS17 — Aporta la saturación prevista al modelo de lectura de la vista de operación (`GET /api/v1/parking-lots/{parkingLotId}/overview`); la pantalla de inicio de la app consulta directamente la ocupación, los pronósticos y la asesoría.
 - US35 — Regenerar los pronósticos cuando se registra o se cancela un evento del campus.
 
 
@@ -5738,8 +5780,8 @@ La siguiente tabla resume las clases e interfaces principales requeridas por Pre
 | ForecastScheduler | Interface | Dispara de forma periódica la generación de pronósticos. | Command Handler dependencies | generateForecasts() |
 | CampusEventListener | Interface | Consumer de los eventos `CampusEventProvided` y `CampusEventCancelled` de Parking Configuration. | Event Handler dependency | on() |
 | CampusEventChangedEventHandler | Application | Event Handler que decide si un evento del campus obliga a regenerar los pronósticos. | Dependencies | handle() |
-| ArrivalAdviceRequest | Interface | Representación de la solicitud de asesoría. Solo admite dos campos. | lotId, etaMinutes | — |
-| ForecastResponse | Interface | Representación del pronóstico entregado al cliente. | lotId, horizon, expectedOccupancyPct, confidence, method, generatedAt, validUntil, saturation, serverTime | — |
+| ArrivalAdviceRequest | Interface | Representación de la solicitud de asesoría. Solo admite dos campos. | parkingLotId, etaMinutes | — |
+| ForecastResponse | Interface | Representación del pronóstico entregado al cliente. | parkingLotId, horizon, expectedOccupancyPct, confidence, method, generatedAt, validUntil, saturation, serverTime | — |
 | ArrivalAdviceResponse | Interface | Representación de la asesoría entregada al cliente. | etaMinutes, probabilityOfSpace, category, confidence, horizonUsed, generatedAt, serverTime | — |
 | NextAvailabilityResponse | Interface | Representación de la próxima disponibilidad entregada al cliente. | available, minMinutes, maxMinutes, reason, serverTime | — |
 | ForecastRepositoryAdapter | Infrastructure | Implementa la persistencia de pronósticos sobre la tabla `prediction.forecasts`. | Persistence dependency | save(), findById(), findLatest(), findLatestByLot() |
@@ -6123,7 +6165,7 @@ Methods
 16. La próxima disponibilidad solo se estima cuando no hay espacios libres; un espacio sin dato (UNKNOWN) nunca cuenta como libre.
 17. Si el estacionamiento está lleno y no hubo salidas en la ventana de flujo, se informa NO_EXITS y no se estima. Si las hubo, el rango se calcula como `ventana / salidas`, ampliado por `rangeSpread`, con un mínimo de 1 minuto.
 18. La asesoría y la próxima disponibilidad se calculan en cada solicitud y no se persisten.
-19. El servidor recibe solo `lotId` y `etaMinutes`; nunca recibe, guarda ni registra coordenadas ni trayectos.
+19. El servidor recibe solo `parkingLotId` y `etaMinutes`; nunca recibe, guarda ni registra coordenadas ni trayectos.
 20. Todo acceso se realiza dentro de la institución del usuario autenticado.
 21. El contexto no modifica el estado de Occupancy, no procesa señales de sensores y no calcula las métricas de precisión que muestra Analytics.
 
@@ -6149,14 +6191,14 @@ Methods
 
 |Nombre|Tipo de retorno|Visibilidad|Descripción|
 |-|-|-|-|
-|getForecast(lotId: UUID, horizon: Integer)|`ResponseEntity<ForecastResponse>`|Public|`GET /api/v1/forecasts?lotId={lotId}&horizon={15,30,45,60}`. Un pronóstico vencido se devuelve igual; el cliente compara `validUntil` con `serverTime`.|
-|getNextAvailability(lotId: UUID)|`ResponseEntity<NextAvailabilityResponse>`|Public|`GET /api/v1/forecasts/{lotId}/next-availability`. Devuelve el rango o el motivo de no estimación.|
+|getForecast(parkingLotId: UUID, horizon: Integer)|`ResponseEntity<ForecastResponse>`|Public|`GET /api/v1/parking-lots/{parkingLotId}/forecasts?horizon={15,30,45,60}`. Un pronóstico vencido se devuelve igual; el cliente compara `validUntil` con `serverTime`.|
+|getNextAvailability(parkingLotId: UUID)|`ResponseEntity<NextAvailabilityResponse>`|Public|`GET /api/v1/parking-lots/{parkingLotId}/forecasts/next-availability`. Devuelve el rango o el motivo de no estimación.|
 
 Respuesta de `getForecast`:
 
 ```json
 {
-  "lotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "horizon": 30, "expectedOccupancyPct": 86.5,
+  "parkingLotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "horizon": 30, "expectedOccupancyPct": 86.5,
   "confidence": { "value": 0.72, "level": "MEDIUM" }, "method": "PRIMARY_MODEL",
   "generatedAt": "2026-03-10T13:41:05.120Z", "validUntil": "2026-03-10T14:11:05.120Z",
   "saturation": { "expectedAt": "2026-03-10T14:02:00Z", "pct": 90 }, "serverTime": "2026-03-10T13:44:12.400Z"
@@ -6174,7 +6216,7 @@ Respuesta de `getForecast`:
 
 |Nombre|Categoría|Descripción|
 |-|-|-|
-|ArrivalAdviceController|Controller (REST)|Recibe `lotId` y `etaMinutes` y devuelve la asesoría de llegada.|
+|ArrivalAdviceController|Controller (REST)|Recibe `parkingLotId` y `etaMinutes` y devuelve la asesoría de llegada.|
 
 Attributes
 
@@ -6191,7 +6233,7 @@ Methods
 Solicitud y respuesta:
 
 ```json
-{ "lotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "etaMinutes": 20 }
+{ "parkingLotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "etaMinutes": 20 }
 
 { "etaMinutes": 20, "probabilityOfSpace": 0.64, "category": "LIMITED",
   "confidence": { "value": 0.55, "level": "MEDIUM" }, "horizonUsed": 30,
@@ -6250,8 +6292,8 @@ Methods
 
 |Nombre|Categoría|Atributos|Descripción|
 |-|-|-|-|
-|ArrivalAdviceRequest|Request DTO|lotId, etaMinutes|Entrada de la asesoría; no admite otros campos.|
-|ForecastResponse|Response DTO|lotId, horizon, expectedOccupancyPct, confidence, method, modelVersion, generatedAt, validUntil, saturation, serverTime|Pronóstico entregado al cliente.|
+|ArrivalAdviceRequest|Request DTO|parkingLotId, etaMinutes|Entrada de la asesoría; no admite otros campos.|
+|ForecastResponse|Response DTO|parkingLotId, horizon, expectedOccupancyPct, confidence, method, modelVersion, generatedAt, validUntil, saturation, serverTime|Pronóstico entregado al cliente.|
 |ArrivalAdviceResponse|Response DTO|etaMinutes, probabilityOfSpace, category, confidence, horizonUsed, generatedAt, serverTime|Asesoría entregada al cliente.|
 |NextAvailabilityResponse|Response DTO|available, minMinutes, maxMinutes, reason, serverTime|Próxima disponibilidad entregada al cliente.|
 
@@ -6379,7 +6421,7 @@ El modelo no es un servicio web: se entrena fuera del backend y se ejecuta dentr
 |Publicación|El trabajo exporta el modelo con `skl2onnx` como `model-vN.onnx`, junto con un metadato que declara la versión, la fecha, el orden de las variables y el MAE por horizonte. `OnnxModelRunner` carga la versión más reciente sin reiniciar el backend.|
 |Respaldo|Sin modelo cargado o ante un error de inferencia, se aplica la regla 6 con confianza LOW.|
 
-Cuando una corrida termina, el backend publica en `/topic/parking-lots/{lotId}/forecasts` un aviso de que hay pronósticos nuevos. La app vuelve a pedir la asesoría de llegada con el último tiempo estimado, descontando los minutos transcurridos, sin volver a calcular la ruta.
+Cuando una corrida termina, el backend publica en `/topic/parking-lots/{parkingLotId}/forecasts` un aviso de que hay pronósticos nuevos. La app vuelve a pedir la asesoría de llegada con el último tiempo estimado, descontando los minutos transcurridos, sin volver a calcular la ruta.
 
 ### 5.5.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -6399,7 +6441,7 @@ El diagrama descompone el módulo Prediction & Advisory dentro del contenedor Qu
 | Componente | Capa | Responsabilidad | Tecnología | Clases que lo componen |
 |---|---|---|---|---|
 | Forecast Query Controller | Interface | Recibe consultas de pronóstico y próxima disponibilidad. | Spring MVC `@RestController` | ForecastQueryController, ForecastResponse, NextAvailabilityResponse |
-| Arrival Advice Controller | Interface | Recibe `lotId` y `etaMinutes`. | Spring MVC `@RestController` | ArrivalAdviceController, ArrivalAdviceRequest, ArrivalAdviceResponse |
+| Arrival Advice Controller | Interface | Recibe `parkingLotId` y `etaMinutes`. | Spring MVC `@RestController` | ArrivalAdviceController, ArrivalAdviceRequest, ArrivalAdviceResponse |
 | Prediction Advisory Facade | Interface | Punto de entrada de los casos de uso para los controladores REST. | Spring bean | PredictionAdvisoryFacade |
 | Forecast Scheduler | Interface | Dispara la generación periódica. | Spring `@Scheduled` | ForecastScheduler |
 | Campus Event Listener | Interface | Recibe los eventos del campus y solicita la regeneración. | `@ApplicationModuleListener` | CampusEventListener, CampusEventChangedEventHandler |
@@ -6793,10 +6835,10 @@ Los resultados se agrupan por estacionamiento, horizonte (15, 30, 45 y 60 minuto
 
 |Método y ruta|Respuesta|
 |-|-|
-|`GET /api/v1/analytics/occupancy?lotId={lotId}&from={from}&to={to}&zoneId={zoneId}`|200 con la ocupación agregada por hora y por día; 400 si el rango es inválido.|
-|`GET /api/v1/analytics/peak-hours?lotId={lotId}&from={from}&to={to}`|200 con los períodos de mayor ocupación; si el historial no alcanza, lo indica y no devuelve horas pico (regla 12).|
-|`GET /api/v1/analytics/demand-patterns?lotId={lotId}&from={from}&to={to}`|200 con la ocupación promedio por día de la semana y franja horaria.|
-|`GET /api/v1/analytics/prediction-accuracy?lotId={lotId}&from={from}&to={to}`|200 con el MAE y el porcentaje dentro del margen por horizonte y versión del modelo.|
+|`GET /api/v1/analytics/occupancy?parkingLotId={parkingLotId}&from={from}&to={to}&zoneId={zoneId}`|200 con la ocupación agregada por hora y por día; 400 si el rango es inválido.|
+|`GET /api/v1/analytics/peak-hours?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con los períodos de mayor ocupación; si el historial no alcanza, lo indica y no devuelve horas pico (regla 12).|
+|`GET /api/v1/analytics/demand-patterns?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con la ocupación promedio por día de la semana y franja horaria.|
+|`GET /api/v1/analytics/prediction-accuracy?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con el MAE y el porcentaje dentro del margen por horizonte y versión del modelo.|
 
 
 **Ámbito institucional de las consultas:**
@@ -7493,10 +7535,10 @@ La siguiente tabla resume las clases e interfaces principales de Notifications. 
 | NotificationSubscriptionRepository, NotificationPreferencesRepository, NotificationRuleRepository, NotifiedConditionRepository, DeviceRegistrationRepository, NotificationRepository | Domain | Repository. Abstracciones de persistencia de cada agregado. | — | save(), findById(), findBy…(), deleteByUser(), lastSentAt(), findRetryable() |
 | SubscriptionCreated, SubscriptionCancelled, PreferenceUpdated, NotificationRuleConfigured, DeviceTokenInvalidated, UserNotificationDelivered, PushSent, NotificationSkipped | Domain | Domain Events publicados. | Ver 5.7.1 | — |
 | *Command y *CommandHandler | Application | Casos de uso de escritura: suscripciones, preferencias, dispositivos, reglas, generación, envío y reintento de alertas. | Dependencies | handle() |
-| *Query y *QueryHandler | Application | Casos de uso de lectura: suscripciones, preferencias, reglas e historial. | Dependencies | handle() |
+| *Query y *QueryHandler | Application | Casos de uso de lectura: suscripciones, preferencias y reglas. | Dependencies | handle() |
 | SaturationPredictedEventHandler, LowAvailabilityEventHandler, StaleDataEventHandler, CampusEventChangedEventHandler, RoleAssignedEventHandler | Application | Event Handlers. Identifican a los destinatarios de cada tipo de alerta y ejecutan `RaiseAlertCommand` o `CloseConditionCommand`. | Dependencies | handle() |
 | PushSender, NotificationMessageCatalog, ParkingLotDirectory, OccupancyReader, IdentityContext, NotificationEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.7.3 |
-| SubscriptionController, PreferencesController, DeviceController, RuleController, HistoryController | Interface | Controllers REST. | Handler dependencies | Ver 5.7.2 |
+| SubscriptionController, PreferencesController, DeviceController, RuleController | Interface | Controllers REST. | Handler dependencies | Ver 5.7.2 |
 | PredictionEventConsumer, OccupancyEventConsumer, SensingEventConsumer, ConfigurationEventConsumer, IamEventConsumer, NotificationRetryScheduler | Interface | Consumers de los eventos de los demás módulos y proceso programado de reintentos. | Handler dependencies | on(), retryFailedNotifications() |
 | *RepositoryAdapter | Infrastructure | Implementan los repositorios sobre el esquema `notifications`. | Persistence dependency | save(), find…() |
 | PushGatewayAdapter, MessageCatalogAdapter, ParkingLotDirectoryAdapter, OccupancyReaderAdapter, IdentityContextAdapter, NotificationEventPublisherAdapter | Infrastructure | Implementaciones de los puertos de salida. | Integration dependencies | Ver 5.7.4 |
@@ -7808,7 +7850,7 @@ Los atributos de cada evento salen solo de datos que el agregado ya guarda o que
 
 ### 5.7.2. Interface Layer
 
-La Interface Layer expone las capacidades de Notifications a las vistas del conductor y de operación de la aplicación móvil, recibe los eventos de Prediction & Advisory, Occupancy, Parking Sensing, Parking Configuration e IAM, y dispara el proceso programado de reintentos. Recibe solicitudes o eventos, valida su forma, los transforma en Commands o Queries y delega en la Application Layer. No contiene reglas de negocio. Las rutas HTTP requieren una sesión vigente: el usuario, la institución y el rol se toman del token validado por la capa de seguridad del backend (`UserIdentityProvided`), de modo que las respuestas incluyen solo los datos del propio usuario (CON-08). El idioma de la solicitud (en_US o es_419) se toma de su encabezado `Accept-Language`, con en_US por defecto.
+La Interface Layer expone las capacidades de Notifications a las vistas del conductor y de operación de la aplicación móvil, recibe los eventos de Prediction & Advisory, Occupancy, Parking Sensing, Parking Configuration e IAM, y dispara el proceso programado de reintentos. Recibe solicitudes o eventos, valida su forma, los transforma en Commands o Queries y delega en la Application Layer. No contiene reglas de negocio. Las rutas HTTP, salvo la eliminación de un token de dispositivo, requieren una sesión vigente: el usuario, la institución y el rol se toman del token validado por la capa de seguridad del backend (`UserIdentityProvided`), de modo que las respuestas incluyen solo los datos del propio usuario (CON-08). El idioma de la solicitud (en_US o es_419) se toma de su encabezado `Accept-Language`, con en_US por defecto.
 
 **Controllers REST**
 
@@ -7816,14 +7858,15 @@ La Interface Layer expone las capacidades de Notifications a las vistas del cond
 |-|-|-|-|
 |SubscriptionController|`POST /api/v1/notification-subscriptions`|Envía `CreateSubscriptionCommand`; 201 con la suscripción creada; 404 si el estacionamiento no pertenece a la institución del usuario|TS12, US33|
 |SubscriptionController|`GET /api/v1/notification-subscriptions`|Ejecuta `GetSubscriptionsQuery`; 200 con las suscripciones del usuario|US33 (ruta propuesta)|
-|SubscriptionController|`DELETE /api/v1/notification-subscriptions/{id}`|Envía `CancelSubscriptionCommand`; 204; conserva las demás suscripciones|US33 (ruta propuesta)|
+|SubscriptionController|`DELETE /api/v1/notification-subscriptions/{subscriptionId}`|Envía `CancelSubscriptionCommand`; 204; conserva las demás suscripciones|US33 (ruta propuesta)|
 |PreferencesController|`PUT /api/v1/notification-preferences`|`PreferenceUpdated`: envía `UpdatePreferencesCommand`; 200 y aplicación a los envíos posteriores; 400 si incluye un tipo no dirigido a conductores|TS12, US24|
 |PreferencesController|`GET /api/v1/notification-preferences`|Ejecuta `GetPreferencesQuery`; 200 con las preferencias actuales|US24 (ruta propuesta)|
-|DeviceController|`POST /api/v1/notification-devices`|Envía `RegisterDeviceCommand` con el token FCM, la plataforma (ANDROID o IOS) y el idioma de la solicitud; 201 si registra el token, 200 si ya existía y lo actualiza|US33, escenario 2 (ruta propuesta)|
-|DeviceController|`DELETE /api/v1/notification-devices/{token}`|Envía `DeregisterDeviceCommand`; 204. La aplicación móvil la invoca al cerrar sesión|US02, CON-07 (ruta propuesta)|
-|RuleController|`PUT /api/v1/notification-rules`|`NotificationRuleConfigured`: envía `ConfigureNotificationRuleCommand`; 200 con la regla guardada; 403 si el rol no es ADMIN|Canvas (ruta propuesta)|
-|RuleController|`GET /api/v1/notification-rules?parkingLotId={lotId}`|Ejecuta `GetNotificationRulesQuery`; 200 con las reglas del estacionamiento|US40|
-|HistoryController|`GET /api/v1/notifications`|`NotificationHistoryProvided`: ejecuta `GetNotificationHistoryQuery`; 200 con el historial de notificaciones del usuario|Canvas (ruta propuesta)|
+|DeviceController|`POST /api/v1/device-tokens`|Envía `RegisterDeviceCommand` con el token FCM, la plataforma (ANDROID o IOS) y el idioma de la solicitud; 201 si registra el token, 200 si ya existía y lo actualiza|US33, escenario 2 (ruta propuesta)|
+|RuleController|`GET /api/v1/parking-lots/{parkingLotId}/notification-rules`|Ejecuta `GetNotificationRulesQuery`; 200 con la regla de cada tipo de alerta del estacionamiento (habilitada e intervalo mínimo); 403 si el rol no es ADMIN; 404 si el estacionamiento no pertenece a la institución|US40|
+|RuleController|`PUT /api/v1/parking-lots/{parkingLotId}/notification-rules`|`NotificationRuleConfigured`: reemplaza el conjunto de reglas del estacionamiento y envía un `ConfigureNotificationRuleCommand` por cada tipo de alerta del cuerpo; 200 con las reglas guardadas; 400 si un valor no es válido; 403 si el rol no es ADMIN; 404 si el estacionamiento no pertenece a la institución. El umbral de disponibilidad limitada es un parámetro de operación del estacionamiento y se cambia con `PATCH /api/v1/parking-lots/{parkingLotId}`|US40|
+|DeviceController|`DELETE /api/v1/device-tokens/{token}`|Envía `DeregisterDeviceCommand`; 204. Ruta pública, porque el token del dispositivo es el secreto; la aplicación móvil la invoca al cerrar sesión|US02, CON-07 (ruta propuesta)|
+
+Las alertas se entregan solo como notificaciones push, por lo que la API no expone un historial de notificaciones; los registros de `Notification` sirven para la deduplicación y los reintentos.
 
 **Event Consumers**
 
@@ -7856,7 +7899,7 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |UpdatePreferencesCommand|userId, tenantId, enabled, enabledTypes|UpdatePreferencesCommandHandler|NotificationPreferencesRepository, NotificationEventPublisher, Clock|US24, TS12|
 |RegisterDeviceCommand|userId, tenantId, role, token, platform, locale|RegisterDeviceCommandHandler|DeviceRegistrationRepository, Clock|US33|
 |DeregisterDeviceCommand|userId, token|DeregisterDeviceCommandHandler|DeviceRegistrationRepository|US02, CON-07|
-|ConfigureNotificationRuleCommand|tenantId, parkingLotId, alertType, enabled, minIntervalMinutes|ConfigureNotificationRuleCommandHandler|NotificationRuleRepository, NotificationEventPublisher, Clock|Canvas|
+|ConfigureNotificationRuleCommand|tenantId, parkingLotId, alertType, enabled, minIntervalMinutes|ConfigureNotificationRuleCommandHandler|NotificationRuleRepository, NotificationEventPublisher, Clock|US40|
 |RaiseAlertCommand|tenantId, parkingLotId, type, recipients (userId y segmento), conditionKey, messageParams, occurredAt|RaiseAlertCommandHandler|NotificationPreferencesRepository, NotificationRuleRepository, NotifiedConditionRepository, NotificationRepository, DeviceRegistrationRepository, NotificationMessageCatalog, ParkingLotDirectory, AlertPolicy, DeduplicationPolicy, DispatchNotificationCommandHandler, NotificationEventPublisher, Clock|US23, US24, US33|
 |CloseConditionCommand|conditionKey o (parkingLotId, type)|CloseConditionCommandHandler|NotifiedConditionRepository, Clock|US23|
 |DispatchNotificationCommand|notificationId|DispatchNotificationCommandHandler|NotificationRepository, DeviceRegistrationRepository, PushSender, NotificationEventPublisher, Clock|US23, TS12, DD-07|
@@ -7869,7 +7912,6 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |GetSubscriptionsQuery|userId|GetSubscriptionsQueryHandler|`List<SubscriptionView>`|
 |GetPreferencesQuery|userId|GetPreferencesQueryHandler|PreferencesView|
 |GetNotificationRulesQuery|tenantId, parkingLotId|GetNotificationRulesQueryHandler|`List<NotificationRuleView>`|
-|GetNotificationHistoryQuery|userId|GetNotificationHistoryQueryHandler|`List<NotificationView>` (`NotificationHistoryProvided`)|
 
 **Event Handlers**
 
@@ -8614,6 +8656,14 @@ Se aplican los principios de jerarquía (un solo titular dominante por sección,
 
 *Figura: wireframe de la Landing Page para Desktop Web Browser, elaborado en Figma.*
 
+**Mobile Web Browser**
+
+En la versión para Mobile Web Browser, el wireframe reorganiza la Landing Page en una sola columna de 390 px de ancho y mantiene el orden de las secciones del sitio implementado. La navegación se reduce al logotipo y a un menú hamburguesa que agrupa los enlaces de sección y el contacto institucional. Las tarjetas de pasos, señales y principios se apilan o se agrupan en una cuadrícula de dos columnas, y las llamadas a la acción ocupan todo el ancho para facilitar el toque. El formulario de contacto presenta un campo por fila con su etiqueta visible.
+
+![Wireframe de la Landing Page para Mobile Web Browser](assets/capitulo-06/landing/landing-wireframe-mobile-web.png)
+
+*Figura: wireframe de la Landing Page para Mobile Web Browser, elaborado en Figma ([ver en Figma](https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=154-2)).*
+
 ### 6.3.2. Landing Page Mock-up
 
 El mock-up aplica sobre el wireframe el Design System de la sección 6.1, sin cambiar la estructura ni los textos.
@@ -8629,6 +8679,14 @@ El mock-up aplica sobre el wireframe el Design System de la sección 6.1, sin ca
 ![Mock-up de la Landing Page para Desktop Web Browser](assets/capitulo-06/landing/landing-mockup-desktop.png)
 
 *Figura: mock-up de la Landing Page para Desktop Web Browser, elaborado en Figma.*
+
+**Mobile Web Browser**
+
+El mock-up para Mobile Web Browser aplica sobre el wireframe móvil la misma paleta, tipografía e imágenes de la versión de escritorio. La portada combina la fotografía del campus con un degradado azul petróleo que conserva el contraste del texto blanco. La vista previa de la aplicación muestra los horizontes de 15 a 60 minutos con los colores de estado acompañados de su porcentaje. Los botones "Descargar para iOS" y "Descargar para Android" conducen a la descarga de la aplicación móvil, y el pie de página incluye el acceso a la consola web, de modo que las llamadas a la acción dirigen a las aplicaciones.
+
+![Mock-up de la Landing Page para Mobile Web Browser](assets/capitulo-06/landing/landing-mockup-mobile-web.png)
+
+*Figura: mock-up de la Landing Page para Mobile Web Browser, elaborado en Figma ([ver en Figma](https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=154-343)).*
 
 ## 6.4. Applications UX/UI Design
 
@@ -8976,7 +9034,34 @@ Los user flows muestran, sobre los mock-ups, el camino que sigue un usuario para
 
 ## 6.5. Applications Prototyping
 
-El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. En el siguiente video se muestra el recorrido de cada uno.
+El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. Las interacciones del prototipo se definieron con criterios que se apoyan directamente en los sistemas de navegación de la sección 6.2.5, de modo que cada transición del prototipo corresponde a un elemento de navegación ya descrito y a una necesidad concreta del usuario: anticipar la disponibilidad antes de llegar al campus, supervisar la operación del turno o dar de alta una universidad.
+
+| Criterio de interacción | Cómo se aplica en el prototipo | Relación con el sistema de navegación (6.2.5) |
+|---|---|---|
+| **Visibilidad del estado en tiempo real** | Los espacios se muestran como Libre, Ocupada o Sin datos; cada consulta indica la antigüedad del dato y avisa cuando está desactualizado o cuando una predicción tiene confianza baja. En la vista de administración, la capacidad, los espacios libres, ocupados y desconocidos, el flujo y la saturación prevista se actualizan sin recargar la pantalla. | **Indicadores de estado** y **Retroalimentación visual** de la vista del conductor; **Dashboard de operación** de la vista de administración. |
+| **Retroalimentación inmediata** | Cada acción produce una respuesta visible: la sección seleccionada queda resaltada y la información cambia en cuanto el usuario elige otro estacionamiento, zona u horizonte. | **Retroalimentación visual** y **Selector de horizonte** del conductor; **Estado de la sección activa** del administrador. |
+| **Consistencia** | Las tres vistas usan los mismos colores, etiquetas de estado y componentes definidos en las guías de estilo (6.1), y cada aplicación mantiene un único punto de navegación principal visible en todas sus pantallas. | **Menú inferior (tab bar)** del conductor, **Barra de navegación** del administrador y **Barra lateral** de la consola web. |
+| **Revelación progresiva** | La información se presenta de lo general a lo específico, sin mostrar todo al mismo tiempo: del estacionamiento a sus zonas y de la zona a sus espacios; en la administración, de la institución al espacio; en la consola web, el alta se divide en tres pasos. | **Navegación jerárquica** de ambas vistas de la aplicación móvil (Inicio → Elegir estacionamiento → Zonas → Zona → Mapa o lista de espacios, e Institución → Estacionamiento → Zona → Nivel → Espacio) y **Alta de universidad** de la consola web. |
+| **Prevención de errores** | El prototipo limita las opciones a valores válidos y advierte antes de que el usuario actúe con información incompleta: el selector de horizonte solo ofrece 15, 30, 45 y 60 minutos, la asesoría de llegada avisa "Activa tu ubicación para ver la asesoría de llegada" si falta el permiso, y el alta de universidad valida que ningún dominio pertenezca a otra universidad antes de crearla. | **Selector de horizonte** e **Indicadores de estado** del conductor; **Alta de universidad** de la consola web. |
+| **Acceso contextual con pocos pasos** | Las acciones aparecen junto a la información a la que se refieren: "Cómo llegar" se abre desde la predicción, la configuración de un estacionamiento incluye su distribución y las notificaciones push llevan directamente a la pantalla relacionada con la alerta. | **Navegación contextual** de ambas vistas de la aplicación móvil y **Ficha de universidad** de la consola web. |
+
+Con estos criterios, el prototipo permite validar el recorrido principal de cada aplicación antes de su implementación. A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+
+**Aplicación móvil (vista del conductor y vista de administración)**
+
+*[Pendiente del equipo: captura del video del prototipo de la aplicación móvil.]*
+
+Link de video (Microsoft Stream): *[Pendiente del equipo]*
+
+**Consola web de plataforma**
+
+*[Pendiente del equipo: captura del video del prototipo de la consola web de plataforma.]*
+
+Link de video (Microsoft Stream): *[Pendiente del equipo]*
+
+**Recorrido general del prototipo**
+
+En el siguiente video se muestra el recorrido de los tres tipos de usuario en una sola grabación.
 ![Prototype](./assets/capitulo-07/prototype_video.png)
 
 Link de video: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
@@ -9032,6 +9117,11 @@ La solución contempla repositorios para sus principales productos digitales, ma
 | Landing Page | Landing_Page | [https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page](https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page) |
 | Mobile Application | quadrapp-frontend-mobile | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile) |
 | Web Services / Backend | quadrapp-backend | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend) |
+| Web Application / Admin Web (consola web en Vue 3 y Vuetify) | quadrapp-admin-web | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web) |
+| IoT Edge Application (edge gateway en Python y Flask) | quadrapp-edge | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-edge](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-edge) |
+| IoT Embedded Application (firmware ESP32 en C++ con PlatformIO) | quadrapp-embeddedapp | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-embeddedapp](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-embeddedapp) |
+
+El firmware del nodo de sensado se simula en Wokwi: [https://wokwi.com/projects/482086649390050305](https://wokwi.com/projects/482086649390050305). Por ahora, los repositorios `quadrapp-admin-web`, `quadrapp-edge` y `quadrapp-embeddedapp` trabajan sobre la rama `main`.
 
 <br>
 
@@ -10660,27 +10750,23 @@ Las tablas siguientes presentan los 49 endpoints publicados en el Sprint 1, agru
 
 #### 7.2.1.7. Software Deployment Evidence for Sprint Review
 
-En el Sprint 1 se desplegaron los tres productos según la configuración descrita en la sección 7.1.4:
+En el Sprint 1 se desplegó la primera versión de los productos digitales de Quadrapp siguiendo la configuración descrita en la sección 7.1.4: la Landing Page en Netlify y los Web Services, el broker MQTT y la base de datos en una instancia EC2 de AWS. La aplicación móvil se compila apuntando a la API desplegada con `API_BASE_URL=https://api.54-198-188-252.sslip.io/api/v1`.
 
-1. **Web Services.** Se creó la cuenta de AWS del proyecto y una instancia EC2 `t4g.small` con Ubuntu 24.04, una Elastic IP y un security group que solo abre los puertos 443 (HTTPS) y 8883 (MQTT sobre TLS). La instancia ejecuta con Docker Compose el backend, PostgreSQL, el broker Mosquitto y Caddy, que obtiene los certificados de Let's Encrypt. La administración se hace con AWS Systems Manager, sin acceso SSH, y los secretos se guardan en Parameter Store.
-2. **Despliegue continuo.** Cada push a `main` del repositorio `quadrapp-backend` ejecuta el workflow `backend-image` de GitHub Actions: corre las pruebas, publica la imagen en GitHub Container Registry y la despliega en la instancia mediante Systems Manager, con un rol de AWS asumido por OIDC y reversión automática si la nueva versión no responde.
-3. **Landing Page.** El sitio estático en Astro se publicó en Netlify: [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app).
+**Landing Page.** El sitio estático generado con Astro se publica en Netlify desde la rama `main` del repositorio `Landing_Page`, en [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app). El primer despliegue a producción se publicó el 9 de octubre de 2026 a partir del commit `1bde5be`.
+
+![Despliegue de la Landing Page en Netlify](assets/capitulo-07/netlify-deploy.jpeg)
+
+**Web Services, broker MQTT y base de datos.** Se creó la cuenta de AWS del proyecto y la instancia EC2 `quadrapp-prod` (`t4g.small`, región `us-east-1`, Ubuntu 24.04), que está en estado *Running*, con una Elastic IP (IP pública `54.198.188.252`), IMDSv2 obligatorio y un security group que solo abre los puertos 443 (HTTPS) y 8883 (MQTT sobre TLS). En ella corren con Docker Compose los contenedores `caddy`, `backend`, `mosquitto` y `postgres`; Caddy obtiene los certificados de Let's Encrypt. La administración se hace con AWS Systems Manager, sin acceso SSH, y los secretos se guardan en Parameter Store. La API desplegada responde en [https://api.54-198-188-252.sslip.io](https://api.54-198-188-252.sslip.io).
+
+![Instancia EC2 quadrapp-prod en la consola de AWS](assets/capitulo-07/aws-ec2-quadrapp-prod.png)
+
+**Despliegue continuo de los Web Services.** Cada push a `main` del repositorio `quadrapp-backend` ejecuta el workflow `backend-image` de GitHub Actions: corre las pruebas, publica la imagen en GitHub Container Registry y la despliega en la instancia mediante Systems Manager, con un rol de AWS asumido por OIDC y reversión automática si la nueva versión no responde. El primer despliegue automático (run 43660210605, commit `f4cb29f`) tardó unos 6,5 minutos desde el merge.
 
 ![Ejecución del workflow de despliegue continuo en GitHub Actions](assets/capitulo-07/deployment-github-actions.png)
 
 *Figura: ejecución del workflow `backend-image` que probó, publicó y desplegó en producción la versión de `main` del backend.*
 
-La API desplegada responde en [https://api.54-198-188-252.sslip.io](https://api.54-198-188-252.sslip.io), y la aplicación móvil se compila apuntando a ella con `API_BASE_URL=https://api.54-198-188-252.sslip.io/api/v1`.
-
-En el Sprint 1 se desplegó la primera versión de los productos digitales de Quadrapp siguiendo la configuración de la sección 7.1.4: la Landing Page en Netlify y los Web Services, el broker MQTT y la base de datos en una instancia EC2 de AWS.
-
-**Landing Page.** El sitio estático generado con Astro se publica en Netlify desde la rama `main` del repositorio `Landing_Page`. El primer despliegue a producción se publicó el 9 de octubre de 2026 a partir del commit `1bde5be`.
-
-![Despliegue de la Landing Page en Netlify](assets/capitulo-07/netlify-deploy.jpeg)
-
-**Web Services, broker MQTT y base de datos.** La instancia `quadrapp-prod` (`t4g.small`, región `us-east-1`) está en estado *Running*, con la IP pública `54.198.188.252` y IMDSv2 obligatorio. En ella corren con Docker Compose los contenedores `caddy`, `backend`, `mosquitto` y `postgres`. El backend se despliega automáticamente con GitHub Actions en cada merge a `main`: el primer despliegue automático (run 43660210605, commit `f4cb29f`) tardó unos 6,5 minutos desde el merge.
-
-![Instancia EC2 quadrapp-prod en la consola de AWS](assets/capitulo-07/aws-ec2-quadrapp-prod.png)
+La siguiente tabla resume los puntos de acceso de los productos desplegados.
 
 | Producto | URL |
 | --- | --- |
@@ -10717,24 +10803,214 @@ Durante el Sprint 1, el equipo implementó los tres productos en repositorios se
 
 #### 7.2.2.1. Sprint Planning 2
 
+En el Sprint Planning 2, el equipo revisó los resultados del Sprint 1 y la retroalimentación del tercer hito, y definió el objetivo del segundo sprint de implementación: conectar Quadrapp de punta a punta con sensores reales, completar los productos digitales de la entrega final y reemplazar la predicción de respaldo por un modelo entrenado. El Sprint 2 abarca el trabajo integrado desde el 15 de noviembre hasta el 3 de diciembre de 2026. A continuación se presenta el resumen de la reunión.
+
+| Sprint # | Sprint 2 |
+| --- | --- |
+| **Sprint Planning Background** | |
+| Date | *[Pendiente del equipo]* |
+| Time | *[Pendiente del equipo]* |
+| Location | *[Pendiente del equipo]* |
+| Prepared By | Sulca Sanchez, Piero Angel |
+| Attendees (to planning meeting) | *[Pendiente del equipo]* |
+| Sprint 1 Review Summary | En el Sprint 1 se publicó la Landing Page en Netlify y se desplegó en AWS la primera versión de los Web Services, con los módulos IAM, Parking Configuration, Parking Sensing, Occupancy y Prediction & Advisory y 256 pruebas en verde. La aplicación móvil cubrió el recorrido del conductor conectada a la API desplegada. La revisión del tercer hito pidió un video con la navegación lograda en el sprint, un canal de distribución para la aplicación móvil y la primera versión desplegada de todos los productos digitales. |
+| Sprint 1 Retrospective Summary | El equipo identificó que el contrato de la API descrito en el capítulo V y el implementado en la sección 7.2.1.6 se habían separado, con rutas distintas para un mismo recurso, y acordó unificarlo con reglas REST comunes antes de agregar nuevos endpoints. También acordó integrar en `develop` las ramas de trabajo pendientes antes de abrir otras, porque parte del trabajo terminado aún no llegaba a producción. |
+| **Sprint Goal & User Stories** | |
+| Sprint 2 Goal | Nuestro enfoque es conectar Quadrapp de punta a punta con los sensores del campus y completar los productos digitales de la entrega final. Creemos que esto permite que el equipo de Integra Labs dé de alta universidades desde una consola web, que las lecturas de los sensores lleguen a la ocupación a través del gateway edge y que los conductores reciban predicciones de un modelo entrenado. Esto se confirmará cuando una lectura del nodo sensor llegue por MQTT a la base de datos de producción, la consola web de plataforma esté publicada y los Web Services carguen el modelo entrenado al iniciar. |
+| Sprint 2 Velocity | 44 story points |
+| Sum of Story Points | 44 story points (6 technical stories y 1 user story: TS02, TS05, TS07, TS11, TS12, TS15 y US29) |
+
 #### 7.2.2.2. Sprint Backlog 2
+
+Se presenta el sprint backlog del Sprint 2 de Quadrapp. A diferencia del Sprint 1, cada fila agrupa un bloque de trabajo completo, integrado mediante Pull Request, y no una tarea por endpoint o por pantalla: el bloque indica la historia del Product Backlog que atiende, su estimación en story points, los integrantes que lo realizaron según el historial de commits y su estado al cierre del sprint.
+
+| US ID | US Title | Task ID | Task Title | Estimation | Assigned | Status |
+|---|---|---|---|---|---|---|
+| TS11, TS12 | Implementación de procesamiento histórico para analítica de ocupación; Implementación del sistema de notificaciones y preferencias | T15 | Implementar los Bounded Contexts Analytics y Notifications, los modelos de lectura de las consolas y la ingesta HTTP de lecturas del gateway | 13 | Marcia Melgarejo | Done |
+| TS05 | Configuración de comunicación MQTT para eventos IoT | T16 | Implementar el gateway edge y el nodo sensor, y publicar sus lecturas por MQTT desde el edge desplegado | 5 | Marcia Melgarejo, Piero Sulca | Done |
+| TS02 | Modelos de lectura de composición | T17 | Unificar el contrato REST de los Web Services y de sus clientes | 8 | Piero Sulca | Done |
+| TS15 | Aprovisionamiento de una institución | T18 | Implementar la consola web de plataforma con el alta de universidades y la aceptación de invitaciones | 5 | Piero Sulca | Done |
+| TS07 | Implementación del modelo de predicción de ocupación | T19 | Entrenar el modelo de predicción `model-v1` y cargarlo en producción | 8 | Piero Sulca | Done |
+| US29 | Monitorear la operación del estacionamiento desde la aplicación móvil | T20 | Integrar la vista del administrador universitario en la aplicación móvil | 5 | Marcia Melgarejo, Piero Sulca | Done |
+
+El bloque T17 reúne en una sola tarea la alineación de todas las rutas con las convenciones REST de la sección 5.1: el cambio de rol de un usuario como actualización parcial (`PATCH /iam/users/{userId}`), la configuración de los accesos y del estacionamiento con `PATCH`, la distribución con `ETag` y su publicación como recurso, las rutas de analítica (`peak-hours`, `prediction-accuracy` y `demand-patterns`), las reglas de alertas anidadas bajo el estacionamiento (US40), la baja de un token de dispositivo con `DELETE`, el modelo de lectura `overview` del estacionamiento y las respuestas `201 Created` con `Location`. Los clientes móvil y web se actualizaron en el mismo bloque.
+
+La vista del administrador universitario (T20), desarrollada en la rama `feature/university-administrator-view`, se integró a `develop` con las rutas del contrato unificado (Pull Request #5 de `quadrapp-frontend-mobile`, 1679 pruebas aprobadas) y la Landing Page enlaza la descarga del APK y la consola web (Pull Request #1 de `Landing_Page`).
+
+Quedan pendientes al cierre del Sprint 2:
+
+- La consola web de administración y operación (roles ADMIN y OPERATOR), iniciada en el repositorio `quadrapp-admin-web`, que se conserva en la rama `admin-operator-console` porque la rama `main` publica la consola de plataforma.
+
+Link Trello: [https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog](https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog)
+
+*[Pendiente del equipo: captura del tablero de Trello del Sprint 2]*
 
 #### 7.2.2.3. Development Evidence for Sprint Review
 
+En el Sprint 2 se completaron los Web Services con los módulos Analytics y Notifications, se unificó su contrato REST, se publicó la consola web de plataforma y se conectó la cadena IoT completa, desde el nodo sensor hasta la base de datos de producción:
+
+- **Web Services (`quadrapp-backend`).** Los Bounded Contexts Analytics y Notifications, los modelos de lectura de las consolas, las llaves de gateway con la ingesta HTTP de lecturas, el contrato REST unificado, el modelo de predicción `model-v1` entrenado en `tools/model` y el servicio del gateway edge en el despliegue.
+- **Consola web de plataforma (`quadrapp-admin-web`).** Aplicación en Vue con Vuetify para el rol PLATFORM_ADMIN: panel general, universidades con su alta en tres pasos, ficha de cada universidad, inventario de dispositivos IoT y la página pública de aceptación de invitaciones.
+- **Gateway edge (`quadrapp-edge`).** Servicio en Python con Flask que autentica los nodos sensores, aplica las reglas de borde y publica las lecturas en el broker MQTT de los Web Services.
+- **Nodo sensor (`quadrapp-embeddedapp`).** Firmware del ESP32 simulado en Wokwi, con sensores ultrasónicos y de paso, que envía sus lecturas al edge desplegado.
+- **Aplicación móvil (`quadrapp-frontend-mobile`).** El cliente alineado con el contrato REST unificado.
+
+La tabla agrupa los commits por unidad de trabajo integrada mediante Pull Request: cada fila muestra el commit principal de la rama y resume en el cuerpo lo que reúne. Los repositorios pertenecen a la organización [1ASI0728-2620-9056-Quadrapp](https://github.com/1ASI0728-2620-9056-Quadrapp).
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| quadrapp-backend | feature/analytics-notifications | a7e2589 | feat: add analytics, notifications, admin consoles and gateway ingestion | Bounded Contexts Analytics y Notifications, modelos de lectura de las consolas, llaves de gateway e ingesta HTTP de lecturas (198 archivos; integrado en `develop` con el PR #21). | 28/11/2026 |
+| quadrapp-backend | develop | ecb256c | fix(ci): normalize Maven wrapper properties for Linux. | Configuración del Maven Wrapper para que el pipeline corra en Linux y estabilización de la prueba de corridas de predicción (5 commits). | 02/12/2026 |
+| quadrapp-backend | fix/cors-allowed-origins | 4ffde87 | fix(cors): read allowed origins from CORS_ALLOWED_ORIGINS | Orígenes permitidos configurables para la consola web publicada (PR #22). | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-iam-config | b262383 | feat(api): align IAM and parking configuration REST with the canonical contract | Rutas de IAM y Parking Configuration alineadas con el contrato REST unificado. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-read-side | a118e04 | feat(api): align occupancy, prediction, analytics, notifications and overview routes with the REST contract | Rutas de lectura, analítica, notificaciones y del modelo de lectura `overview` alineadas con el contrato. | 03/12/2026 |
+| quadrapp-backend | feat/prediction-model-v1 | 1b52292 | feat(prediction): train model-v1 on simulated history and mount it in deploy | Entrenamiento del modelo `model-v1`, exportación a ONNX y montaje en el despliegue. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract | 0503894 | feat(deploy): run the edge gateway behind Caddy and publish over MQTT | Servicio del gateway edge en el despliegue y correcciones finales del contrato (3 commits; PR #24 a `develop` y release PR #25 a `main`). | 03/12/2026 |
+| quadrapp-admin-web | main | d60e465 | Initial commit: admin web frontend | Primera versión de la consola web en Vue: inicio de sesión, panel, estacionamientos, dispositivos, analítica, calendario y equipo. | 02/12/2026 |
+| quadrapp-admin-web | main | 1b9f647 | fix(ui): handle nullable device incident categories. | Incidentes de dispositivos sin categoría. | 02/12/2026 |
+| quadrapp-admin-web | chore/vercel-deploy | 66891cf | chore(deploy): add vercel config for the spa | Configuración de Vercel para la aplicación de una sola página (PR #1 y PR #2). | 03/12/2026 |
+| quadrapp-admin-web | admin-operator-console | 49bf4af | refactor(api): align analytics and calendar calls with the rest contract | Consola de administración y operación alineada con el contrato REST. | 03/12/2026 |
+| quadrapp-admin-web | feat/platform-console | b617f07 | feat(console): turn the web app into the platform admin console | Consola de plataforma y página pública de aceptación de invitaciones (3 commits; PR #3). | 03/12/2026 |
+| quadrapp-edge | main | 67c2a28 | feat: add Quadrapp edge gateway | Gateway edge en Python con Flask: registro de nodos, reglas de borde y bandeja de salida local. | 29/11/2026 |
+| quadrapp-edge | feat/mqtt-publisher | 3d929bb | feat(parking-sensing): publish readings to the backend broker over MQTT | Publicación de las lecturas en el broker MQTT de los Web Services (PR #1). | 03/12/2026 |
+| quadrapp-embeddedapp | main | 84da58b | feat: add Quadrapp embedded node | Nodo sensor ESP32 en Wokwi con sensores ultrasónicos, sensores de paso, LEDs y pantalla LCD. | 29/11/2026 |
+| quadrapp-embeddedapp | feat/public-edge | d861a0b | feat(config): send readings to the deployed edge gateway by default | El nodo envía sus lecturas al edge desplegado (PR #1). | 03/12/2026 |
+| quadrapp-frontend-mobile | feat/rest-contract-paths | f254668 | feat(api): align mobile client with the canonical REST contract | Rutas de la aplicación móvil alineadas con el contrato REST unificado (PR #4). | 03/12/2026 |
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+En el Sprint 2 cada repositorio con código ejecutable tiene su suite automatizada, y todas terminan en verde al cierre del sprint:
+
+| Repositorio | Herramientas | Resultado al cierre del Sprint 2 |
+| --- | --- | --- |
+| quadrapp-backend | JUnit 6, AssertJ, Mockito, Spring Boot Test, Testcontainers y Cucumber-JVM | `Tests run: 317, Failures: 0, Errors: 0, Skipped: 0` (256 pruebas al cierre del Sprint 1) |
+| quadrapp-admin-web | Vitest | `Tests 46 passed (46)` |
+| quadrapp-edge | unittest de Python | `Ran 30 tests ... OK` |
+| quadrapp-frontend-mobile | flutter_test y mocktail | `+1543 ~3: All tests passed!` |
+
+En los Web Services, GitHub Actions corre la suite en cada push antes de construir y desplegar la imagen; la release del Sprint 2 (commit `9aec5ad`) pasó las etapas de prueba, imagen y despliegue.
+
+**Pruebas nuevas de los Web Services**
+
+| Clase de prueba | Bounded Context | Comportamientos verificados |
+| --- | --- | --- |
+| `PeakHoursAnalyzerTest` | Analytics | Ordena las horas de la semana por ocupación promedio, informa datos insuficientes con menos de tres días y valida el periodo consultado |
+| `WeeklyTimeSlotTest`, `AlertDispatchServiceImplTest` | Notifications | Una franja cubre solo sus días y su rango horario; una alerta de saturación se envía una sola vez por día dentro de la franja suscrita; un token rechazado por el proveedor se invalida |
+| `NotificationsAndAnalyticsRestIntegrationTest`, `NotificationRulesIntegrationTest` | Notifications y Analytics | Suscripciones, preferencias y tokens de dispositivo por REST; analítica solo para el personal del estacionamiento; reglas de alertas del estacionamiento reemplazadas como un todo y solo por su administrador (US40) |
+| `GatewayIngestionAndConsolesIntegrationTest` | Parking Sensing y Composition | Una lectura enviada por HTTP cambia la ocupación del espacio; una llave incorrecta responde 401; el administrador de plataforma ve todas las instituciones; el alta de una institución se aplica completa o no se aplica |
+| `IamRestContractIntegrationTest` | IAM | Cambio de rol con `PATCH` y revocación de las sesiones del usuario; aislamiento entre instituciones; respuestas `201 Created` con `Location`; las rutas retiradas ya no existen |
+| `ParkingConfigurationRestContractIntegrationTest` | Parking Configuration | Actualización parcial del estacionamiento y de sus accesos; una distribución sin espacios no se publica; cada publicación crea una versión que la aplicación revalida con su `ETag` |
+| `NextAvailabilityIntegrationTest` | Prediction & Advisory | Estimación del tiempo hasta la próxima disponibilidad a partir de la tasa de salidas, sin estimar cuando no hay salidas |
+| `TrainedModelArtifactsTest` | Prediction & Advisory | El modelo publicado declara sus cuatro variables y horizontes, predice ocupaciones entre 0 y 100 y sigue el pico de llegada de la mañana |
+| `CorsIntegrationTest` | Shared | Solo los orígenes configurados pueden llamar a la API desde el navegador |
+
+De los escenarios que en el Sprint 1 quedaron sin automatizar, la publicación versionada de la distribución (US17, escenario 4) y el aprovisionamiento en una sola operación (TS15) ahora tienen pruebas de integración. El retiro de un dominio (US30, escenario 2) y la validación de los sensores direccionales de un acceso (US19, escenarios 2 y 3) siguen sin prueba automatizada.
+
+**Commits relacionados con testing**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| quadrapp-backend | feature/analytics-notifications | a7e2589 | feat: add analytics, notifications, admin consoles and gateway ingestion | Pruebas de Analytics, Notifications, la ingesta HTTP del gateway y las consolas. | 28/11/2026 |
+| quadrapp-backend | develop | fa683f3 | fix(test): stabilize forecast runs integration test. | Estabilización de la prueba de corridas de predicción en el pipeline. | 02/12/2026 |
+| quadrapp-backend | fix/cors-allowed-origins | 4ffde87 | fix(cors): read allowed origins from CORS_ALLOWED_ORIGINS | `CorsIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-iam-config | b262383 | feat(api): align IAM and parking configuration REST with the canonical contract | `IamRestContractIntegrationTest` y `ParkingConfigurationRestContractIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-read-side | a118e04 | feat(api): align occupancy, prediction, analytics, notifications and overview routes with the REST contract | `NotificationRulesIntegrationTest` y `NextAvailabilityIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/prediction-model-v1 | 1b52292 | feat(prediction): train model-v1 on simulated history and mount it in deploy | `TrainedModelArtifactsTest` y pruebas de las variables del entrenamiento. | 03/12/2026 |
+| quadrapp-admin-web | feat/platform-console | 838b11f | test(console): reset mock implementations between tests | Aislamiento entre las pruebas de la consola de plataforma. | 03/12/2026 |
+| quadrapp-edge | feat/mqtt-publisher | 3d929bb | feat(parking-sensing): publish readings to the backend broker over MQTT | Pruebas del publicador MQTT. | 03/12/2026 |
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
+Al cierre del Sprint 2, la cadena IoT de Quadrapp funciona de punta a punta en producción: el nodo sensor envía sus lecturas al gateway edge desplegado, el edge las publica por MQTT en el broker de los Web Services y Parking Sensing las procesa. Las primeras 35 lecturas reales quedaron registradas en `occupancy.sensor_events` el 3 de diciembre de 2026. La consola web de plataforma está publicada en Vercel y permite al equipo de Integra Labs consultar el panel general, dar de alta una universidad en tres pasos (institución, dominios de correo e invitación de su primer administrador), revisar la ficha de cada universidad y el inventario de dispositivos IoT; la persona invitada acepta su invitación desde la página pública `/accept-invitation`. Los Web Services cargan al iniciar el modelo de predicción entrenado (`Loaded forecasting model v1`).
+
+*[Pendiente del equipo: capturas de las vistas implementadas en el Sprint 2 (consola web de plataforma, aceptación de invitaciones y nodo sensor en Wokwi)]*
+
+Video de la navegación lograda en el Sprint 2: *[Pendiente del equipo]*
+
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+La documentación de los Web Services se sigue generando con springdoc en OpenAPI 3.1 a partir de los controladores y se publica junto con la API desplegada. Al cierre del Sprint 2, la especificación publicada contiene 58 rutas y 75 operaciones, todas bajo `/api/v1` y con las convenciones REST de la sección 5.1:
+
+- Swagger UI: [https://api.54-198-188-252.sslip.io/swagger-ui/index.html](https://api.54-198-188-252.sslip.io/swagger-ui/index.html)
+- Especificación OpenAPI: [https://api.54-198-188-252.sslip.io/v3/api-docs](https://api.54-198-188-252.sslip.io/v3/api-docs)
+
+La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint 1. La tabla siguiente resume el contrato vigente al cierre del Sprint 2, con una fila por grupo de recursos de Swagger UI; las rutas se escriben sin el prefijo `/api/v1`.
+
+| Bounded Context | Grupo de recursos | Operaciones | Cambio en el Sprint 2 | Documentación |
+| --- | --- | --- | --- | --- |
+| IAM | Authentication | `POST /iam/auth/request-otp`, `sign-in`, `refresh` y `sign-out` | Sin cambios de ruta | [Authentication](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Authentication) |
+| IAM | Users y Roles | `GET /iam/users/me`, `GET /iam/users?email=`, `GET` y `PATCH /iam/users/{userId}`, `GET /iam/roles` | El cambio de rol pasa a ser una actualización parcial del usuario | [Users](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Users), [Roles](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Roles) |
+| IAM | Institutions | `GET` y `POST /iam/institutions`, `POST /iam/institutions/onboardings`, `GET` y `PATCH /iam/institutions/{institutionId}`, `GET` y `POST …/domains`, `PATCH …/domains/{domainId}`, `GET …/users` | Alta de una institución en una sola operación; el dominio se verifica o retira mediante su estado | [Institutions](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Institutions) |
+| IAM | Invitations | `POST /iam/invitations`, `POST /iam/invitation-acceptances` | Respuestas `201 Created` con `Location` | [Invitations](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Invitations) |
+| Parking Configuration | Parking Lots | `GET` y `POST /parking-lots`, `GET` y `PATCH /parking-lots/{parkingLotId}` | La configuración operativa se actualiza con `PATCH` del estacionamiento | [Parking Lots](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Lots) |
+| Parking Configuration | Parking Layout | `GET` y `POST /parking-lots/{parkingLotId}/zones`, `GET` y `POST /zones/{zoneId}/levels`, `GET` y `POST /levels/{levelId}/spaces`, `GET /parking-lots/{parkingLotId}/layout`, `POST …/layout/publications` | Distribución con `ETag` y publicación versionada como recurso | [Parking Layout](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Layout) |
+| Parking Configuration | Parking Accesses | `GET` y `POST /parking-lots/{parkingLotId}/accesses`, `PATCH /accesses/{accessId}` | El conteo de flujo se activa con `PATCH` del acceso | [Parking Accesses](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Accesses) |
+| Parking Configuration | Calendar Events | `GET` y `POST /calendar-events?parkingLotId&from&to`, `PATCH /calendar-events/{calendarEventId}` | Respuestas `201 Created` con `Location` | [Calendar Events](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Calendar%20Events) |
+| Parking Sensing | Devices | `GET` y `POST /devices`, `GET` y `DELETE /devices/{deviceId}`, `PUT …/assignment`, `POST …/replacements`, `POST …/gateway-keys`, `GET /devices/health` | Llaves de gateway para la ingesta de lecturas | [Devices](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Devices) |
+| Parking Sensing | Device Incidents | `GET` y `POST /device-incidents`, `PATCH /device-incidents/{incidentId}` | Sin cambios de ruta | [Device Incidents](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Device%20Incidents) |
+| Parking Sensing | Gateway Readings | `POST /gateway-readings` (autenticado con la llave del gateway) | Nueva ingesta HTTP, alternativa a MQTT | [Gateway Readings](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Gateway%20Readings) |
+| Occupancy | Occupancy | `GET /parking-lots/{parkingLotId}/occupancy`, `GET /zones/{zoneId}/occupancy`, `GET /levels/{levelId}/occupancy`, `GET /parking-lots/{parkingLotId}/space-statuses`, `GET /zones/{zoneId}/occupancy-snapshots` | Ocupación por zona y por nivel, y snapshots de una zona | [Occupancy](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Occupancy) |
+| Prediction & Advisory | Prediction & Advisory | `GET /parking-lots/{parkingLotId}/forecasts`, `GET …/forecasts/next-availability`, `POST /arrival-advices` | Pronósticos y próxima disponibilidad anidados bajo el estacionamiento | [Prediction & Advisory](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Prediction%20%26%20Advisory) |
+| Analytics | Analytics | `GET /analytics/occupancy`, `peak-hours`, `demand-patterns` y `prediction-accuracy` con `parkingLotId`, `from` y `to` | Nuevo Bounded Context; la precisión del modelo se consulta solo aquí | [Analytics](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Analytics) |
+| Notifications | Notifications | `GET` y `POST /notification-subscriptions`, `DELETE …/{subscriptionId}`, `GET` y `PUT /parking-lots/{parkingLotId}/notification-rules`, `GET` y `PUT /notification-preferences`, `POST /device-tokens`, `DELETE /device-tokens/{token}` | Nuevo Bounded Context; reglas de alertas anidadas bajo el estacionamiento (US40) | [Notifications](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Notifications) |
+| Composition | Console | `GET /parking-lots/{parkingLotId}/overview` | Modelo de lectura de la vista de operación, con el flujo del periodo | [Console](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Console) |
+| Composition | Platform | `GET /platform/overview`, `GET /platform/institutions/{institutionId}`, `GET /platform/devices` | Modelos de lectura de la consola web de plataforma | [Platform](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Platform) |
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
+En el Sprint 2 se publicó la primera versión de todos los productos digitales de Quadrapp salvo el instalador de la aplicación móvil. La release de los Web Services (release PR #25, commit `9aec5ad`) se desplegó de forma automática con el workflow `backend-image` de GitHub Actions: la ejecución 47076149467 pasó las etapas de prueba, imagen y despliegue en unos 6 minutos.
+
+**Web Services, broker MQTT, base de datos y gateway edge.** La instancia EC2 `quadrapp-prod` descrita en la sección 7.2.1.7 ejecuta ahora con Docker Compose los contenedores `caddy`, `backend`, `mosquitto`, `postgres` y `edge`. Caddy publica el gateway edge con HTTPS en [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io), y el edge publica las lecturas en el broker MQTT de la misma instancia. El modelo de predicción `model-v1` se monta en el contenedor del backend, que lo carga al iniciar.
+
+**Consola web de plataforma.** Se publica en Vercel desde la rama `main` del repositorio `quadrapp-admin-web`, en [https://quadrapp-admin-web.vercel.app](https://quadrapp-admin-web.vercel.app). Los Web Services aceptan sus llamadas mediante los orígenes configurados en `CORS_ALLOWED_ORIGINS`.
+
+**Landing Page.** Sigue publicada en Netlify, sin cambios en el Sprint 2.
+
+**Nodo sensor.** El firmware del repositorio `quadrapp-embeddedapp` envía por defecto sus lecturas al edge desplegado, de modo que el nodo simulado en Wokwi alimenta la ocupación de producción.
+
+**Aplicación móvil.** El workflow `android-release.yml` de `quadrapp-frontend-mobile` ejecuta las pruebas, compila el APK de release contra la API desplegada (Flutter 3.47.9) y lo publica como GitHub Release; la versión `v0.2.0` ([quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk), 64 MB) es la que descarga el botón "Descargar para Android" de la Landing Page.
+
+*[Pendiente del equipo: capturas de la ejecución del workflow de GitHub Actions y del despliegue en Vercel]*
+
+La siguiente tabla resume los puntos de acceso de los productos desplegados al cierre del Sprint 2.
+
+| Producto | URL |
+| --- | --- |
+| Landing Page | [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app) |
+| Consola web de plataforma | [https://quadrapp-admin-web.vercel.app](https://quadrapp-admin-web.vercel.app) |
+| API REST | `https://api.54-198-188-252.sslip.io/api/v1` |
+| Documentación de la API | [https://api.54-198-188-252.sslip.io/swagger-ui/index.html](https://api.54-198-188-252.sslip.io/swagger-ui/index.html) |
+| WebSocket STOMP | `wss://api.54-198-188-252.sslip.io/ws` |
+| Broker MQTT con TLS | `mqtt.54-198-188-252.sslip.io:8883` |
+| Gateway edge | [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io) |
+| Aplicación móvil (APK) | *[Pendiente del equipo]* |
+
 #### 7.2.2.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 2, el equipo trabajó en seis repositorios de la organización de GitHub, con GitFlow y Pull Requests hacia `develop` y `main`. Se sumaron tres repositorios nuevos: la consola web (`quadrapp-admin-web`), el gateway edge (`quadrapp-edge`) y el nodo sensor (`quadrapp-embeddedapp`). La tabla cuenta los commits publicados en GitHub entre el 15 de noviembre y el 3 de diciembre de 2026, por repositorio y por autor tal como figura en el historial; los merges de Pull Requests se cuentan aparte.
+
+| Repositorio | Autor en Git | Integrante | Commits | Merges |
+| --- | --- | --- | --- | --- |
+| quadrapp-backend | psulca | Sulca Sanchez, Piero Angel | 7 | 6 |
+| quadrapp-backend | Pedro Nanfuñay | Nanfuñay Liza, Pedro Jesus | 5 | 1 |
+| quadrapp-backend | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-admin-web | psulca | Sulca Sanchez, Piero Angel | 6 | 3 |
+| quadrapp-admin-web | Alessandra Becerra | Becerra Tejeda, Alessandra Nicole | 1 | 0 |
+| quadrapp-admin-web | Pedro Nanfuñay | Nanfuñay Liza, Pedro Jesus | 1 | 0 |
+| quadrapp-edge | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-edge | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+| quadrapp-embeddedapp | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-embeddedapp | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+| quadrapp-frontend-mobile | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+
+El repositorio de la Landing Page no tuvo commits en el Sprint 2. El commit de Marcia Melgarejo en los Web Services (`a7e2589`, 198 archivos) incorporó los Bounded Contexts Analytics y Notifications, y Pedro Nanfuñay lo integró en `develop` con el PR #21.
+
+*[Pendiente del equipo: capturas de los analíticos de Contributors de cada repositorio al cierre del Sprint 2]*
 
 
 ## 7.3. Validation Interviews
 
-Las entrevistas de validación comprueban si la solución propuesta responde al problema que las entrevistas de la sección 2.2 permitieron identificar. Se realizan con las mismas personas entrevistadas en esa sección (tres conductores y un administrador), cuyos datos generales se encuentran en la sección 2.2.2. A diferencia de las primeras entrevistas, que exploraron la situación actual sin mencionar Quadrapp, en estas el entrevistador recorre ante el entrevistado los artefactos de diseño de los capítulos V y VI (los wireframes y wireflows de las vistas del conductor y de administración de la aplicación móvil, y el mock-up y la versión implementada de la Landing Page) y luego le pregunta qué comprendió, qué le pareció útil y qué cambiaría.
+Las entrevistas de validación comprueban si la solución propuesta responde al problema que las entrevistas de la sección 2.2 permitieron identificar. Se realizaron cinco sesiones: tres con conductores de la comunidad educativa y dos con administradores de estacionamientos universitarios. Dos de los participantes, Gabriel Gordon Salas y Mario Grandez, también fueron entrevistados en la sección 2.2.2; los otros tres son nuevos participantes de los mismos segmentos, y los datos de todos se registran en la sección 7.3.2. A diferencia de las primeras entrevistas, que exploraron la situación actual sin mencionar Quadrapp, en estas el entrevistador recorre ante el entrevistado los artefactos de diseño de los capítulos V y VI (los wireframes y wireflows de las vistas del conductor y de administración de la aplicación móvil, y el mock-up y la versión implementada de la Landing Page) y luego le pregunta qué comprendió, qué le pareció útil y qué cambiaría.
 
 Las respuestas se analizan como evidencia de comprensión y de preferencia declarada sobre un prototipo, no como evidencia de uso real. Por ello, no demuestran el cumplimiento de los Business Outcomes del Lean UX, que requieren un piloto con la solución implementada.
 
@@ -10836,7 +11112,25 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Captura | <img src="assets/capitulo-07/entrevistavalidacionmariapaz1.png" alt="Captura de la entrevista de validación a María Paz Pastor" width="500"/> |
 | Resumen | María Paz entendió correctamente qué hace Quadrapp y qué no hace: no reserva espacios, no procesa pagos y no rastrea la ubicación. Interpretó la asesoría de llegada como la probabilidad de encontrar espacio cuando llegue, y no solo como la disponibilidad actual, y usaría los horizontes de predicción para decidir si sale de inmediato o espera. Entiende que los espacios marcados como "Sin datos" no están confirmados y no los consideraría libres. Calificó su confianza con 4 sobre 5, con la salvedad de que se trata de predicciones que pueden cambiar. Valora que la aplicación no use su ubicación porque protege su privacidad, y le servirían los avisos por franja horaria siempre que sean pocos y relevantes. Con lo que vio, saldría antes o cambiaría de zona si hubiera pocas probabilidades de encontrar espacio donde suele estacionar. Le pareció fácil de entender y sugirió destacar con más claridad la zona con mayor probabilidad de encontrar espacio, para decidir más rápido. |
 
+**Respuestas registradas**
+
+| N.º | Pregunta | Respuesta | Objetivo |
+| --- | --- | --- | --- |
+| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Es una aplicación que permite conocer qué tan probable es encontrar estacionamiento al momento de llegar. Está dirigida a estudiantes y personas que utilizan el estacionamiento de la universidad. | O7 |
+| 3 | ¿Qué crees que Quadrapp no hace? | No permite reservar espacios, realizar pagos ni rastrear mi ubicación. Solamente brinda información y predicciones sobre la disponibilidad. | O7 |
+| 4 | Imagina que eres la persona de la pantalla de inicio y llegas en el tiempo que indica. ¿Qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Me indica qué posibilidades tengo de encontrar un espacio cuando llegue, no solamente cuántos hay disponibles en ese momento. Eso me parece bastante útil. | O1, O2 |
+| 5 | En la pantalla de predicciones, al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | Me permite comparar cómo cambiará la disponibilidad. Así puedo saber si me conviene salir en ese momento o esperar un poco más. | O2 |
+| 6 | En el detalle por zonas hay espacios marcados como "Sin datos". ¿Qué entiendes por eso? ¿Los considerarías libres? ¿Por qué? | Entiendo que no se puede confirmar si están ocupados o libres. No los consideraría disponibles porque podría llegar y encontrarlos ocupados. | O3 |
+| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Le daría un 4, porque me ayudaría a organizarme mejor, aunque entiendo que son predicciones y pueden cambiar. | O3 |
+| 8 | La aplicación indica que usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Me parece positivo porque protege más mi privacidad. Me sentiría más cómoda utilizándola si no necesita conocer mi ubicación. | O4 |
+| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, especialmente para conocer los horarios de mayor demanda. Preferiría recibir notificaciones importantes y no demasiadas durante el día. | O5 |
+| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí, podría salir un poco antes o dirigirme a otra zona si veo que hay pocas probabilidades de encontrar espacio donde suelo estacionar. | O1 |
+| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Me pareció fácil de entender. Agregaría una indicación más visible de cuál es la zona con mayor probabilidad de encontrar espacio para tomar decisiones más rápido. | O5 |
+
+Calificación de confianza (pregunta 7): **4 de 5**.
+
 **Entrevista de validación 2**
+
 | Campo | Información |
 | --- | --- |
 | Nombres y apellidos | Gabriel Gordon Salas |
@@ -10852,7 +11146,25 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Captura | <img src="assets/capitulo-07/entrevista_gabriel.png" alt="Captura de la entrevista de validación a Gabriel Gordon Salas" width="500"/> |
 | Resumen | Gabriel entendió correctamente qué hace Quadrapp y qué no hace: estima la probabilidad de encontrar espacio al llegar, sin reservas, pagos ni control de acceso. Hoy sale más temprano por precaución y a veces da vueltas hasta quince minutos buscando sitio. Valoró que la asesoría se exprese en palabras y que los horizontes de 15 a 60 minutos le ayuden a decidir si salir de inmediato o esperar. No consideraría libres los espacios sin datos y le dio un 4 de 5 a su confianza, a la espera de comprobar que el pronóstico acierta con el uso. Le pareció positivo que la aplicación no use su ubicación y sugirió calcular el tiempo de llegada de forma automática, siempre que la ubicación se quede en el celular. Usaría los avisos por franja horaria si son pocos al día, y propuso hacer más visible el selector de sede y añadir un historial de ocupación por día y hora. |
 
+**Respuestas registradas**
+
+| N.º | Pregunta | Respuesta | Objetivo |
+| --- | --- | --- | --- |
+| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Indica qué tan probable es encontrar espacio en el estacionamiento de la universidad antes de llegar, no solo cuántos espacios hay en ese momento. Es para alumnos, docentes o trabajadores que van en carro, y también tiene una parte para quienes administran el estacionamiento. | O7 |
+| 3 | ¿Qué crees que Quadrapp no hace? | No reserva espacios ni cobra, y tampoco sirve para entrar al campus, porque igual hay que mostrar el carné. No asegura que haya sitio; da una probabilidad. | O7 |
+| 4 | Si llegaras en 20 minutos, ¿qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Que es probable encontrar espacio, con un porcentaje alto, confianza alta y la cantidad de espacios libres actuales. Le gustó que lo diga en palabras, porque un número solo no le dice si es bueno o malo. | O1, O2 |
+| 5 | Al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | A 15 minutos casi seguro encuentra espacio, pero a 60 minutos la probabilidad baja bastante. Le sirve para decidir si sale de inmediato o espera. | O2 |
+| 6 | Si la aplicación no tuviera información de algunos espacios, ¿los considerarías libres? ¿Por qué? | No, porque podrían estar ocupados. Prefiere que la aplicación muestre menos espacios libres y encontrar más al llegar, y le pareció bien que los separe. | O3 |
+| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Un 4. Le da confianza que muestre cuándo se actualizó y el nivel de confianza del pronóstico, pero necesitaría usarla unas semanas para comprobar que acierta. | O3 |
+| 8 | La aplicación usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Le parece bien y le da tranquilidad que solo se envíen los minutos; igual la usaría. Sugirió que calcule los minutos de llegada automáticamente con la ubicación, siempre que esta se quede en el celular y no se guarde. | O4 |
+| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, sobre todo los días con clases temprano; configuraría una franja de lunes a viernes en la mañana. Una o dos alertas al día cuando se vaya a llenar le parecen bien; más que eso lo llevaría a desactivarlas. | O5 |
+| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí. Si una zona está limitada y otra tiene más espacios, iría directamente a la que tiene más, y saldría antes si ve que la disponibilidad baja. | O1 |
+| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Al inicio no encontró dónde cambiar de sede porque el selector es pequeño; sugirió hacerlo más visible. Le gustó ver los sótanos y propuso un historial de cómo suele estar el estacionamiento por día y hora. No ve nada que sobre. | O5 |
+
+Calificación de confianza (pregunta 7): **4 de 5**.
+
 **Entrevista de validación 3**
+
 | Campo | Información |
 | --- | --- |
 | Nombres y apellidos | Joaquin Trujillo Lizarbe |
@@ -10882,7 +11194,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y mockups de la aplicación web (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
 | Enlace de la grabación | ([https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
 | Duración | 06:19 min |
 | Inicio | 02:57 min |
@@ -10899,49 +11211,12 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y mockups de la aplicación web (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
 | Duración | 06:24 min |
 | Inicio | 02:46 min |
 | Captura | <img src="assets/capitulo-07/entrevistadovalidacionangel.jpeg" alt="Captura de la entrevista de validación a Angel Jesus Lazo Panduro" width="500"/> |
 | Resumen | El entrevistado entendió correctamente el propósito de Quadrapp y consideró que la herramienta sería útil para conocer la disponibilidad de estacionamientos y anticipar las condiciones al momento de llegar a la universidad. Calificó su utilidad con 4 sobre 5, ya que le permitiría decidir si adelanta su llegada o cambia de zona cuando existan pocas probabilidades de encontrar un espacio. Además, valoró la posibilidad de visualizar la ocupación de las diferentes zonas y contar con predicciones que faciliten su decisión. Respecto a la interfaz, sugirió resaltar con mayor claridad las zonas con mayor disponibilidad e incluir una explicación sobre el margen de error de las predicciones, para comprender mejor qué tan confiable es la información mostrada. |
-
-
-**Respuestas registradas**
-
-| N.º | Pregunta | Respuesta | Objetivo |
-| --- | --- | --- | --- |
-| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Es una aplicación que permite conocer qué tan probable es encontrar estacionamiento al momento de llegar. Está dirigida a estudiantes y personas que utilizan el estacionamiento de la universidad. | O7 |
-| 3 | ¿Qué crees que Quadrapp no hace? | No permite reservar espacios, realizar pagos ni rastrear mi ubicación. Solamente brinda información y predicciones sobre la disponibilidad. | O7 |
-| 4 | Imagina que eres la persona de la pantalla de inicio y llegas en el tiempo que indica. ¿Qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Me indica qué posibilidades tengo de encontrar un espacio cuando llegue, no solamente cuántos hay disponibles en ese momento. Eso me parece bastante útil. | O1, O2 |
-| 5 | En la pantalla de predicciones, al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | Me permite comparar cómo cambiará la disponibilidad. Así puedo saber si me conviene salir en ese momento o esperar un poco más. | O2 |
-| 6 | En el detalle por zonas hay espacios marcados como "Sin datos". ¿Qué entiendes por eso? ¿Los considerarías libres? ¿Por qué? | Entiendo que no se puede confirmar si están ocupados o libres. No los consideraría disponibles porque podría llegar y encontrarlos ocupados. | O3 |
-| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Le daría un 4, porque me ayudaría a organizarme mejor, aunque entiendo que son predicciones y pueden cambiar. | O3 |
-| 8 | La aplicación indica que usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Me parece positivo porque protege más mi privacidad. Me sentiría más cómoda utilizándola si no necesita conocer mi ubicación. | O4 |
-| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, especialmente para conocer los horarios de mayor demanda. Preferiría recibir notificaciones importantes y no demasiadas durante el día. | O5 |
-| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí, podría salir un poco antes o dirigirme a otra zona si veo que hay pocas probabilidades de encontrar espacio donde suelo estacionar. | O1 |
-| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Me pareció fácil de entender. Agregaría una indicación más visible de cuál es la zona con mayor probabilidad de encontrar espacio para tomar decisiones más rápido. | O5 |
-
-Calificación de confianza (pregunta 7): **4 de 5**.
-
-**Entrevista de validación 2*
-
-**Respuestas registradas**
-
-| N.º | Pregunta | Respuesta | Objetivo |
-| --- | --- | --- | --- |
-| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Indica qué tan probable es encontrar espacio en el estacionamiento de la universidad antes de llegar, no solo cuántos espacios hay en ese momento. Es para alumnos, docentes o trabajadores que van en carro, y también tiene una parte para quienes administran el estacionamiento. | O7 |
-| 3 | ¿Qué crees que Quadrapp no hace? | No reserva espacios ni cobra, y tampoco sirve para entrar al campus, porque igual hay que mostrar el carné. No asegura que haya sitio; da una probabilidad. | O7 |
-| 4 | Si llegaras en 20 minutos, ¿qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Que es probable encontrar espacio, con un porcentaje alto, confianza alta y la cantidad de espacios libres actuales. Le gustó que lo diga en palabras, porque un número solo no le dice si es bueno o malo. | O1, O2 |
-| 5 | Al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | A 15 minutos casi seguro encuentra espacio, pero a 60 minutos la probabilidad baja bastante. Le sirve para decidir si sale de inmediato o espera. | O2 |
-| 6 | Si la aplicación no tuviera información de algunos espacios, ¿los considerarías libres? ¿Por qué? | No, porque podrían estar ocupados. Prefiere que la aplicación muestre menos espacios libres y encontrar más al llegar, y le pareció bien que los separe. | O3 |
-| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Un 4. Le da confianza que muestre cuándo se actualizó y el nivel de confianza del pronóstico, pero necesitaría usarla unas semanas para comprobar que acierta. | O3 |
-| 8 | La aplicación usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Le parece bien y le da tranquilidad que solo se envíen los minutos; igual la usaría. Sugirió que calcule los minutos de llegada automáticamente con la ubicación, siempre que esta se quede en el celular y no se guarde. | O4 |
-| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, sobre todo los días con clases temprano; configuraría una franja de lunes a viernes en la mañana. Una o dos alertas al día cuando se vaya a llenar le parecen bien; más que eso lo llevaría a desactivarlas. | O5 |
-| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí. Si una zona está limitada y otra tiene más espacios, iría directamente a la que tiene más, y saldría antes si ve que la disponibilidad baja. | O1 |
-| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Al inicio no encontró dónde cambiar de sede porque el selector es pequeño; sugirió hacerlo más visible. Le gustó ver los sótanos y propuso un historial de cómo suele estar el estacionamiento por día y hora. No ve nada que sobre. | O5 |
-
-Calificación de confianza (pregunta 7): **4 de 5**.
 
 ### 7.3.3. Evaluaciones según heurísticas.
 
@@ -11118,11 +11393,11 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 # Conclusiones
 
-## Avance de conclusiones
+## Conclusiones y recomendaciones
 
-1. El trabajo realizado respalda el problema planteado para los conductores de la comunidad educativa. Las tres entrevistas registradas muestran que los participantes no conocen la disponibilidad antes de llegar, recurren a la intuición o a consultas por WhatsApp y han experimentado retrasos asociados con el tráfico, las colas o la búsqueda de un espacio. Estos resultados sustentan la necesidad de ofrecer información oportuna antes y durante el desplazamiento. Sin embargo, todavía no demuestran que la predicción reduzca el tiempo de búsqueda, ya que esta hipótesis requiere la implementación y evaluación de la solución.
+1. El trabajo realizado respalda el problema planteado para los conductores de la comunidad educativa. Las tres entrevistas exploratorias con conductores (sección 2.2.2) muestran que los participantes no conocen la disponibilidad antes de llegar, recurren a la intuición o a consultas por WhatsApp y han experimentado retrasos asociados con el tráfico, las colas o la búsqueda de un espacio. Estos resultados sustentan la necesidad de ofrecer información oportuna antes y durante el desplazamiento. Sin embargo, todavía no demuestran que la predicción reduzca el tiempo de búsqueda, ya que esta hipótesis requiere la implementación y evaluación de la solución.
 
-2. El avance del segmento de administradores también evidencia una gestión principalmente reactiva. La entrevista disponible señala que la ocupación se estima mediante la experiencia, reportes de las tranqueras y revisiones de cámaras, mientras que los registros se consolidan manualmente al terminar el turno. Este resultado respalda la utilidad potencial de una vista de administración que reúna la ocupación actual, la saturación prevista y el análisis histórico. Debido a que solo se cuenta con una entrevista de este segmento, el hallazgo todavía no puede generalizarse a otras instituciones.
+2. En el segmento de administradores, la entrevista exploratoria de la sección 2.2.2, la única de este segmento en esa etapa, evidencia una gestión principalmente reactiva: la ocupación se estima mediante la experiencia, reportes de las tranqueras y revisiones de cámaras, mientras que los registros se consolidan manualmente al terminar el turno. Este resultado respalda la utilidad potencial de una vista de administración que reúna la ocupación actual, la saturación prevista y el análisis histórico. Las dos entrevistas de validación con administradores de la sección 7.3 amplían esta evidencia (punto 11), pero en total se entrevistó a dos administradores, uno de ellos en ambas etapas, por lo que el hallazgo todavía no puede generalizarse a otras instituciones.
 
 3. Las evidencias obtenidas respaldan parcialmente los supuestos de Lean UX relacionados con la incertidumbre, la necesidad de anticipación y el valor de conocer la disponibilidad esperada al momento de llegada. Los criterios de éxito definidos, como reducir en 20 % el tiempo de búsqueda, alcanzar 80 % de precisión, lograr que 60 % de los conductores consulte la predicción y mantener más de 95 % de disponibilidad de datos, permanecen como metas por validar. Tampoco se ha comprobado todavía la adopción regular del dashboard ni la disposición de una institución para implementar un piloto.
 
@@ -11136,15 +11411,29 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 8. El diseño de la experiencia traduce esas capacidades en interfaces coherentes para ambos segmentos. Las guías de estilo definen una identidad común con contrastes verificados frente a WCAG 2.2; la arquitectura de información organiza la navegación por tipo de usuario; la Landing Page comunica el alcance real del producto; y los wireframes y wireflows cubren las vistas del conductor y del administrador de universidad en la aplicación móvil, y la consola web de plataforma.
 
-9. La revisión del primer hito fortaleció la trazabilidad del informe. Rehacer el EventStorming, los contextos candidatos, los message flows, los canvases y el context map con una misma herramienta, y alinear con ellos los diagramas C4 y el diseño táctico, permitió que los nombres de eventos, fachadas y tablas sean los mismos desde el capítulo IV hasta el capítulo VI. Quedan pendientes ampliar las entrevistas del segmento de administradores y validar el diseño con usuarios.
+9. La revisión del primer hito fortaleció la trazabilidad del informe. Rehacer el EventStorming, los contextos candidatos, los message flows, los canvases y el context map con una misma herramienta, y alinear con ellos los diagramas C4 y el diseño táctico, permitió que los nombres de eventos, fachadas y tablas sean los mismos desde el capítulo IV hasta el capítulo VI. Las entrevistas de validación de la sección 7.3 permitieron después contrastar ese diseño con usuarios de ambos segmentos (punto 11).
 
 10. El primer sprint de implementación convirtió el diseño en productos desplegados. De las 14 historias planificadas (45 story points), 10 se completaron y 4 quedaron en curso, entre ellas la autenticación (TS01), que pasa al siguiente sprint. La Landing Page está publicada en Netlify y los Web Services, el broker MQTT y la base de datos corren en una instancia EC2 de AWS que se actualiza automáticamente con cada merge a `main`, después de que pasan las 256 pruebas automatizadas de los niveles unitario, de integración y de aceptación.
 
-11. Las entrevistas de validación respaldan la comprensión de la propuesta. En las cinco sesiones, tres con conductores y dos con administradores de estacionamientos, los participantes entendieron qué hace Quadrapp y qué no hace, e interpretaron la asesoría de llegada como la probabilidad de encontrar espacio al llegar y no solo como la disponibilidad actual. Con ello también se amplió el segmento de administradores, que en los hitos anteriores contaba con una sola entrevista. Estas respuestas reflejan comprensión y preferencia declarada sobre un prototipo, no uso real, por lo que los Business Outcomes siguen pendientes de validar.
+11. Las entrevistas de validación (sección 7.3) respaldan la comprensión de la propuesta. En las cinco sesiones, tres con conductores y dos con administradores de estacionamientos, los participantes entendieron qué hace Quadrapp y qué no hace. Los conductores interpretaron la asesoría de llegada como la probabilidad de encontrar espacio al llegar y no solo como la disponibilidad actual, y calificaron su confianza en la información entre 3 y 4 sobre 5. En el segmento de administradores, Mario Josue Grandez Salvador priorizaría la ocupación actual por zonas y el estado de los accesos, y consideró que las predicciones de 30 a 60 minutos le permitirían organizar al personal antes de que las áreas se saturen. Así, el segmento de administradores pasó de una entrevista exploratoria a dos sesiones de validación. Estas respuestas reflejan comprensión y preferencia declarada sobre un prototipo, no uso real, por lo que los Business Outcomes siguen pendientes de validar.
 
-12. La evaluación heurística identificó diez problemas de usabilidad, ninguno crítico: uno de severidad 3, seis de severidad 2 y el resto de severidad 1. Los más relevantes se refieren a la claridad de las alertas cuando una zona está llena, a destacar la zona con mayor probabilidad de encontrar espacio y a explicar el margen de error de las predicciones, lo que confirma que la confianza en la estimación es tan importante como la estimación misma. Las recomendaciones se incorporarán al backlog de los siguientes sprints.
+12. La evaluación heurística identificó diez problemas de usabilidad, ninguno crítico: uno de severidad 3, seis de severidad 2 y el resto de severidad 1. Los más relevantes se refieren a la claridad de las alertas cuando una zona está llena, a destacar la zona con mayor probabilidad de encontrar espacio y a explicar el margen de error de las predicciones, lo que confirma que la confianza en la estimación es tan importante como la estimación misma. Estas mejoras se recogen en las recomendaciones de esta sección.
 
-Al cierre del tercer hito, Quadrapp cuenta con una primera versión desplegada de sus productos digitales, una suite de pruebas automatizadas que protege cada despliegue y una validación inicial de su propuesta con ambos segmentos. Las hipótesis de impacto y los criterios cuantitativos, como reducir en 20 % el tiempo de búsqueda o alcanzar 80 % de precisión en la predicción, todavía no se consideran alcanzados: requieren completar la integración con los sensores y el modelo de predicción y probar el producto en un piloto en un entorno universitario real. Este avance se actualizará en la siguiente entrega con los resultados del segundo sprint.
+13. El Internet de las Cosas es la base de la propuesta de valor, porque sin datos de ocupación frescos no hay disponibilidad ni predicción confiable. La arquitectura define nodos de sensado sobre microcontroladores ESP32 con firmware en C++ (CON-15), que detectan la ocupación con sensores de cochera en cada espacio y sensores de paso en los accesos, sin cámaras ni identificación del vehículo (CON-16), lo que mantiene el principio de recopilar solo la información necesaria. Los nodos publican sus lecturas sin decidir el estado del espacio: la deduplicación, el tiempo mínimo de detección y el estado UNKNOWN pertenecen al dominio, de modo que un sensor sin señal no se presenta como un espacio libre (ver 4.1.2.3, 4.1.4, 5.3 y 5.4). Entre los nodos y la nube, un gateway en el campus conserva las lecturas mientras no hay conexión (Store-and-Forward) y solo abre conexiones salientes, por lo que los sensores no quedan expuestos a Internet (ver 4.1.4 y 4.3.4). En el estado actual, el firmware del nodo se ejecuta en una simulación de Wokwi y el gateway de borde cuenta con su propio repositorio (ver 7.1.2); la operación con sensores físicos en un estacionamiento real todavía no se ha probado.
+
+14. MQTT es el mecanismo que desacopla los dispositivos del backend. Es un protocolo ligero de publicación y suscripción, adecuado para dispositivos con pocos recursos y redes inestables: el gateway publica en un broker con QoS 1 y sesión persistente, de modo que las lecturas publicadas durante una desconexión no se pierden, y el backend las consume como suscriptor sin depender de cada dispositivo (CON-05 y DD-02; ver 4.1.4 y 4.3.3). El backend consume con una suscripción compartida, por lo que, al agregar réplicas, cada lectura se procesa en una sola de ellas, y la idempotencia del consumidor absorbe los duplicados que QoS 1 puede generar (ver 4.1.4 y 5.3). En el Sprint 1 se implementó la ingesta del backend mediante una suscripción compartida de MQTT 5 (ver 7.2.1.3) y se desplegó el broker Mosquitto con conexiones cifradas por TLS en el puerto 8883 (ver 7.2.1.7).
+
+15. La predicción con modelos de aprendizaje automático es lo que diferencia a Quadrapp de un tablero de ocupación actual: la asesoría de llegada responde si el conductor encontrará espacio cuando llegue, a partir de su tiempo estimado de llegada. El diseño define un modelo `HistGradientBoostingRegressor` por horizonte de 15 a 60 minutos, entrenado en Python con scikit-learn, exportado a ONNX y ejecutado dentro del backend con ONNX Runtime, sin un servicio web adicional (DD-05 y DD-10; ver 4.1.4 y 5.5). Como todavía no existe historial del campus, el entrenamiento se plantea con datos públicos de sensores de la ciudad de Melbourne, y la confianza de cada horizonte se deriva de su error absoluto medio (ver 5.5.4). Cuando no hay un modelo cargado o el historial no es suficiente, el backend aplica una heurística estadística de respaldo, el promedio histórico de la misma franja horaria, con confianza baja, de modo que el conductor siempre recibe una estimación y sabe cuánto confiar en ella (ver 5.5.1). En el estado actual todavía no se ha publicado un modelo entrenado para producción, por lo que los pronósticos se generan con esta heurística y la meta de 80 % de precisión sigue sin evaluarse. Además, el tiempo estimado de llegada se calcula en el dispositivo y el servidor recibe solo los minutos (ver 4.2.5), lo que permite personalizar la asesoría sin tratar la ubicación del conductor.
+
+En conjunto, Quadrapp cuenta con una primera versión desplegada de sus productos digitales, una suite de pruebas automatizadas que protege cada despliegue, una validación inicial de su propuesta con ambos segmentos y una arquitectura que integra IoT, MQTT y predicción con aprendizaje automático de forma desacoplada. Las hipótesis de impacto y los criterios cuantitativos, como reducir en 20 % el tiempo de búsqueda o alcanzar 80 % de precisión en la predicción, todavía no se consideran alcanzados: requieren instalar sensores físicos, publicar un modelo entrenado y probar el producto en un piloto en un entorno universitario real.
+
+### Recomendaciones
+
+1. Realizar un piloto en un estacionamiento universitario con sensores físicos instalados para medir los criterios de éxito del Lean UX: la reducción de 20 % del tiempo de búsqueda, el 80 % de precisión, el 60 % de conductores que consultan la predicción y más de 95 % de disponibilidad de datos.
+2. Entrenar el modelo de predicción con el historial del propio campus durante el piloto, publicarlo con su error absoluto medio por horizonte y reemplazar la heurística de respaldo solo en los horizontes en los que el modelo la supere (ver 5.5.4).
+3. Desplegar el gateway de borde en el campus, conectarlo con el broker MQTT según DD-02 y probar el firmware en hardware real, además de la simulación en Wokwi.
+4. Ampliar las entrevistas del segmento de administradores a otras instituciones, hasta contar con tres a cinco por segmento, y repetir la validación con el producto en uso.
+5. Incorporar al backlog las mejoras de la evaluación heurística (ver 7.3.3): alertas más claras cuando una zona está llena, destacar la zona con mayor probabilidad de encontrar espacio y explicar el margen de error de las predicciones.
 
 ## Video About-the-Team
 
@@ -11206,7 +11495,7 @@ World Wide Web Consortium. (2024). *Web Content Accessibility Guidelines (WCAG) 
 
 # Anexos
 
-## Tablero de diseño estratégico
+## Anexo A. Tablero de diseño estratégico
 
 El EventStorming completo (pasos 1 a 10), el Candidate Context Discovery, los Domain Message Flows, los Bounded Context Canvases y las alternativas de Context Map se encuentran en un único tablero de Excalidraw, que puede consultarse en la herramienta:
 
@@ -11214,7 +11503,7 @@ El EventStorming completo (pasos 1 a 10), el Candidate Context Discovery, los Do
 | --- | --- |
 | Strategic-Level Domain-Driven Design (Excalidraw) | [Tablero de diseño estratégico (Excalidraw)](https://excalidraw.com/#json=HmbDCkRWT8nY8qEi-2usD,FRT6kKXHjsc7Lc4HXsAFJQ) |
 
-## Enlaces a los artefactos
+## Anexo B. Enlaces a los artefactos
 
 Los artefactos elaborados en herramientas en línea pueden consultarse en los siguientes enlaces públicos.
 
@@ -11227,7 +11516,7 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Código de la Landing Page | 6.3 | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page](https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page) |
 | Informe del proyecto | — | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report) |
 
-## Videos de Exposiciones
+## Anexo C. Videos de Exposiciones
 
 | Entrega | Enlace al video |
 | --- | --- |
