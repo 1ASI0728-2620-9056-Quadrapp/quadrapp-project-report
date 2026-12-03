@@ -10855,11 +10855,11 @@ En el Sprint Planning 2, el equipo revisó los resultados del Sprint 1 y la retr
 | Sprint # | Sprint 2 |
 | --- | --- |
 | **Sprint Planning Background** | |
-| Date | *[Pendiente del equipo]* |
-| Time | *[Pendiente del equipo]* |
-| Location | *[Pendiente del equipo]* |
+| Date | 2026-11-16 |
+| Time | 08:00 PM |
+| Location | Reunión virtual por Zoom |
 | Prepared By | Sulca Sanchez, Piero Angel |
-| Attendees (to planning meeting) | *[Pendiente del equipo]* |
+| Attendees (to planning meeting) | Becerra Tejeda, Alessandra Nicole / Bejarano Martinez, Alvaro Leandro / Melgarejo Gomez, Marcia Victoria / Nanfuñay Liza, Pedro Jesús / Sulca Sanchez, Piero Angel | 
 | Sprint 1 Review Summary | En el Sprint 1 se publicó la Landing Page en Netlify y se desplegó en AWS la primera versión de los Web Services, con los módulos IAM, Parking Configuration, Parking Sensing, Occupancy y Prediction & Advisory y 256 pruebas en verde. La aplicación móvil cubrió el recorrido del conductor conectada a la API desplegada. La revisión del tercer hito pidió un video con la navegación lograda en el sprint, un canal de distribución para la aplicación móvil y la primera versión desplegada de todos los productos digitales. |
 | Sprint 1 Retrospective Summary | El equipo identificó que el contrato de la API descrito en el capítulo V y el implementado en la sección 7.2.1.6 se habían separado, con rutas distintas para un mismo recurso, y acordó unificarlo con reglas REST comunes antes de agregar nuevos endpoints. También acordó integrar en `develop` las ramas de trabajo pendientes antes de abrir otras, porque parte del trabajo terminado aún no llegaba a producción. |
 | **Sprint Goal & User Stories** | |
@@ -10890,7 +10890,7 @@ Quedan pendientes al cierre del Sprint 2:
 
 Link Trello: [https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog](https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog)
 
-*[Pendiente del equipo: captura del tablero de Trello del Sprint 2]*
+![Backlog-Sprint2](./assets/capitulo-07/Backlog-Sprint2.png)
 
 #### 7.2.2.3. Development Evidence for Sprint Review
 
