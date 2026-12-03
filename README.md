@@ -11633,20 +11633,6 @@ El video About-the-Team abre con un resumen del proceso de trabajo de Integra La
 | Microsoft Stream | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQB1f8TUc9-0Qp0HFXixyBqdAd43K4ATfDuvaNv6iyNphSU](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQB1f8TUc9-0Qp0HFXixyBqdAd43K4ATfDuvaNv6iyNphSU) |
 | YouTube | [https://youtu.be/uULrpdWm8vU](https://youtu.be/uULrpdWm8vU) |
 
-**Enlace del video (YouTube):** [https://youtu.be/CN0aCElCHSs](https://youtu.be/CN0aCElCHSs)
-
-
-**Pauta de secuencias:**
-
-| Tiempo | Secuencia |
-|---|---|
-| 00:00 - 00:04 | Portada del video |
-| 00:05 - 01:16 | Presentación de Piero Angel Sulca Sanchez y sus responsabilidades |
-| 01:16 - 03:40 | Presentación de Marcia Victoria Melgarejo Gomez y sus responsabilidades |
-| 03:40 - 05:07 | Presentación de Pedro Jesus Nanfuñay Liza y sus responsabilidades |
-| 05:07 - 06:21 | Presentación de Alvaro Leandro Bejarano Martinez y sus responsabilidades |
-| 06:21 - 08:23 | Presentación de Alessandra Nicole Becerra Tejeda y sus responsabilidades |
-| 08:23 - 08:29 | Pantalla final de agradecimiento |
 ---
 
 # Bibliografía
