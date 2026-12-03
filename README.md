@@ -9034,37 +9034,67 @@ Los user flows muestran, sobre los mock-ups, el camino que sigue un usuario para
 
 ## 6.5. Applications Prototyping
 
-El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. Las interacciones del prototipo se definieron con criterios que se apoyan directamente en los sistemas de navegación de la sección 6.2.5, de modo que cada transición del prototipo corresponde a un elemento de navegación ya descrito y a una necesidad concreta del usuario: anticipar la disponibilidad antes de llegar al campus, supervisar la operación del turno o dar de alta una universidad.
+El prototipo interactivo de Quadrapp se elaboró en Figma a partir de los mock-ups definidos en la sección anterior, con el propósito de representar los principales recorridos de navegación y validar la interacción de los usuarios con las funcionalidades propuestas antes de su implementación.
 
-| Criterio de interacción | Cómo se aplica en el prototipo | Relación con el sistema de navegación (6.2.5) |
-|---|---|---|
-| **Visibilidad del estado en tiempo real** | Los espacios se muestran como Libre, Ocupada o Sin datos; cada consulta indica la antigüedad del dato y avisa cuando está desactualizado o cuando una predicción tiene confianza baja. En la vista de administración, la capacidad, los espacios libres, ocupados y desconocidos, el flujo y la saturación prevista se actualizan sin recargar la pantalla. | **Indicadores de estado** y **Retroalimentación visual** de la vista del conductor; **Dashboard de operación** de la vista de administración. |
-| **Retroalimentación inmediata** | Cada acción produce una respuesta visible: la sección seleccionada queda resaltada y la información cambia en cuanto el usuario elige otro estacionamiento, zona u horizonte. | **Retroalimentación visual** y **Selector de horizonte** del conductor; **Estado de la sección activa** del administrador. |
-| **Consistencia** | Las tres vistas usan los mismos colores, etiquetas de estado y componentes definidos en las guías de estilo (6.1), y cada aplicación mantiene un único punto de navegación principal visible en todas sus pantallas. | **Menú inferior (tab bar)** del conductor, **Barra de navegación** del administrador y **Barra lateral** de la consola web. |
-| **Revelación progresiva** | La información se presenta de lo general a lo específico, sin mostrar todo al mismo tiempo: del estacionamiento a sus zonas y de la zona a sus espacios; en la administración, de la institución al espacio; en la consola web, el alta se divide en tres pasos. | **Navegación jerárquica** de ambas vistas de la aplicación móvil (Inicio → Elegir estacionamiento → Zonas → Zona → Mapa o lista de espacios, e Institución → Estacionamiento → Zona → Nivel → Espacio) y **Alta de universidad** de la consola web. |
-| **Prevención de errores** | El prototipo limita las opciones a valores válidos y advierte antes de que el usuario actúe con información incompleta: el selector de horizonte solo ofrece 15, 30, 45 y 60 minutos, la asesoría de llegada avisa "Activa tu ubicación para ver la asesoría de llegada" si falta el permiso, y el alta de universidad valida que ningún dominio pertenezca a otra universidad antes de crearla. | **Selector de horizonte** e **Indicadores de estado** del conductor; **Alta de universidad** de la consola web. |
-| **Acceso contextual con pocos pasos** | Las acciones aparecen junto a la información a la que se refieren: "Cómo llegar" se abre desde la predicción, la configuración de un estacionamiento incluye su distribución y las notificaciones push llevan directamente a la pantalla relacionada con la alerta. | **Navegación contextual** de ambas vistas de la aplicación móvil y **Ficha de universidad** de la consola web. |
+El diseño contempla dos aplicaciones: la aplicación móvil, que incorpora las vistas del conductor y del administrador universitario, y la consola web de plataforma, destinada al personal de Integra Labs responsable del aprovisionamiento y supervisión de las instituciones.
 
-Con estos criterios, el prototipo permite validar el recorrido principal de cada aplicación antes de su implementación. A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+Los criterios de interacción se definieron considerando las necesidades de cada tipo de usuario, las Style Guidelines de la sección 6.1 y los sistemas de navegación establecidos en la sección 6.2.5. De esta manera, se busca mantener la consistencia visual, facilitar la comprensión de la información y reducir la cantidad de pasos necesarios para realizar las principales actividades.
 
-**Aplicación móvil (vista del conductor y vista de administración)**
+<br>
+
+**Criterios de interacción y relación con el sistema de navegación:**
+
+| Criterio de interacción | Aplicación en el prototipo | Relación con Navigation Systems (6.2.5) |
+| --- | --- | --- |
+| Visibilidad del estado del sistema | La interfaz diferencia los espacios libres, ocupados y desconocidos, e informa la antigüedad de los datos y el nivel de confianza de los pronósticos. | Indicadores de estado, retroalimentación visual y dashboard de operación. |
+| Retroalimentación inmediata | Cada acción presenta una respuesta visual que permite identificar la opción seleccionada, los cambios de información y el resultado de una operación. | Selector de horizonte, estado de la sección activa y navegación contextual. |
+| Consistencia | Las aplicaciones mantienen los colores, componentes, etiquetas y convenciones de interacción establecidos en las guías de estilo. | Menú inferior de la aplicación móvil, barra de navegación de administración y barra lateral de la consola web. |
+| Revelación progresiva | La información se organiza desde una vista general del estacionamiento hasta sus zonas, niveles y espacios. El aprovisionamiento de instituciones se divide en pasos consecutivos. | Navegación jerárquica y flujo de alta de instituciones. |
+| Prevención de errores | Se presentan opciones válidas, mensajes de advertencia, validaciones y restricciones según el contexto de cada operación. | Selector de horizonte, indicadores de estado y formularios de aprovisionamiento. |
+| Acceso contextual | Las acciones se ubican junto a la información relacionada, reduciendo desplazamientos innecesarios entre pantallas. | Navegación contextual, ficha de universidad y acceso a información desde las notificaciones. |
+
+Estos criterios permiten establecer una relación directa entre los requerimientos funcionales, la arquitectura de información y los recorridos representados en los prototipos.
+
+A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+
+**Prototipo de la Aplicación móvil**
+
+El prototipo de la aplicación móvil representa la experiencia de los conductores de la comunidad educativa y del personal encargado de la administración de los estacionamientos universitarios.
+
+La vista del conductor permite recorrer el proceso de autenticación institucional, consulta de estacionamientos, visualización de disponibilidad por zonas, consulta de pronósticos, asesoría de llegada y configuración de alertas.
+
+La vista de administración permite representar el monitoreo de ocupación, la configuración de estacionamientos y sus espacios, la supervisión de dispositivos IoT, el registro de incidencias y la consulta de información histórica.
+
+Ambas vistas mantienen una navegación adaptada a dispositivos móviles, con información organizada según las responsabilidades y necesidades de cada usuario.
 
 *[Pendiente del equipo: captura del video del prototipo de la aplicación móvil.]*
 
-Link de video (Microsoft Stream): *[Pendiente del equipo]*
+Enlace: *[Pendiente del equipo]*
 
-**Consola web de plataforma**
+<br>
+
+**Prototipo de la consola web de plataforma**
+
+El prototipo de la consola web de plataforma representa las actividades realizadas por el equipo de Integra Labs para incorporar nuevas instituciones a Quadrapp y supervisar su configuración general.
+
+El recorrido contempla la autenticación del administrador de plataforma, la consulta de instituciones registradas, el proceso de alta de una universidad, la configuración y verificación de dominios institucionales, la invitación de su primer administrador y la consulta de los recursos asociados a cada institución.
+
+La navegación utiliza una barra lateral que permite acceder a las secciones principales y mantener visible el contexto de la operación. Los formularios organizan las actividades de aprovisionamiento mediante pasos consecutivos, facilitando la revisión de los datos y reduciendo errores durante el registro.
+
 
 *[Pendiente del equipo: captura del video del prototipo de la consola web de plataforma.]*
 
-Link de video (Microsoft Stream): *[Pendiente del equipo]*
+Enlace: *[Pendiente del equipo]*
+
+<br>
 
 **Recorrido general del prototipo**
 
-En el siguiente video se muestra el recorrido de los tres tipos de usuario en una sola grabación.
+Se presenta una grabación que reúne los principales recorridos de los tres tipos de usuario de Quadrapp, permitiendo visualizar la relación entre las aplicaciones y sus funcionalidades.
+
 ![Prototype](./assets/capitulo-07/prototype_video.png)
 
-Link de video: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+Enlace: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 # Capítulo VII: Product Implementation, Validation & Deployment
 
