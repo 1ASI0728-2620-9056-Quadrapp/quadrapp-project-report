@@ -14,7 +14,7 @@
 | Profesor | Enrique Alejandro Valdivia Verde |
 | Startup | Integra Labs |
 | Producto | Quadrapp |
-| Mes y año | Noviembre, 2026 |
+| Mes y año | Diciembre, 2026 |
 
 **Integrantes**
 
@@ -85,6 +85,9 @@
 | 3.14 | 2026-11-14 | Sulca Sanchez, Piero Angel | Incorporación del Sprint Planning 1 (7.2.1.1) y de la evidencia de despliegue del Sprint 1 (7.2.1.7). |
 | 3.15 | 2026-11-15 | Sulca Sanchez, Piero Angel | Incorporación del Video About-the-Product (7.4) y actualización del avance de conclusiones con los resultados del tercer hito. |
 | 3.16 | 2026-11-15 | Sulca Sanchez, Piero Angel | Incorporación de la evidencia de colaboración del tercer hito en el Project Report Collaboration Insights. |
+| 3.17 | 2026-12-03 | Sulca Sanchez, Piero Angel | Unificación del contrato de la API REST en los capítulos III, IV y V: convenciones REST, una ruta por recurso y eliminación de endpoints duplicados o por pantalla, con sus diagramas. |
+| 3.18 | 2026-12-03 | Sulca Sanchez, Piero Angel | Incorporación del papel de las tecnologías emergentes y de la orquestación con n8n como mejora futura en el Design Purpose (4.1.1); alineación de los diagramas de contenedores y de despliegue, y de su texto en los capítulos IV y V, con la topología de producción (sin Redis, una réplica del backend, consola web en Vercel, Landing Page en Netlify y gateway en Python por MQTT); wireframe y mock-up de la Landing Page para Mobile Web Browser (6.3); e introducción del Applications Prototyping (6.5) con los criterios de interacción y su relación con el sistema de navegación. |
+| 3.19 | 2026-12-03 | Sulca Sanchez, Piero Angel | Incorporación del Sprint 2 (7.2.2): Sprint Planning 2, Sprint Backlog 2 con una tarea por bloque de trabajo (analítica y notificaciones, ingesta IoT por MQTT, contrato REST unificado, consola web de plataforma y modelo de predicción), y evidencias de desarrollo, pruebas, ejecución, documentación de servicios, despliegue y colaboración del equipo. Retención de las fotos de ocupación unificada en 8 semanas en el diagrama de base de datos de Occupancy. |
 
 # Project Report Collaboration Insights
 
@@ -309,13 +312,14 @@ El informe se elabora de forma colaborativa en el repositorio [https://github.co
     - [7.3.3. Evaluaciones según heurísticas](#733-evaluaciones-según-heurísticas)
   - [7.4. Video About-the-Product](#74-video-about-the-product)
 - [Conclusiones](#conclusiones)
-  - [Avance de conclusiones](#avance-de-conclusiones)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+    - [Recomendaciones](#recomendaciones)
   - [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
-  - [Tablero de diseño estratégico](#tablero-de-diseño-estratégico)
-  - [Enlaces a los artefactos](#enlaces-a-los-artefactos)
-  - [Videos de Exposiciones](#videos-de-exposiciones)
+  - [Anexo A. Tablero de diseño estratégico](#anexo-a-tablero-de-diseño-estratégico)
+  - [Anexo B. Enlaces a los artefactos](#anexo-b-enlaces-a-los-artefactos)
+  - [Anexo C. Videos de Exposiciones](#anexo-c-videos-de-exposiciones)
 
 ---
 
@@ -9113,6 +9117,11 @@ La solución contempla repositorios para sus principales productos digitales, ma
 | Landing Page | Landing_Page | [https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page](https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page) |
 | Mobile Application | quadrapp-frontend-mobile | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile) |
 | Web Services / Backend | quadrapp-backend | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend) |
+| Web Application / Admin Web (consola web en Vue 3 y Vuetify) | quadrapp-admin-web | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web) |
+| IoT Edge Application (edge gateway en Python y Flask) | quadrapp-edge | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-edge](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-edge) |
+| IoT Embedded Application (firmware ESP32 en C++ con PlatformIO) | quadrapp-embeddedapp | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-embeddedapp](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-embeddedapp) |
+
+El firmware del nodo de sensado se simula en Wokwi: [https://wokwi.com/projects/482086649390050305](https://wokwi.com/projects/482086649390050305). Por ahora, los repositorios `quadrapp-admin-web`, `quadrapp-edge` y `quadrapp-embeddedapp` trabajan sobre la rama `main`.
 
 <br>
 
@@ -10741,27 +10750,23 @@ Las tablas siguientes presentan los 49 endpoints publicados en el Sprint 1, agru
 
 #### 7.2.1.7. Software Deployment Evidence for Sprint Review
 
-En el Sprint 1 se desplegaron los tres productos según la configuración descrita en la sección 7.1.4:
+En el Sprint 1 se desplegó la primera versión de los productos digitales de Quadrapp siguiendo la configuración descrita en la sección 7.1.4: la Landing Page en Netlify y los Web Services, el broker MQTT y la base de datos en una instancia EC2 de AWS. La aplicación móvil se compila apuntando a la API desplegada con `API_BASE_URL=https://api.54-198-188-252.sslip.io/api/v1`.
 
-1. **Web Services.** Se creó la cuenta de AWS del proyecto y una instancia EC2 `t4g.small` con Ubuntu 24.04, una Elastic IP y un security group que solo abre los puertos 443 (HTTPS) y 8883 (MQTT sobre TLS). La instancia ejecuta con Docker Compose el backend, PostgreSQL, el broker Mosquitto y Caddy, que obtiene los certificados de Let's Encrypt. La administración se hace con AWS Systems Manager, sin acceso SSH, y los secretos se guardan en Parameter Store.
-2. **Despliegue continuo.** Cada push a `main` del repositorio `quadrapp-backend` ejecuta el workflow `backend-image` de GitHub Actions: corre las pruebas, publica la imagen en GitHub Container Registry y la despliega en la instancia mediante Systems Manager, con un rol de AWS asumido por OIDC y reversión automática si la nueva versión no responde.
-3. **Landing Page.** El sitio estático en Astro se publicó en Netlify: [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app).
+**Landing Page.** El sitio estático generado con Astro se publica en Netlify desde la rama `main` del repositorio `Landing_Page`, en [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app). El primer despliegue a producción se publicó el 9 de octubre de 2026 a partir del commit `1bde5be`.
+
+![Despliegue de la Landing Page en Netlify](assets/capitulo-07/netlify-deploy.jpeg)
+
+**Web Services, broker MQTT y base de datos.** Se creó la cuenta de AWS del proyecto y la instancia EC2 `quadrapp-prod` (`t4g.small`, región `us-east-1`, Ubuntu 24.04), que está en estado *Running*, con una Elastic IP (IP pública `54.198.188.252`), IMDSv2 obligatorio y un security group que solo abre los puertos 443 (HTTPS) y 8883 (MQTT sobre TLS). En ella corren con Docker Compose los contenedores `caddy`, `backend`, `mosquitto` y `postgres`; Caddy obtiene los certificados de Let's Encrypt. La administración se hace con AWS Systems Manager, sin acceso SSH, y los secretos se guardan en Parameter Store. La API desplegada responde en [https://api.54-198-188-252.sslip.io](https://api.54-198-188-252.sslip.io).
+
+![Instancia EC2 quadrapp-prod en la consola de AWS](assets/capitulo-07/aws-ec2-quadrapp-prod.png)
+
+**Despliegue continuo de los Web Services.** Cada push a `main` del repositorio `quadrapp-backend` ejecuta el workflow `backend-image` de GitHub Actions: corre las pruebas, publica la imagen en GitHub Container Registry y la despliega en la instancia mediante Systems Manager, con un rol de AWS asumido por OIDC y reversión automática si la nueva versión no responde. El primer despliegue automático (run 43660210605, commit `f4cb29f`) tardó unos 6,5 minutos desde el merge.
 
 ![Ejecución del workflow de despliegue continuo en GitHub Actions](assets/capitulo-07/deployment-github-actions.png)
 
 *Figura: ejecución del workflow `backend-image` que probó, publicó y desplegó en producción la versión de `main` del backend.*
 
-La API desplegada responde en [https://api.54-198-188-252.sslip.io](https://api.54-198-188-252.sslip.io), y la aplicación móvil se compila apuntando a ella con `API_BASE_URL=https://api.54-198-188-252.sslip.io/api/v1`.
-
-En el Sprint 1 se desplegó la primera versión de los productos digitales de Quadrapp siguiendo la configuración de la sección 7.1.4: la Landing Page en Netlify y los Web Services, el broker MQTT y la base de datos en una instancia EC2 de AWS.
-
-**Landing Page.** El sitio estático generado con Astro se publica en Netlify desde la rama `main` del repositorio `Landing_Page`. El primer despliegue a producción se publicó el 9 de octubre de 2026 a partir del commit `1bde5be`.
-
-![Despliegue de la Landing Page en Netlify](assets/capitulo-07/netlify-deploy.jpeg)
-
-**Web Services, broker MQTT y base de datos.** La instancia `quadrapp-prod` (`t4g.small`, región `us-east-1`) está en estado *Running*, con la IP pública `54.198.188.252` y IMDSv2 obligatorio. En ella corren con Docker Compose los contenedores `caddy`, `backend`, `mosquitto` y `postgres`. El backend se despliega automáticamente con GitHub Actions en cada merge a `main`: el primer despliegue automático (run 43660210605, commit `f4cb29f`) tardó unos 6,5 minutos desde el merge.
-
-![Instancia EC2 quadrapp-prod en la consola de AWS](assets/capitulo-07/aws-ec2-quadrapp-prod.png)
+La siguiente tabla resume los puntos de acceso de los productos desplegados.
 
 | Producto | URL |
 | --- | --- |
@@ -10798,24 +10803,214 @@ Durante el Sprint 1, el equipo implementó los tres productos en repositorios se
 
 #### 7.2.2.1. Sprint Planning 2
 
+En el Sprint Planning 2, el equipo revisó los resultados del Sprint 1 y la retroalimentación del tercer hito, y definió el objetivo del segundo sprint de implementación: conectar Quadrapp de punta a punta con sensores reales, completar los productos digitales de la entrega final y reemplazar la predicción de respaldo por un modelo entrenado. El Sprint 2 abarca el trabajo integrado desde el 15 de noviembre hasta el 3 de diciembre de 2026. A continuación se presenta el resumen de la reunión.
+
+| Sprint # | Sprint 2 |
+| --- | --- |
+| **Sprint Planning Background** | |
+| Date | *[Pendiente del equipo]* |
+| Time | *[Pendiente del equipo]* |
+| Location | *[Pendiente del equipo]* |
+| Prepared By | Sulca Sanchez, Piero Angel |
+| Attendees (to planning meeting) | *[Pendiente del equipo]* |
+| Sprint 1 Review Summary | En el Sprint 1 se publicó la Landing Page en Netlify y se desplegó en AWS la primera versión de los Web Services, con los módulos IAM, Parking Configuration, Parking Sensing, Occupancy y Prediction & Advisory y 256 pruebas en verde. La aplicación móvil cubrió el recorrido del conductor conectada a la API desplegada. La revisión del tercer hito pidió un video con la navegación lograda en el sprint, un canal de distribución para la aplicación móvil y la primera versión desplegada de todos los productos digitales. |
+| Sprint 1 Retrospective Summary | El equipo identificó que el contrato de la API descrito en el capítulo V y el implementado en la sección 7.2.1.6 se habían separado, con rutas distintas para un mismo recurso, y acordó unificarlo con reglas REST comunes antes de agregar nuevos endpoints. También acordó integrar en `develop` las ramas de trabajo pendientes antes de abrir otras, porque parte del trabajo terminado aún no llegaba a producción. |
+| **Sprint Goal & User Stories** | |
+| Sprint 2 Goal | Nuestro enfoque es conectar Quadrapp de punta a punta con los sensores del campus y completar los productos digitales de la entrega final. Creemos que esto permite que el equipo de Integra Labs dé de alta universidades desde una consola web, que las lecturas de los sensores lleguen a la ocupación a través del gateway edge y que los conductores reciban predicciones de un modelo entrenado. Esto se confirmará cuando una lectura del nodo sensor llegue por MQTT a la base de datos de producción, la consola web de plataforma esté publicada y los Web Services carguen el modelo entrenado al iniciar. |
+| Sprint 2 Velocity | 44 story points |
+| Sum of Story Points | 44 story points (6 technical stories y 1 user story: TS02, TS05, TS07, TS11, TS12, TS15 y US29) |
+
 #### 7.2.2.2. Sprint Backlog 2
+
+Se presenta el sprint backlog del Sprint 2 de Quadrapp. A diferencia del Sprint 1, cada fila agrupa un bloque de trabajo completo, integrado mediante Pull Request, y no una tarea por endpoint o por pantalla: el bloque indica la historia del Product Backlog que atiende, su estimación en story points, los integrantes que lo realizaron según el historial de commits y su estado al cierre del sprint.
+
+| US ID | US Title | Task ID | Task Title | Estimation | Assigned | Status |
+|---|---|---|---|---|---|---|
+| TS11, TS12 | Implementación de procesamiento histórico para analítica de ocupación; Implementación del sistema de notificaciones y preferencias | T15 | Implementar los Bounded Contexts Analytics y Notifications, los modelos de lectura de las consolas y la ingesta HTTP de lecturas del gateway | 13 | Marcia Melgarejo | Done |
+| TS05 | Configuración de comunicación MQTT para eventos IoT | T16 | Implementar el gateway edge y el nodo sensor, y publicar sus lecturas por MQTT desde el edge desplegado | 5 | Marcia Melgarejo, Piero Sulca | Done |
+| TS02 | Modelos de lectura de composición | T17 | Unificar el contrato REST de los Web Services y de sus clientes | 8 | Piero Sulca | Done |
+| TS15 | Aprovisionamiento de una institución | T18 | Implementar la consola web de plataforma con el alta de universidades y la aceptación de invitaciones | 5 | Piero Sulca | Done |
+| TS07 | Implementación del modelo de predicción de ocupación | T19 | Entrenar el modelo de predicción `model-v1` y cargarlo en producción | 8 | Piero Sulca | Done |
+| US29 | Monitorear la operación del estacionamiento desde la aplicación móvil | T20 | Integrar la vista del administrador universitario en la aplicación móvil | 5 | Marcia Melgarejo, Piero Sulca | Done |
+
+El bloque T17 reúne en una sola tarea la alineación de todas las rutas con las convenciones REST de la sección 5.1: el cambio de rol de un usuario como actualización parcial (`PATCH /iam/users/{userId}`), la configuración de los accesos y del estacionamiento con `PATCH`, la distribución con `ETag` y su publicación como recurso, las rutas de analítica (`peak-hours`, `prediction-accuracy` y `demand-patterns`), las reglas de alertas anidadas bajo el estacionamiento (US40), la baja de un token de dispositivo con `DELETE`, el modelo de lectura `overview` del estacionamiento y las respuestas `201 Created` con `Location`. Los clientes móvil y web se actualizaron en el mismo bloque.
+
+La vista del administrador universitario (T20), desarrollada en la rama `feature/university-administrator-view`, se integró a `develop` con las rutas del contrato unificado (Pull Request #5 de `quadrapp-frontend-mobile`, 1679 pruebas aprobadas) y la Landing Page enlaza la descarga del APK y la consola web (Pull Request #1 de `Landing_Page`).
+
+Quedan pendientes al cierre del Sprint 2:
+
+- La consola web de administración y operación (roles ADMIN y OPERATOR), iniciada en el repositorio `quadrapp-admin-web`, que se conserva en la rama `admin-operator-console` porque la rama `main` publica la consola de plataforma.
+
+Link Trello: [https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog](https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog)
+
+*[Pendiente del equipo: captura del tablero de Trello del Sprint 2]*
 
 #### 7.2.2.3. Development Evidence for Sprint Review
 
+En el Sprint 2 se completaron los Web Services con los módulos Analytics y Notifications, se unificó su contrato REST, se publicó la consola web de plataforma y se conectó la cadena IoT completa, desde el nodo sensor hasta la base de datos de producción:
+
+- **Web Services (`quadrapp-backend`).** Los Bounded Contexts Analytics y Notifications, los modelos de lectura de las consolas, las llaves de gateway con la ingesta HTTP de lecturas, el contrato REST unificado, el modelo de predicción `model-v1` entrenado en `tools/model` y el servicio del gateway edge en el despliegue.
+- **Consola web de plataforma (`quadrapp-admin-web`).** Aplicación en Vue con Vuetify para el rol PLATFORM_ADMIN: panel general, universidades con su alta en tres pasos, ficha de cada universidad, inventario de dispositivos IoT y la página pública de aceptación de invitaciones.
+- **Gateway edge (`quadrapp-edge`).** Servicio en Python con Flask que autentica los nodos sensores, aplica las reglas de borde y publica las lecturas en el broker MQTT de los Web Services.
+- **Nodo sensor (`quadrapp-embeddedapp`).** Firmware del ESP32 simulado en Wokwi, con sensores ultrasónicos y de paso, que envía sus lecturas al edge desplegado.
+- **Aplicación móvil (`quadrapp-frontend-mobile`).** El cliente alineado con el contrato REST unificado.
+
+La tabla agrupa los commits por unidad de trabajo integrada mediante Pull Request: cada fila muestra el commit principal de la rama y resume en el cuerpo lo que reúne. Los repositorios pertenecen a la organización [1ASI0728-2620-9056-Quadrapp](https://github.com/1ASI0728-2620-9056-Quadrapp).
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| quadrapp-backend | feature/analytics-notifications | a7e2589 | feat: add analytics, notifications, admin consoles and gateway ingestion | Bounded Contexts Analytics y Notifications, modelos de lectura de las consolas, llaves de gateway e ingesta HTTP de lecturas (198 archivos; integrado en `develop` con el PR #21). | 28/11/2026 |
+| quadrapp-backend | develop | ecb256c | fix(ci): normalize Maven wrapper properties for Linux. | Configuración del Maven Wrapper para que el pipeline corra en Linux y estabilización de la prueba de corridas de predicción (5 commits). | 02/12/2026 |
+| quadrapp-backend | fix/cors-allowed-origins | 4ffde87 | fix(cors): read allowed origins from CORS_ALLOWED_ORIGINS | Orígenes permitidos configurables para la consola web publicada (PR #22). | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-iam-config | b262383 | feat(api): align IAM and parking configuration REST with the canonical contract | Rutas de IAM y Parking Configuration alineadas con el contrato REST unificado. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-read-side | a118e04 | feat(api): align occupancy, prediction, analytics, notifications and overview routes with the REST contract | Rutas de lectura, analítica, notificaciones y del modelo de lectura `overview` alineadas con el contrato. | 03/12/2026 |
+| quadrapp-backend | feat/prediction-model-v1 | 1b52292 | feat(prediction): train model-v1 on simulated history and mount it in deploy | Entrenamiento del modelo `model-v1`, exportación a ONNX y montaje en el despliegue. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract | 0503894 | feat(deploy): run the edge gateway behind Caddy and publish over MQTT | Servicio del gateway edge en el despliegue y correcciones finales del contrato (3 commits; PR #24 a `develop` y release PR #25 a `main`). | 03/12/2026 |
+| quadrapp-admin-web | main | d60e465 | Initial commit: admin web frontend | Primera versión de la consola web en Vue: inicio de sesión, panel, estacionamientos, dispositivos, analítica, calendario y equipo. | 02/12/2026 |
+| quadrapp-admin-web | main | 1b9f647 | fix(ui): handle nullable device incident categories. | Incidentes de dispositivos sin categoría. | 02/12/2026 |
+| quadrapp-admin-web | chore/vercel-deploy | 66891cf | chore(deploy): add vercel config for the spa | Configuración de Vercel para la aplicación de una sola página (PR #1 y PR #2). | 03/12/2026 |
+| quadrapp-admin-web | admin-operator-console | 49bf4af | refactor(api): align analytics and calendar calls with the rest contract | Consola de administración y operación alineada con el contrato REST. | 03/12/2026 |
+| quadrapp-admin-web | feat/platform-console | b617f07 | feat(console): turn the web app into the platform admin console | Consola de plataforma y página pública de aceptación de invitaciones (3 commits; PR #3). | 03/12/2026 |
+| quadrapp-edge | main | 67c2a28 | feat: add Quadrapp edge gateway | Gateway edge en Python con Flask: registro de nodos, reglas de borde y bandeja de salida local. | 29/11/2026 |
+| quadrapp-edge | feat/mqtt-publisher | 3d929bb | feat(parking-sensing): publish readings to the backend broker over MQTT | Publicación de las lecturas en el broker MQTT de los Web Services (PR #1). | 03/12/2026 |
+| quadrapp-embeddedapp | main | 84da58b | feat: add Quadrapp embedded node | Nodo sensor ESP32 en Wokwi con sensores ultrasónicos, sensores de paso, LEDs y pantalla LCD. | 29/11/2026 |
+| quadrapp-embeddedapp | feat/public-edge | d861a0b | feat(config): send readings to the deployed edge gateway by default | El nodo envía sus lecturas al edge desplegado (PR #1). | 03/12/2026 |
+| quadrapp-frontend-mobile | feat/rest-contract-paths | f254668 | feat(api): align mobile client with the canonical REST contract | Rutas de la aplicación móvil alineadas con el contrato REST unificado (PR #4). | 03/12/2026 |
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+En el Sprint 2 cada repositorio con código ejecutable tiene su suite automatizada, y todas terminan en verde al cierre del sprint:
+
+| Repositorio | Herramientas | Resultado al cierre del Sprint 2 |
+| --- | --- | --- |
+| quadrapp-backend | JUnit 6, AssertJ, Mockito, Spring Boot Test, Testcontainers y Cucumber-JVM | `Tests run: 317, Failures: 0, Errors: 0, Skipped: 0` (256 pruebas al cierre del Sprint 1) |
+| quadrapp-admin-web | Vitest | `Tests 46 passed (46)` |
+| quadrapp-edge | unittest de Python | `Ran 30 tests ... OK` |
+| quadrapp-frontend-mobile | flutter_test y mocktail | `+1543 ~3: All tests passed!` |
+
+En los Web Services, GitHub Actions corre la suite en cada push antes de construir y desplegar la imagen; la release del Sprint 2 (commit `9aec5ad`) pasó las etapas de prueba, imagen y despliegue.
+
+**Pruebas nuevas de los Web Services**
+
+| Clase de prueba | Bounded Context | Comportamientos verificados |
+| --- | --- | --- |
+| `PeakHoursAnalyzerTest` | Analytics | Ordena las horas de la semana por ocupación promedio, informa datos insuficientes con menos de tres días y valida el periodo consultado |
+| `WeeklyTimeSlotTest`, `AlertDispatchServiceImplTest` | Notifications | Una franja cubre solo sus días y su rango horario; una alerta de saturación se envía una sola vez por día dentro de la franja suscrita; un token rechazado por el proveedor se invalida |
+| `NotificationsAndAnalyticsRestIntegrationTest`, `NotificationRulesIntegrationTest` | Notifications y Analytics | Suscripciones, preferencias y tokens de dispositivo por REST; analítica solo para el personal del estacionamiento; reglas de alertas del estacionamiento reemplazadas como un todo y solo por su administrador (US40) |
+| `GatewayIngestionAndConsolesIntegrationTest` | Parking Sensing y Composition | Una lectura enviada por HTTP cambia la ocupación del espacio; una llave incorrecta responde 401; el administrador de plataforma ve todas las instituciones; el alta de una institución se aplica completa o no se aplica |
+| `IamRestContractIntegrationTest` | IAM | Cambio de rol con `PATCH` y revocación de las sesiones del usuario; aislamiento entre instituciones; respuestas `201 Created` con `Location`; las rutas retiradas ya no existen |
+| `ParkingConfigurationRestContractIntegrationTest` | Parking Configuration | Actualización parcial del estacionamiento y de sus accesos; una distribución sin espacios no se publica; cada publicación crea una versión que la aplicación revalida con su `ETag` |
+| `NextAvailabilityIntegrationTest` | Prediction & Advisory | Estimación del tiempo hasta la próxima disponibilidad a partir de la tasa de salidas, sin estimar cuando no hay salidas |
+| `TrainedModelArtifactsTest` | Prediction & Advisory | El modelo publicado declara sus cuatro variables y horizontes, predice ocupaciones entre 0 y 100 y sigue el pico de llegada de la mañana |
+| `CorsIntegrationTest` | Shared | Solo los orígenes configurados pueden llamar a la API desde el navegador |
+
+De los escenarios que en el Sprint 1 quedaron sin automatizar, la publicación versionada de la distribución (US17, escenario 4) y el aprovisionamiento en una sola operación (TS15) ahora tienen pruebas de integración. El retiro de un dominio (US30, escenario 2) y la validación de los sensores direccionales de un acceso (US19, escenarios 2 y 3) siguen sin prueba automatizada.
+
+**Commits relacionados con testing**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| quadrapp-backend | feature/analytics-notifications | a7e2589 | feat: add analytics, notifications, admin consoles and gateway ingestion | Pruebas de Analytics, Notifications, la ingesta HTTP del gateway y las consolas. | 28/11/2026 |
+| quadrapp-backend | develop | fa683f3 | fix(test): stabilize forecast runs integration test. | Estabilización de la prueba de corridas de predicción en el pipeline. | 02/12/2026 |
+| quadrapp-backend | fix/cors-allowed-origins | 4ffde87 | fix(cors): read allowed origins from CORS_ALLOWED_ORIGINS | `CorsIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-iam-config | b262383 | feat(api): align IAM and parking configuration REST with the canonical contract | `IamRestContractIntegrationTest` y `ParkingConfigurationRestContractIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/rest-contract-read-side | a118e04 | feat(api): align occupancy, prediction, analytics, notifications and overview routes with the REST contract | `NotificationRulesIntegrationTest` y `NextAvailabilityIntegrationTest`. | 03/12/2026 |
+| quadrapp-backend | feat/prediction-model-v1 | 1b52292 | feat(prediction): train model-v1 on simulated history and mount it in deploy | `TrainedModelArtifactsTest` y pruebas de las variables del entrenamiento. | 03/12/2026 |
+| quadrapp-admin-web | feat/platform-console | 838b11f | test(console): reset mock implementations between tests | Aislamiento entre las pruebas de la consola de plataforma. | 03/12/2026 |
+| quadrapp-edge | feat/mqtt-publisher | 3d929bb | feat(parking-sensing): publish readings to the backend broker over MQTT | Pruebas del publicador MQTT. | 03/12/2026 |
 
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
+Al cierre del Sprint 2, la cadena IoT de Quadrapp funciona de punta a punta en producción: el nodo sensor envía sus lecturas al gateway edge desplegado, el edge las publica por MQTT en el broker de los Web Services y Parking Sensing las procesa. Las primeras 35 lecturas reales quedaron registradas en `occupancy.sensor_events` el 3 de diciembre de 2026. La consola web de plataforma está publicada en Vercel y permite al equipo de Integra Labs consultar el panel general, dar de alta una universidad en tres pasos (institución, dominios de correo e invitación de su primer administrador), revisar la ficha de cada universidad y el inventario de dispositivos IoT; la persona invitada acepta su invitación desde la página pública `/accept-invitation`. Los Web Services cargan al iniciar el modelo de predicción entrenado (`Loaded forecasting model v1`).
+
+*[Pendiente del equipo: capturas de las vistas implementadas en el Sprint 2 (consola web de plataforma, aceptación de invitaciones y nodo sensor en Wokwi)]*
+
+Video de la navegación lograda en el Sprint 2: *[Pendiente del equipo]*
+
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+La documentación de los Web Services se sigue generando con springdoc en OpenAPI 3.1 a partir de los controladores y se publica junto con la API desplegada. Al cierre del Sprint 2, la especificación publicada contiene 58 rutas y 75 operaciones, todas bajo `/api/v1` y con las convenciones REST de la sección 5.1:
+
+- Swagger UI: [https://api.54-198-188-252.sslip.io/swagger-ui/index.html](https://api.54-198-188-252.sslip.io/swagger-ui/index.html)
+- Especificación OpenAPI: [https://api.54-198-188-252.sslip.io/v3/api-docs](https://api.54-198-188-252.sslip.io/v3/api-docs)
+
+La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint 1. La tabla siguiente resume el contrato vigente al cierre del Sprint 2, con una fila por grupo de recursos de Swagger UI; las rutas se escriben sin el prefijo `/api/v1`.
+
+| Bounded Context | Grupo de recursos | Operaciones | Cambio en el Sprint 2 | Documentación |
+| --- | --- | --- | --- | --- |
+| IAM | Authentication | `POST /iam/auth/request-otp`, `sign-in`, `refresh` y `sign-out` | Sin cambios de ruta | [Authentication](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Authentication) |
+| IAM | Users y Roles | `GET /iam/users/me`, `GET /iam/users?email=`, `GET` y `PATCH /iam/users/{userId}`, `GET /iam/roles` | El cambio de rol pasa a ser una actualización parcial del usuario | [Users](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Users), [Roles](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Roles) |
+| IAM | Institutions | `GET` y `POST /iam/institutions`, `POST /iam/institutions/onboardings`, `GET` y `PATCH /iam/institutions/{institutionId}`, `GET` y `POST …/domains`, `PATCH …/domains/{domainId}`, `GET …/users` | Alta de una institución en una sola operación; el dominio se verifica o retira mediante su estado | [Institutions](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Institutions) |
+| IAM | Invitations | `POST /iam/invitations`, `POST /iam/invitation-acceptances` | Respuestas `201 Created` con `Location` | [Invitations](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Invitations) |
+| Parking Configuration | Parking Lots | `GET` y `POST /parking-lots`, `GET` y `PATCH /parking-lots/{parkingLotId}` | La configuración operativa se actualiza con `PATCH` del estacionamiento | [Parking Lots](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Lots) |
+| Parking Configuration | Parking Layout | `GET` y `POST /parking-lots/{parkingLotId}/zones`, `GET` y `POST /zones/{zoneId}/levels`, `GET` y `POST /levels/{levelId}/spaces`, `GET /parking-lots/{parkingLotId}/layout`, `POST …/layout/publications` | Distribución con `ETag` y publicación versionada como recurso | [Parking Layout](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Layout) |
+| Parking Configuration | Parking Accesses | `GET` y `POST /parking-lots/{parkingLotId}/accesses`, `PATCH /accesses/{accessId}` | El conteo de flujo se activa con `PATCH` del acceso | [Parking Accesses](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Accesses) |
+| Parking Configuration | Calendar Events | `GET` y `POST /calendar-events?parkingLotId&from&to`, `PATCH /calendar-events/{calendarEventId}` | Respuestas `201 Created` con `Location` | [Calendar Events](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Calendar%20Events) |
+| Parking Sensing | Devices | `GET` y `POST /devices`, `GET` y `DELETE /devices/{deviceId}`, `PUT …/assignment`, `POST …/replacements`, `POST …/gateway-keys`, `GET /devices/health` | Llaves de gateway para la ingesta de lecturas | [Devices](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Devices) |
+| Parking Sensing | Device Incidents | `GET` y `POST /device-incidents`, `PATCH /device-incidents/{incidentId}` | Sin cambios de ruta | [Device Incidents](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Device%20Incidents) |
+| Parking Sensing | Gateway Readings | `POST /gateway-readings` (autenticado con la llave del gateway) | Nueva ingesta HTTP, alternativa a MQTT | [Gateway Readings](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Gateway%20Readings) |
+| Occupancy | Occupancy | `GET /parking-lots/{parkingLotId}/occupancy`, `GET /zones/{zoneId}/occupancy`, `GET /levels/{levelId}/occupancy`, `GET /parking-lots/{parkingLotId}/space-statuses`, `GET /zones/{zoneId}/occupancy-snapshots` | Ocupación por zona y por nivel, y snapshots de una zona | [Occupancy](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Occupancy) |
+| Prediction & Advisory | Prediction & Advisory | `GET /parking-lots/{parkingLotId}/forecasts`, `GET …/forecasts/next-availability`, `POST /arrival-advices` | Pronósticos y próxima disponibilidad anidados bajo el estacionamiento | [Prediction & Advisory](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Prediction%20%26%20Advisory) |
+| Analytics | Analytics | `GET /analytics/occupancy`, `peak-hours`, `demand-patterns` y `prediction-accuracy` con `parkingLotId`, `from` y `to` | Nuevo Bounded Context; la precisión del modelo se consulta solo aquí | [Analytics](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Analytics) |
+| Notifications | Notifications | `GET` y `POST /notification-subscriptions`, `DELETE …/{subscriptionId}`, `GET` y `PUT /parking-lots/{parkingLotId}/notification-rules`, `GET` y `PUT /notification-preferences`, `POST /device-tokens`, `DELETE /device-tokens/{token}` | Nuevo Bounded Context; reglas de alertas anidadas bajo el estacionamiento (US40) | [Notifications](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Notifications) |
+| Composition | Console | `GET /parking-lots/{parkingLotId}/overview` | Modelo de lectura de la vista de operación, con el flujo del periodo | [Console](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Console) |
+| Composition | Platform | `GET /platform/overview`, `GET /platform/institutions/{institutionId}`, `GET /platform/devices` | Modelos de lectura de la consola web de plataforma | [Platform](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Platform) |
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
+En el Sprint 2 se publicó la primera versión de todos los productos digitales de Quadrapp salvo el instalador de la aplicación móvil. La release de los Web Services (release PR #25, commit `9aec5ad`) se desplegó de forma automática con el workflow `backend-image` de GitHub Actions: la ejecución 47076149467 pasó las etapas de prueba, imagen y despliegue en unos 6 minutos.
+
+**Web Services, broker MQTT, base de datos y gateway edge.** La instancia EC2 `quadrapp-prod` descrita en la sección 7.2.1.7 ejecuta ahora con Docker Compose los contenedores `caddy`, `backend`, `mosquitto`, `postgres` y `edge`. Caddy publica el gateway edge con HTTPS en [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io), y el edge publica las lecturas en el broker MQTT de la misma instancia. El modelo de predicción `model-v1` se monta en el contenedor del backend, que lo carga al iniciar.
+
+**Consola web de plataforma.** Se publica en Vercel desde la rama `main` del repositorio `quadrapp-admin-web`, en [https://quadrapp-admin-web.vercel.app](https://quadrapp-admin-web.vercel.app). Los Web Services aceptan sus llamadas mediante los orígenes configurados en `CORS_ALLOWED_ORIGINS`.
+
+**Landing Page.** Sigue publicada en Netlify, sin cambios en el Sprint 2.
+
+**Nodo sensor.** El firmware del repositorio `quadrapp-embeddedapp` envía por defecto sus lecturas al edge desplegado, de modo que el nodo simulado en Wokwi alimenta la ocupación de producción.
+
+**Aplicación móvil.** El workflow `android-release.yml` de `quadrapp-frontend-mobile` ejecuta las pruebas, compila el APK de release contra la API desplegada (Flutter 3.47.9) y lo publica como GitHub Release; la versión `v0.2.0` ([quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk), 64 MB) es la que descarga el botón "Descargar para Android" de la Landing Page.
+
+*[Pendiente del equipo: capturas de la ejecución del workflow de GitHub Actions y del despliegue en Vercel]*
+
+La siguiente tabla resume los puntos de acceso de los productos desplegados al cierre del Sprint 2.
+
+| Producto | URL |
+| --- | --- |
+| Landing Page | [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app) |
+| Consola web de plataforma | [https://quadrapp-admin-web.vercel.app](https://quadrapp-admin-web.vercel.app) |
+| API REST | `https://api.54-198-188-252.sslip.io/api/v1` |
+| Documentación de la API | [https://api.54-198-188-252.sslip.io/swagger-ui/index.html](https://api.54-198-188-252.sslip.io/swagger-ui/index.html) |
+| WebSocket STOMP | `wss://api.54-198-188-252.sslip.io/ws` |
+| Broker MQTT con TLS | `mqtt.54-198-188-252.sslip.io:8883` |
+| Gateway edge | [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io) |
+| Aplicación móvil (APK) | *[Pendiente del equipo]* |
+
 #### 7.2.2.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 2, el equipo trabajó en seis repositorios de la organización de GitHub, con GitFlow y Pull Requests hacia `develop` y `main`. Se sumaron tres repositorios nuevos: la consola web (`quadrapp-admin-web`), el gateway edge (`quadrapp-edge`) y el nodo sensor (`quadrapp-embeddedapp`). La tabla cuenta los commits publicados en GitHub entre el 15 de noviembre y el 3 de diciembre de 2026, por repositorio y por autor tal como figura en el historial; los merges de Pull Requests se cuentan aparte.
+
+| Repositorio | Autor en Git | Integrante | Commits | Merges |
+| --- | --- | --- | --- | --- |
+| quadrapp-backend | psulca | Sulca Sanchez, Piero Angel | 7 | 6 |
+| quadrapp-backend | Pedro Nanfuñay | Nanfuñay Liza, Pedro Jesus | 5 | 1 |
+| quadrapp-backend | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-admin-web | psulca | Sulca Sanchez, Piero Angel | 6 | 3 |
+| quadrapp-admin-web | Alessandra Becerra | Becerra Tejeda, Alessandra Nicole | 1 | 0 |
+| quadrapp-admin-web | Pedro Nanfuñay | Nanfuñay Liza, Pedro Jesus | 1 | 0 |
+| quadrapp-edge | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-edge | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+| quadrapp-embeddedapp | Marcia | Melgarejo Gomez, Marcia Victoria | 1 | 0 |
+| quadrapp-embeddedapp | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+| quadrapp-frontend-mobile | psulca | Sulca Sanchez, Piero Angel | 1 | 1 |
+
+El repositorio de la Landing Page no tuvo commits en el Sprint 2. El commit de Marcia Melgarejo en los Web Services (`a7e2589`, 198 archivos) incorporó los Bounded Contexts Analytics y Notifications, y Pedro Nanfuñay lo integró en `develop` con el PR #21.
+
+*[Pendiente del equipo: capturas de los analíticos de Contributors de cada repositorio al cierre del Sprint 2]*
 
 
 ## 7.3. Validation Interviews
 
-Las entrevistas de validación comprueban si la solución propuesta responde al problema que las entrevistas de la sección 2.2 permitieron identificar. Se realizan con las mismas personas entrevistadas en esa sección (tres conductores y un administrador), cuyos datos generales se encuentran en la sección 2.2.2. A diferencia de las primeras entrevistas, que exploraron la situación actual sin mencionar Quadrapp, en estas el entrevistador recorre ante el entrevistado los artefactos de diseño de los capítulos V y VI (los wireframes y wireflows de las vistas del conductor y de administración de la aplicación móvil, y el mock-up y la versión implementada de la Landing Page) y luego le pregunta qué comprendió, qué le pareció útil y qué cambiaría.
+Las entrevistas de validación comprueban si la solución propuesta responde al problema que las entrevistas de la sección 2.2 permitieron identificar. Se realizaron cinco sesiones: tres con conductores de la comunidad educativa y dos con administradores de estacionamientos universitarios. Dos de los participantes, Gabriel Gordon Salas y Mario Grandez, también fueron entrevistados en la sección 2.2.2; los otros tres son nuevos participantes de los mismos segmentos, y los datos de todos se registran en la sección 7.3.2. A diferencia de las primeras entrevistas, que exploraron la situación actual sin mencionar Quadrapp, en estas el entrevistador recorre ante el entrevistado los artefactos de diseño de los capítulos V y VI (los wireframes y wireflows de las vistas del conductor y de administración de la aplicación móvil, y el mock-up y la versión implementada de la Landing Page) y luego le pregunta qué comprendió, qué le pareció útil y qué cambiaría.
 
 Las respuestas se analizan como evidencia de comprensión y de preferencia declarada sobre un prototipo, no como evidencia de uso real. Por ello, no demuestran el cumplimiento de los Business Outcomes del Lean UX, que requieren un piloto con la solución implementada.
 
@@ -10917,7 +11112,25 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Captura | <img src="assets/capitulo-07/entrevistavalidacionmariapaz1.png" alt="Captura de la entrevista de validación a María Paz Pastor" width="500"/> |
 | Resumen | María Paz entendió correctamente qué hace Quadrapp y qué no hace: no reserva espacios, no procesa pagos y no rastrea la ubicación. Interpretó la asesoría de llegada como la probabilidad de encontrar espacio cuando llegue, y no solo como la disponibilidad actual, y usaría los horizontes de predicción para decidir si sale de inmediato o espera. Entiende que los espacios marcados como "Sin datos" no están confirmados y no los consideraría libres. Calificó su confianza con 4 sobre 5, con la salvedad de que se trata de predicciones que pueden cambiar. Valora que la aplicación no use su ubicación porque protege su privacidad, y le servirían los avisos por franja horaria siempre que sean pocos y relevantes. Con lo que vio, saldría antes o cambiaría de zona si hubiera pocas probabilidades de encontrar espacio donde suele estacionar. Le pareció fácil de entender y sugirió destacar con más claridad la zona con mayor probabilidad de encontrar espacio, para decidir más rápido. |
 
+**Respuestas registradas**
+
+| N.º | Pregunta | Respuesta | Objetivo |
+| --- | --- | --- | --- |
+| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Es una aplicación que permite conocer qué tan probable es encontrar estacionamiento al momento de llegar. Está dirigida a estudiantes y personas que utilizan el estacionamiento de la universidad. | O7 |
+| 3 | ¿Qué crees que Quadrapp no hace? | No permite reservar espacios, realizar pagos ni rastrear mi ubicación. Solamente brinda información y predicciones sobre la disponibilidad. | O7 |
+| 4 | Imagina que eres la persona de la pantalla de inicio y llegas en el tiempo que indica. ¿Qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Me indica qué posibilidades tengo de encontrar un espacio cuando llegue, no solamente cuántos hay disponibles en ese momento. Eso me parece bastante útil. | O1, O2 |
+| 5 | En la pantalla de predicciones, al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | Me permite comparar cómo cambiará la disponibilidad. Así puedo saber si me conviene salir en ese momento o esperar un poco más. | O2 |
+| 6 | En el detalle por zonas hay espacios marcados como "Sin datos". ¿Qué entiendes por eso? ¿Los considerarías libres? ¿Por qué? | Entiendo que no se puede confirmar si están ocupados o libres. No los consideraría disponibles porque podría llegar y encontrarlos ocupados. | O3 |
+| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Le daría un 4, porque me ayudaría a organizarme mejor, aunque entiendo que son predicciones y pueden cambiar. | O3 |
+| 8 | La aplicación indica que usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Me parece positivo porque protege más mi privacidad. Me sentiría más cómoda utilizándola si no necesita conocer mi ubicación. | O4 |
+| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, especialmente para conocer los horarios de mayor demanda. Preferiría recibir notificaciones importantes y no demasiadas durante el día. | O5 |
+| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí, podría salir un poco antes o dirigirme a otra zona si veo que hay pocas probabilidades de encontrar espacio donde suelo estacionar. | O1 |
+| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Me pareció fácil de entender. Agregaría una indicación más visible de cuál es la zona con mayor probabilidad de encontrar espacio para tomar decisiones más rápido. | O5 |
+
+Calificación de confianza (pregunta 7): **4 de 5**.
+
 **Entrevista de validación 2**
+
 | Campo | Información |
 | --- | --- |
 | Nombres y apellidos | Gabriel Gordon Salas |
@@ -10933,7 +11146,25 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Captura | <img src="assets/capitulo-07/entrevista_gabriel.png" alt="Captura de la entrevista de validación a Gabriel Gordon Salas" width="500"/> |
 | Resumen | Gabriel entendió correctamente qué hace Quadrapp y qué no hace: estima la probabilidad de encontrar espacio al llegar, sin reservas, pagos ni control de acceso. Hoy sale más temprano por precaución y a veces da vueltas hasta quince minutos buscando sitio. Valoró que la asesoría se exprese en palabras y que los horizontes de 15 a 60 minutos le ayuden a decidir si salir de inmediato o esperar. No consideraría libres los espacios sin datos y le dio un 4 de 5 a su confianza, a la espera de comprobar que el pronóstico acierta con el uso. Le pareció positivo que la aplicación no use su ubicación y sugirió calcular el tiempo de llegada de forma automática, siempre que la ubicación se quede en el celular. Usaría los avisos por franja horaria si son pocos al día, y propuso hacer más visible el selector de sede y añadir un historial de ocupación por día y hora. |
 
+**Respuestas registradas**
+
+| N.º | Pregunta | Respuesta | Objetivo |
+| --- | --- | --- | --- |
+| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Indica qué tan probable es encontrar espacio en el estacionamiento de la universidad antes de llegar, no solo cuántos espacios hay en ese momento. Es para alumnos, docentes o trabajadores que van en carro, y también tiene una parte para quienes administran el estacionamiento. | O7 |
+| 3 | ¿Qué crees que Quadrapp no hace? | No reserva espacios ni cobra, y tampoco sirve para entrar al campus, porque igual hay que mostrar el carné. No asegura que haya sitio; da una probabilidad. | O7 |
+| 4 | Si llegaras en 20 minutos, ¿qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Que es probable encontrar espacio, con un porcentaje alto, confianza alta y la cantidad de espacios libres actuales. Le gustó que lo diga en palabras, porque un número solo no le dice si es bueno o malo. | O1, O2 |
+| 5 | Al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | A 15 minutos casi seguro encuentra espacio, pero a 60 minutos la probabilidad baja bastante. Le sirve para decidir si sale de inmediato o espera. | O2 |
+| 6 | Si la aplicación no tuviera información de algunos espacios, ¿los considerarías libres? ¿Por qué? | No, porque podrían estar ocupados. Prefiere que la aplicación muestre menos espacios libres y encontrar más al llegar, y le pareció bien que los separe. | O3 |
+| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Un 4. Le da confianza que muestre cuándo se actualizó y el nivel de confianza del pronóstico, pero necesitaría usarla unas semanas para comprobar que acierta. | O3 |
+| 8 | La aplicación usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Le parece bien y le da tranquilidad que solo se envíen los minutos; igual la usaría. Sugirió que calcule los minutos de llegada automáticamente con la ubicación, siempre que esta se quede en el celular y no se guarde. | O4 |
+| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, sobre todo los días con clases temprano; configuraría una franja de lunes a viernes en la mañana. Una o dos alertas al día cuando se vaya a llenar le parecen bien; más que eso lo llevaría a desactivarlas. | O5 |
+| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí. Si una zona está limitada y otra tiene más espacios, iría directamente a la que tiene más, y saldría antes si ve que la disponibilidad baja. | O1 |
+| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Al inicio no encontró dónde cambiar de sede porque el selector es pequeño; sugirió hacerlo más visible. Le gustó ver los sótanos y propuso un historial de cómo suele estar el estacionamiento por día y hora. No ve nada que sobre. | O5 |
+
+Calificación de confianza (pregunta 7): **4 de 5**.
+
 **Entrevista de validación 3**
+
 | Campo | Información |
 | --- | --- |
 | Nombres y apellidos | Joaquin Trujillo Lizarbe |
@@ -10963,7 +11194,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y mockups de la aplicación web (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
 | Enlace de la grabación | ([https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
 | Duración | 06:19 min |
 | Inicio | 02:57 min |
@@ -10980,49 +11211,12 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y mockups de la aplicación web (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
 | Duración | 06:24 min |
 | Inicio | 02:46 min |
 | Captura | <img src="assets/capitulo-07/entrevistadovalidacionangel.jpeg" alt="Captura de la entrevista de validación a Angel Jesus Lazo Panduro" width="500"/> |
 | Resumen | El entrevistado entendió correctamente el propósito de Quadrapp y consideró que la herramienta sería útil para conocer la disponibilidad de estacionamientos y anticipar las condiciones al momento de llegar a la universidad. Calificó su utilidad con 4 sobre 5, ya que le permitiría decidir si adelanta su llegada o cambia de zona cuando existan pocas probabilidades de encontrar un espacio. Además, valoró la posibilidad de visualizar la ocupación de las diferentes zonas y contar con predicciones que faciliten su decisión. Respecto a la interfaz, sugirió resaltar con mayor claridad las zonas con mayor disponibilidad e incluir una explicación sobre el margen de error de las predicciones, para comprender mejor qué tan confiable es la información mostrada. |
-
-
-**Respuestas registradas**
-
-| N.º | Pregunta | Respuesta | Objetivo |
-| --- | --- | --- | --- |
-| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Es una aplicación que permite conocer qué tan probable es encontrar estacionamiento al momento de llegar. Está dirigida a estudiantes y personas que utilizan el estacionamiento de la universidad. | O7 |
-| 3 | ¿Qué crees que Quadrapp no hace? | No permite reservar espacios, realizar pagos ni rastrear mi ubicación. Solamente brinda información y predicciones sobre la disponibilidad. | O7 |
-| 4 | Imagina que eres la persona de la pantalla de inicio y llegas en el tiempo que indica. ¿Qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Me indica qué posibilidades tengo de encontrar un espacio cuando llegue, no solamente cuántos hay disponibles en ese momento. Eso me parece bastante útil. | O1, O2 |
-| 5 | En la pantalla de predicciones, al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | Me permite comparar cómo cambiará la disponibilidad. Así puedo saber si me conviene salir en ese momento o esperar un poco más. | O2 |
-| 6 | En el detalle por zonas hay espacios marcados como "Sin datos". ¿Qué entiendes por eso? ¿Los considerarías libres? ¿Por qué? | Entiendo que no se puede confirmar si están ocupados o libres. No los consideraría disponibles porque podría llegar y encontrarlos ocupados. | O3 |
-| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Le daría un 4, porque me ayudaría a organizarme mejor, aunque entiendo que son predicciones y pueden cambiar. | O3 |
-| 8 | La aplicación indica que usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Me parece positivo porque protege más mi privacidad. Me sentiría más cómoda utilizándola si no necesita conocer mi ubicación. | O4 |
-| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, especialmente para conocer los horarios de mayor demanda. Preferiría recibir notificaciones importantes y no demasiadas durante el día. | O5 |
-| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí, podría salir un poco antes o dirigirme a otra zona si veo que hay pocas probabilidades de encontrar espacio donde suelo estacionar. | O1 |
-| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Me pareció fácil de entender. Agregaría una indicación más visible de cuál es la zona con mayor probabilidad de encontrar espacio para tomar decisiones más rápido. | O5 |
-
-Calificación de confianza (pregunta 7): **4 de 5**.
-
-**Entrevista de validación 2*
-
-**Respuestas registradas**
-
-| N.º | Pregunta | Respuesta | Objetivo |
-| --- | --- | --- | --- |
-| 2 | ¿Qué entiendes que hace Quadrapp y para quién es? | Indica qué tan probable es encontrar espacio en el estacionamiento de la universidad antes de llegar, no solo cuántos espacios hay en ese momento. Es para alumnos, docentes o trabajadores que van en carro, y también tiene una parte para quienes administran el estacionamiento. | O7 |
-| 3 | ¿Qué crees que Quadrapp no hace? | No reserva espacios ni cobra, y tampoco sirve para entrar al campus, porque igual hay que mostrar el carné. No asegura que haya sitio; da una probabilidad. | O7 |
-| 4 | Si llegaras en 20 minutos, ¿qué te dice la aplicación sobre tus posibilidades de encontrar espacio? | Que es probable encontrar espacio, con un porcentaje alto, confianza alta y la cantidad de espacios libres actuales. Le gustó que lo diga en palabras, porque un número solo no le dice si es bueno o malo. | O1, O2 |
-| 5 | Al comparar cómo estará el estacionamiento dentro de 15 y de 60 minutos, ¿qué te dice cada horizonte? | A 15 minutos casi seguro encuentra espacio, pero a 60 minutos la probabilidad baja bastante. Le sirve para decidir si sale de inmediato o espera. | O2 |
-| 6 | Si la aplicación no tuviera información de algunos espacios, ¿los considerarías libres? ¿Por qué? | No, porque podrían estar ocupados. Prefiere que la aplicación muestre menos espacios libres y encontrar más al llegar, y le pareció bien que los separe. | O3 |
-| 7 | Del 1 al 5, ¿cuánto confiarías en esta información para decidir tu hora de salida? ¿Por qué? | Un 4. Le da confianza que muestre cuándo se actualizó y el nivel de confianza del pronóstico, pero necesitaría usarla unas semanas para comprobar que acierta. | O3 |
-| 8 | La aplicación usa tu tiempo de llegada, pero no tu ubicación. ¿Qué piensas de eso? ¿Cambia tu disposición a usarla? | Le parece bien y le da tranquilidad que solo se envíen los minutos; igual la usaría. Sugirió que calcule los minutos de llegada automáticamente con la ubicación, siempre que esta se quede en el celular y no se guarde. | O4 |
-| 9 | Sobre los avisos por franja horaria, ¿te servirían? ¿Con qué frecuencia te molestarían? | Sí, sobre todo los días con clases temprano; configuraría una franja de lunes a viernes en la mañana. Una o dos alertas al día cuando se vaya a llenar le parecen bien; más que eso lo llevaría a desactivarlas. | O5 |
-| 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí. Si una zona está limitada y otra tiene más espacios, iría directamente a la que tiene más, y saldría antes si ve que la disponibilidad baja. | O1 |
-| 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Al inicio no encontró dónde cambiar de sede porque el selector es pequeño; sugirió hacerlo más visible. Le gustó ver los sótanos y propuso un historial de cómo suele estar el estacionamiento por día y hora. No ve nada que sobre. | O5 |
-
-Calificación de confianza (pregunta 7): **4 de 5**.
 
 ### 7.3.3. Evaluaciones según heurísticas.
 
@@ -11199,11 +11393,11 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 # Conclusiones
 
-## Avance de conclusiones
+## Conclusiones y recomendaciones
 
-1. El trabajo realizado respalda el problema planteado para los conductores de la comunidad educativa. Las tres entrevistas registradas muestran que los participantes no conocen la disponibilidad antes de llegar, recurren a la intuición o a consultas por WhatsApp y han experimentado retrasos asociados con el tráfico, las colas o la búsqueda de un espacio. Estos resultados sustentan la necesidad de ofrecer información oportuna antes y durante el desplazamiento. Sin embargo, todavía no demuestran que la predicción reduzca el tiempo de búsqueda, ya que esta hipótesis requiere la implementación y evaluación de la solución.
+1. El trabajo realizado respalda el problema planteado para los conductores de la comunidad educativa. Las tres entrevistas exploratorias con conductores (sección 2.2.2) muestran que los participantes no conocen la disponibilidad antes de llegar, recurren a la intuición o a consultas por WhatsApp y han experimentado retrasos asociados con el tráfico, las colas o la búsqueda de un espacio. Estos resultados sustentan la necesidad de ofrecer información oportuna antes y durante el desplazamiento. Sin embargo, todavía no demuestran que la predicción reduzca el tiempo de búsqueda, ya que esta hipótesis requiere la implementación y evaluación de la solución.
 
-2. El avance del segmento de administradores también evidencia una gestión principalmente reactiva. La entrevista disponible señala que la ocupación se estima mediante la experiencia, reportes de las tranqueras y revisiones de cámaras, mientras que los registros se consolidan manualmente al terminar el turno. Este resultado respalda la utilidad potencial de una vista de administración que reúna la ocupación actual, la saturación prevista y el análisis histórico. Debido a que solo se cuenta con una entrevista de este segmento, el hallazgo todavía no puede generalizarse a otras instituciones.
+2. En el segmento de administradores, la entrevista exploratoria de la sección 2.2.2, la única de este segmento en esa etapa, evidencia una gestión principalmente reactiva: la ocupación se estima mediante la experiencia, reportes de las tranqueras y revisiones de cámaras, mientras que los registros se consolidan manualmente al terminar el turno. Este resultado respalda la utilidad potencial de una vista de administración que reúna la ocupación actual, la saturación prevista y el análisis histórico. Las dos entrevistas de validación con administradores de la sección 7.3 amplían esta evidencia (punto 11), pero en total se entrevistó a dos administradores, uno de ellos en ambas etapas, por lo que el hallazgo todavía no puede generalizarse a otras instituciones.
 
 3. Las evidencias obtenidas respaldan parcialmente los supuestos de Lean UX relacionados con la incertidumbre, la necesidad de anticipación y el valor de conocer la disponibilidad esperada al momento de llegada. Los criterios de éxito definidos, como reducir en 20 % el tiempo de búsqueda, alcanzar 80 % de precisión, lograr que 60 % de los conductores consulte la predicción y mantener más de 95 % de disponibilidad de datos, permanecen como metas por validar. Tampoco se ha comprobado todavía la adopción regular del dashboard ni la disposición de una institución para implementar un piloto.
 
@@ -11217,15 +11411,29 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 8. El diseño de la experiencia traduce esas capacidades en interfaces coherentes para ambos segmentos. Las guías de estilo definen una identidad común con contrastes verificados frente a WCAG 2.2; la arquitectura de información organiza la navegación por tipo de usuario; la Landing Page comunica el alcance real del producto; y los wireframes y wireflows cubren las vistas del conductor y del administrador de universidad en la aplicación móvil, y la consola web de plataforma.
 
-9. La revisión del primer hito fortaleció la trazabilidad del informe. Rehacer el EventStorming, los contextos candidatos, los message flows, los canvases y el context map con una misma herramienta, y alinear con ellos los diagramas C4 y el diseño táctico, permitió que los nombres de eventos, fachadas y tablas sean los mismos desde el capítulo IV hasta el capítulo VI. Quedan pendientes ampliar las entrevistas del segmento de administradores y validar el diseño con usuarios.
+9. La revisión del primer hito fortaleció la trazabilidad del informe. Rehacer el EventStorming, los contextos candidatos, los message flows, los canvases y el context map con una misma herramienta, y alinear con ellos los diagramas C4 y el diseño táctico, permitió que los nombres de eventos, fachadas y tablas sean los mismos desde el capítulo IV hasta el capítulo VI. Las entrevistas de validación de la sección 7.3 permitieron después contrastar ese diseño con usuarios de ambos segmentos (punto 11).
 
 10. El primer sprint de implementación convirtió el diseño en productos desplegados. De las 14 historias planificadas (45 story points), 10 se completaron y 4 quedaron en curso, entre ellas la autenticación (TS01), que pasa al siguiente sprint. La Landing Page está publicada en Netlify y los Web Services, el broker MQTT y la base de datos corren en una instancia EC2 de AWS que se actualiza automáticamente con cada merge a `main`, después de que pasan las 256 pruebas automatizadas de los niveles unitario, de integración y de aceptación.
 
-11. Las entrevistas de validación respaldan la comprensión de la propuesta. En las cinco sesiones, tres con conductores y dos con administradores de estacionamientos, los participantes entendieron qué hace Quadrapp y qué no hace, e interpretaron la asesoría de llegada como la probabilidad de encontrar espacio al llegar y no solo como la disponibilidad actual. Con ello también se amplió el segmento de administradores, que en los hitos anteriores contaba con una sola entrevista. Estas respuestas reflejan comprensión y preferencia declarada sobre un prototipo, no uso real, por lo que los Business Outcomes siguen pendientes de validar.
+11. Las entrevistas de validación (sección 7.3) respaldan la comprensión de la propuesta. En las cinco sesiones, tres con conductores y dos con administradores de estacionamientos, los participantes entendieron qué hace Quadrapp y qué no hace. Los conductores interpretaron la asesoría de llegada como la probabilidad de encontrar espacio al llegar y no solo como la disponibilidad actual, y calificaron su confianza en la información entre 3 y 4 sobre 5. En el segmento de administradores, Mario Josue Grandez Salvador priorizaría la ocupación actual por zonas y el estado de los accesos, y consideró que las predicciones de 30 a 60 minutos le permitirían organizar al personal antes de que las áreas se saturen. Así, el segmento de administradores pasó de una entrevista exploratoria a dos sesiones de validación. Estas respuestas reflejan comprensión y preferencia declarada sobre un prototipo, no uso real, por lo que los Business Outcomes siguen pendientes de validar.
 
-12. La evaluación heurística identificó diez problemas de usabilidad, ninguno crítico: uno de severidad 3, seis de severidad 2 y el resto de severidad 1. Los más relevantes se refieren a la claridad de las alertas cuando una zona está llena, a destacar la zona con mayor probabilidad de encontrar espacio y a explicar el margen de error de las predicciones, lo que confirma que la confianza en la estimación es tan importante como la estimación misma. Las recomendaciones se incorporarán al backlog de los siguientes sprints.
+12. La evaluación heurística identificó diez problemas de usabilidad, ninguno crítico: uno de severidad 3, seis de severidad 2 y el resto de severidad 1. Los más relevantes se refieren a la claridad de las alertas cuando una zona está llena, a destacar la zona con mayor probabilidad de encontrar espacio y a explicar el margen de error de las predicciones, lo que confirma que la confianza en la estimación es tan importante como la estimación misma. Estas mejoras se recogen en las recomendaciones de esta sección.
 
-Al cierre del tercer hito, Quadrapp cuenta con una primera versión desplegada de sus productos digitales, una suite de pruebas automatizadas que protege cada despliegue y una validación inicial de su propuesta con ambos segmentos. Las hipótesis de impacto y los criterios cuantitativos, como reducir en 20 % el tiempo de búsqueda o alcanzar 80 % de precisión en la predicción, todavía no se consideran alcanzados: requieren completar la integración con los sensores y el modelo de predicción y probar el producto en un piloto en un entorno universitario real. Este avance se actualizará en la siguiente entrega con los resultados del segundo sprint.
+13. El Internet de las Cosas es la base de la propuesta de valor, porque sin datos de ocupación frescos no hay disponibilidad ni predicción confiable. La arquitectura define nodos de sensado sobre microcontroladores ESP32 con firmware en C++ (CON-15), que detectan la ocupación con sensores de cochera en cada espacio y sensores de paso en los accesos, sin cámaras ni identificación del vehículo (CON-16), lo que mantiene el principio de recopilar solo la información necesaria. Los nodos publican sus lecturas sin decidir el estado del espacio: la deduplicación, el tiempo mínimo de detección y el estado UNKNOWN pertenecen al dominio, de modo que un sensor sin señal no se presenta como un espacio libre (ver 4.1.2.3, 4.1.4, 5.3 y 5.4). Entre los nodos y la nube, un gateway en el campus conserva las lecturas mientras no hay conexión (Store-and-Forward) y solo abre conexiones salientes, por lo que los sensores no quedan expuestos a Internet (ver 4.1.4 y 4.3.4). En el estado actual, el firmware del nodo se ejecuta en una simulación de Wokwi y el gateway de borde cuenta con su propio repositorio (ver 7.1.2); la operación con sensores físicos en un estacionamiento real todavía no se ha probado.
+
+14. MQTT es el mecanismo que desacopla los dispositivos del backend. Es un protocolo ligero de publicación y suscripción, adecuado para dispositivos con pocos recursos y redes inestables: el gateway publica en un broker con QoS 1 y sesión persistente, de modo que las lecturas publicadas durante una desconexión no se pierden, y el backend las consume como suscriptor sin depender de cada dispositivo (CON-05 y DD-02; ver 4.1.4 y 4.3.3). El backend consume con una suscripción compartida, por lo que, al agregar réplicas, cada lectura se procesa en una sola de ellas, y la idempotencia del consumidor absorbe los duplicados que QoS 1 puede generar (ver 4.1.4 y 5.3). En el Sprint 1 se implementó la ingesta del backend mediante una suscripción compartida de MQTT 5 (ver 7.2.1.3) y se desplegó el broker Mosquitto con conexiones cifradas por TLS en el puerto 8883 (ver 7.2.1.7).
+
+15. La predicción con modelos de aprendizaje automático es lo que diferencia a Quadrapp de un tablero de ocupación actual: la asesoría de llegada responde si el conductor encontrará espacio cuando llegue, a partir de su tiempo estimado de llegada. El diseño define un modelo `HistGradientBoostingRegressor` por horizonte de 15 a 60 minutos, entrenado en Python con scikit-learn, exportado a ONNX y ejecutado dentro del backend con ONNX Runtime, sin un servicio web adicional (DD-05 y DD-10; ver 4.1.4 y 5.5). Como todavía no existe historial del campus, el entrenamiento se plantea con datos públicos de sensores de la ciudad de Melbourne, y la confianza de cada horizonte se deriva de su error absoluto medio (ver 5.5.4). Cuando no hay un modelo cargado o el historial no es suficiente, el backend aplica una heurística estadística de respaldo, el promedio histórico de la misma franja horaria, con confianza baja, de modo que el conductor siempre recibe una estimación y sabe cuánto confiar en ella (ver 5.5.1). En el estado actual todavía no se ha publicado un modelo entrenado para producción, por lo que los pronósticos se generan con esta heurística y la meta de 80 % de precisión sigue sin evaluarse. Además, el tiempo estimado de llegada se calcula en el dispositivo y el servidor recibe solo los minutos (ver 4.2.5), lo que permite personalizar la asesoría sin tratar la ubicación del conductor.
+
+En conjunto, Quadrapp cuenta con una primera versión desplegada de sus productos digitales, una suite de pruebas automatizadas que protege cada despliegue, una validación inicial de su propuesta con ambos segmentos y una arquitectura que integra IoT, MQTT y predicción con aprendizaje automático de forma desacoplada. Las hipótesis de impacto y los criterios cuantitativos, como reducir en 20 % el tiempo de búsqueda o alcanzar 80 % de precisión en la predicción, todavía no se consideran alcanzados: requieren instalar sensores físicos, publicar un modelo entrenado y probar el producto en un piloto en un entorno universitario real.
+
+### Recomendaciones
+
+1. Realizar un piloto en un estacionamiento universitario con sensores físicos instalados para medir los criterios de éxito del Lean UX: la reducción de 20 % del tiempo de búsqueda, el 80 % de precisión, el 60 % de conductores que consultan la predicción y más de 95 % de disponibilidad de datos.
+2. Entrenar el modelo de predicción con el historial del propio campus durante el piloto, publicarlo con su error absoluto medio por horizonte y reemplazar la heurística de respaldo solo en los horizontes en los que el modelo la supere (ver 5.5.4).
+3. Desplegar el gateway de borde en el campus, conectarlo con el broker MQTT según DD-02 y probar el firmware en hardware real, además de la simulación en Wokwi.
+4. Ampliar las entrevistas del segmento de administradores a otras instituciones, hasta contar con tres a cinco por segmento, y repetir la validación con el producto en uso.
+5. Incorporar al backlog las mejoras de la evaluación heurística (ver 7.3.3): alertas más claras cuando una zona está llena, destacar la zona con mayor probabilidad de encontrar espacio y explicar el margen de error de las predicciones.
 
 ## Video About-the-Team
 
@@ -11287,7 +11495,7 @@ World Wide Web Consortium. (2024). *Web Content Accessibility Guidelines (WCAG) 
 
 # Anexos
 
-## Tablero de diseño estratégico
+## Anexo A. Tablero de diseño estratégico
 
 El EventStorming completo (pasos 1 a 10), el Candidate Context Discovery, los Domain Message Flows, los Bounded Context Canvases y las alternativas de Context Map se encuentran en un único tablero de Excalidraw, que puede consultarse en la herramienta:
 
@@ -11295,7 +11503,7 @@ El EventStorming completo (pasos 1 a 10), el Candidate Context Discovery, los Do
 | --- | --- |
 | Strategic-Level Domain-Driven Design (Excalidraw) | [Tablero de diseño estratégico (Excalidraw)](https://excalidraw.com/#json=HmbDCkRWT8nY8qEi-2usD,FRT6kKXHjsc7Lc4HXsAFJQ) |
 
-## Enlaces a los artefactos
+## Anexo B. Enlaces a los artefactos
 
 Los artefactos elaborados en herramientas en línea pueden consultarse en los siguientes enlaces públicos.
 
@@ -11308,7 +11516,7 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Código de la Landing Page | 6.3 | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page](https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page) |
 | Informe del proyecto | — | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report) |
 
-## Videos de Exposiciones
+## Anexo C. Videos de Exposiciones
 
 | Entrega | Enlace al video |
 | --- | --- |
