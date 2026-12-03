@@ -11271,7 +11271,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alessandra Becerra |
 | Material mostrado | Landing Page implementada y mockups de la aplicación móvil (Figma) |
-| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:f:/g/personal/u202311640_upc_edu_pe/IgB0ZZqXccF-T6xjVR0_EKd6AVFmC92Dsd6dLZGlfdu5q14?e=dqQ7eS](https://upcedupe-my.sharepoint.com/:f:/g/personal/u202311640_upc_edu_pe/IgB0ZZqXccF-T6xjVR0_EKd6AVFmC92Dsd6dLZGlfdu5q14?e=dqQ7eS) |
+| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQDQieJCKwc7T6BFmjytYKCKAcD_KHd4h57nT9Z6X8m0nnE?e=qzN1EO](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQDQieJCKwc7T6BFmjytYKCKAcD_KHd4h57nT9Z6X8m0nnE?e=qzN1EO) |
 | Duración | 07:06 min|
 | Inicio | 02:46 min |
 | Captura | <img src="assets/capitulo-07/entrevistavalidacionmariapaz1.png" alt="Captura de la entrevista de validación a María Paz Pastor" width="500"/> |
