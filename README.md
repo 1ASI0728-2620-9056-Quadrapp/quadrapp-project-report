@@ -11521,3 +11521,6 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Entrega | Enlace al video |
 | --- | --- |
 | Primer Hito | [https://youtu.be/4N4Y5rLdgGs](https://youtu.be/4N4Y5rLdgGs) |
+| Trabajo Parcial (TB1) | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Tercer Hito | No aplica |
+| Trabajo Final (TB2) | No aplica |
