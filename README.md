@@ -11553,6 +11553,8 @@ El video About-the-Product presenta Quadrapp mediante un recorrido por la aplica
 
 **Enlace del video (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5)
 
+**Enlace del video (Youtube):** [https://youtu.be/J5McKSZXYkY?si=5Y9NdYY3wXWvi5Z7](https://youtu.be/J5McKSZXYkY?si=5Y9NdYY3wXWvi5Z7)
+
 **Pauta de secuencias:**
 
 | Tiempo | Secuencia |
@@ -11625,12 +11627,26 @@ En conjunto, Quadrapp cuenta con una versión integrada de sus principales produ
 
 ## Video About-the-Team
 
-En esta sección se realiza la presentación de los integrantes del equipo donde exponen sus responsabilidades, actividades y roles que cumplieron durante el desarrollo de Quadrapp.
+En esta sección se presenta a los integrantes del equipo, quienes exponen sus responsabilidades, actividades y roles desempeñados durante el desarrollo de Quadrapp. El video tiene una duración total de 08:29.
 
 ![AboutTheTeam-Quadrapp](assets/capitulo-07/AboutTheTeam_Quadrapp.png)
 
-**Enlace:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor)
+**Enlace del video (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor)
 
+**Enlace del video (YouTube):** [https://youtu.be/CN0aCElCHSs](https://youtu.be/CN0aCElCHSs)
+
+
+**Pauta de secuencias:**
+
+| Tiempo | Secuencia |
+|---|---|
+| 00:00 - 00:04 | Portada del video |
+| 00:05 - 01:16 | Presentación de Piero Angel Sulca Sanchez y sus responsabilidades |
+| 01:16 - 03:40 | Presentación de Marcia Victoria Melgarejo Gomez y sus responsabilidades |
+| 03:40 - 05:07 | Presentación de Pedro Jesus Nanfuñay Liza y sus responsabilidades |
+| 05:07 - 06:21 | Presentación de Alvaro Leandro Bejarano Martinez y sus responsabilidades |
+| 06:21 - 08:23 | Presentación de Alessandra Nicole Becerra Tejeda y sus responsabilidades |
+| 08:23 - 08:29 | Pantalla final de agradecimiento |
 ---
 
 # Bibliografía
