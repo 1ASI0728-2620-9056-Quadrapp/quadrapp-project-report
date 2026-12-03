@@ -336,6 +336,7 @@ El informe se elabora de forma colaborativa en el repositorio [https://github.co
   - [Anexo A. Tablero de diseño estratégico](#anexo-a-tablero-de-diseño-estratégico)
   - [Anexo B. Enlaces a los artefactos](#anexo-b-enlaces-a-los-artefactos)
   - [Anexo C. Videos de Exposiciones](#anexo-c-videos-de-exposiciones)
+  - [Anexo D. Prototipo funcional exploratorio de la consola web de administración](#anexo-d-prototipo-funcional-exploratorio-de-la-consola-web-de-administración)
 
 ---
 
@@ -10881,11 +10882,11 @@ Se presenta el sprint backlog del Sprint 2 de Quadrapp. A diferencia del Sprint 
 
 El bloque T17 reúne en una sola tarea la alineación de todas las rutas con las convenciones REST de la sección 5.1: el cambio de rol de un usuario como actualización parcial (`PATCH /iam/users/{userId}`), la configuración de los accesos y del estacionamiento con `PATCH`, la distribución con `ETag` y su publicación como recurso, las rutas de analítica (`peak-hours`, `prediction-accuracy` y `demand-patterns`), las reglas de alertas anidadas bajo el estacionamiento (US40), la baja de un token de dispositivo con `DELETE`, el modelo de lectura `overview` del estacionamiento y las respuestas `201 Created` con `Location`. Los clientes móvil y web se actualizaron en el mismo bloque.
 
-La vista del administrador universitario (T20), desarrollada en la rama `feature/university-administrator-view`, se integró a `develop` con las rutas del contrato unificado (Pull Request #5 de `quadrapp-frontend-mobile`, 1679 pruebas aprobadas) y la Landing Page enlaza la descarga del APK y la consola web (Pull Request #1 de `Landing_Page`).
+La vista del administrador universitario (T20), desarrollada en la rama `feature/university-administrator-view`, se integró a `develop` con las rutas del contrato unificado (Pull Request #5 de `quadrapp-frontend-mobile`, 1679 pruebas aprobadas) y la Landing Page enlaza la descarga del APK (Pull Request #1 de `Landing_Page`). La consola web de plataforma es una herramienta interna del equipo de Integra Labs, por lo que la Landing Page no la enlaza (Pull Request #2).
 
 Quedan pendientes al cierre del Sprint 2:
 
-- La consola web de administración y operación (roles ADMIN y OPERATOR), iniciada en el repositorio `quadrapp-admin-web`, que se conserva en la rama `admin-operator-console` porque la rama `main` publica la consola de plataforma.
+- La consola web de administración y operación (roles ADMIN y OPERATOR), iniciada en el repositorio `quadrapp-admin-web`. Se conserva como prototipo funcional exploratorio en la rama `admin-operator-console`, porque la rama `main` publica la consola de plataforma y la administración de cada universidad se resuelve en la aplicación móvil (ver la Recomendación 9 y el Anexo D).
 
 Link Trello: [https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog](https://trello.com/invite/b/6aaf39688414fee95fc05791/ATTI44d4d18f5ffd5940f736b452f231860eE96CB025/quadrapp-product-backlog)
 
@@ -10922,6 +10923,8 @@ La tabla agrupa los commits por unidad de trabajo integrada mediante Pull Reques
 | quadrapp-embeddedapp | main | 84da58b | feat: add Quadrapp embedded node | Nodo sensor ESP32 en Wokwi con sensores ultrasónicos, sensores de paso, LEDs y pantalla LCD. | 29/11/2026 |
 | quadrapp-embeddedapp | feat/public-edge | d861a0b | feat(config): send readings to the deployed edge gateway by default | El nodo envía sus lecturas al edge desplegado (PR #1). | 03/12/2026 |
 | quadrapp-frontend-mobile | feat/rest-contract-paths | f254668 | feat(api): align mobile client with the canonical REST contract | Rutas de la aplicación móvil alineadas con el contrato REST unificado (PR #4). | 03/12/2026 |
+| quadrapp-frontend-mobile | feat/admin-gaps | 5864c1a | feat(admin): use report export, space edits, publish version and per-access flow | La vista de administración usa la exportación del reporte, la edición de espacios, la publicación con versión base y el flujo por acceso; analítica en hora de Lima. | 03/12/2026 |
+| quadrapp-frontend-mobile | fix/reject-unsupported-roles | 1d7b891 | fix(iam): refuse sign-in for roles the app does not serve | Una cuenta sin rol de la aplicación móvil cierra su sesión y ve un mensaje genérico. | 03/12/2026 |
 
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
 
@@ -10962,6 +10965,11 @@ De los escenarios que en el Sprint 1 quedaron sin automatizar, la publicación v
 | quadrapp-backend | feat/rest-contract-iam-config | b262383 | feat(api): align IAM and parking configuration REST with the canonical contract | `IamRestContractIntegrationTest` y `ParkingConfigurationRestContractIntegrationTest`. | 03/12/2026 |
 | quadrapp-backend | feat/rest-contract-read-side | a118e04 | feat(api): align occupancy, prediction, analytics, notifications and overview routes with the REST contract | `NotificationRulesIntegrationTest` y `NextAvailabilityIntegrationTest`. | 03/12/2026 |
 | quadrapp-backend | feat/prediction-model-v1 | 1b52292 | feat(prediction): train model-v1 on simulated history and mount it in deploy | `TrainedModelArtifactsTest` y pruebas de las variables del entrenamiento. | 03/12/2026 |
+| quadrapp-backend | feat/analytics-report-export | 410f0a1 | feat(analytics): email the report export as CSV | Exportación del reporte de analítica por correo; pruebas HTTP de la exportación. | 03/12/2026 |
+| quadrapp-backend | feat/iam-retire-domain | a2b528b | feat(iam): retire institution domains while keeping verified accounts | Retiro de dominios con la migración `V4` (`retired_at`); pruebas HTTP y escenario 2 de US30. | 03/12/2026 |
+| quadrapp-backend | feat/config-space-patch-publish-version | d280959 | feat(configuration): edit spaces and reject stale layout publications | Edición de espacios y `409` ante una versión desactualizada del layout. | 03/12/2026 |
+| quadrapp-backend | feat/console-per-access-flow | ae5c605 | feat(console): split the overview flow by access | Flujo de ingresos y salidas por acceso en la vista de operación. | 03/12/2026 |
+| quadrapp-backend | fix/device-health-parking-lot-id | 004a01e | fix(parkingsensing): take parkingLotId on device health and document 202/204 responses | La salud de dispositivos recibe `parkingLotId`, como el contrato; respuestas `202` y `204` documentadas. | 03/12/2026 |
 | quadrapp-admin-web | feat/platform-console | 838b11f | test(console): reset mock implementations between tests | Aislamiento entre las pruebas de la consola de plataforma. | 03/12/2026 |
 | quadrapp-edge | feat/mqtt-publisher | 3d929bb | feat(parking-sensing): publish readings to the backend broker over MQTT | Pruebas del publicador MQTT. | 03/12/2026 |
 
@@ -10969,13 +10977,71 @@ De los escenarios que en el Sprint 1 quedaron sin automatizar, la publicación v
 
 Al cierre del Sprint 2, la cadena IoT de Quadrapp funciona de punta a punta en producción: el nodo sensor envía sus lecturas al gateway edge desplegado, el edge las publica por MQTT en el broker de los Web Services y Parking Sensing las procesa. Las primeras 35 lecturas reales quedaron registradas en `occupancy.sensor_events` el 3 de diciembre de 2026. La consola web de plataforma está publicada en Vercel y permite al equipo de Integra Labs consultar el panel general, dar de alta una universidad en tres pasos (institución, dominios de correo e invitación de su primer administrador), revisar la ficha de cada universidad y el inventario de dispositivos IoT; la persona invitada acepta su invitación desde la página pública `/accept-invitation`. Los Web Services cargan al iniciar el modelo de predicción entrenado (`Loaded forecasting model v1`).
 
-*[Pendiente del equipo: capturas de las vistas implementadas en el Sprint 2 (consola web de plataforma, aceptación de invitaciones y nodo sensor en Wokwi)]*
+Las capturas siguientes se tomaron con los Web Services y las aplicaciones ejecutándose en un entorno local, con datos de muestra de una universidad de prueba.
+
+**Consola web de plataforma**
+
+<table>
+  <tr>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-dashboard.png" alt="Panel general de la consola de plataforma" width="420"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-institutions.png" alt="Directorio de universidades" width="420"/></td>
+  </tr>
+  <tr>
+    <td>Panel general: universidades, ocupación de la plataforma y alertas de dispositivos.</td>
+    <td>Directorio de universidades con su estado, sus dominios y su primer administrador.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-onboarding-domains.png" alt="Alta de una universidad, paso 2" width="420"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-onboarding-admin.png" alt="Alta de una universidad, paso 3" width="420"/></td>
+  </tr>
+  <tr>
+    <td>Alta en tres pasos, paso 2: dominios de correo institucional.</td>
+    <td>Alta en tres pasos, paso 3: invitación del primer administrador y resumen.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-institution.png" alt="Ficha de una universidad" width="420"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-platform-devices.png" alt="Inventario IoT global" width="420"/></td>
+  </tr>
+  <tr>
+    <td>Ficha de una universidad: ocupación, dispositivos, estacionamientos y equipo.</td>
+    <td>Inventario IoT global con la salud, la batería y la última comunicación de cada dispositivo.</td>
+  </tr>
+  <tr>
+    <td><img src="assets/capitulo-07/sprint2-execution-accept-invitation.png" alt="Aceptación de una invitación" width="420"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-invitation-accepted.png" alt="Invitación aceptada" width="420"/></td>
+  </tr>
+  <tr>
+    <td>Página pública de aceptación de la invitación, abierta desde el correo.</td>
+    <td>Confirmación de la invitación aceptada y siguiente paso.</td>
+  </tr>
+</table>
+
+**Vista de administración de la aplicación móvil**
+
+En el Sprint 2 la aplicación móvil incorporó la vista del administrador y del operador de cada universidad. Las vistas del conductor se presentan en la sección 7.2.1.5.
+
+<table>
+  <tr>
+    <td><img src="assets/capitulo-07/sprint2-execution-mobile-shift.png" alt="Operación de turno" width="200"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-mobile-layout-editor.png" alt="Editor de distribución" width="200"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-mobile-analytics.png" alt="Analítica y precisión" width="200"/></td>
+    <td><img src="assets/capitulo-07/sprint2-execution-mobile-more.png" alt="Calendario, dominios y equipo" width="200"/></td>
+  </tr>
+  <tr>
+    <td>Operación de turno: aforo, saturación prevista, alertas y flujo de los últimos 15 minutos.</td>
+    <td>Editor de la distribución del estacionamiento, con publicación versionada.</td>
+    <td>Analítica de ocupación y precisión del pronóstico.</td>
+    <td>Calendario del campus, dominios institucionales y equipo.</td>
+  </tr>
+</table>
+
+*[Pendiente del equipo: captura del nodo sensor en Wokwi]*
 
 Video de la navegación lograda en el Sprint 2: *[Pendiente del equipo]*
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
-La documentación de los Web Services se sigue generando con springdoc en OpenAPI 3.1 a partir de los controladores y se publica junto con la API desplegada. Al cierre del Sprint 2, la especificación publicada contiene 58 rutas y 75 operaciones, todas bajo `/api/v1` y con las convenciones REST de la sección 5.1:
+La documentación de los Web Services se sigue generando con springdoc en OpenAPI 3.1 a partir de los controladores y se publica junto con la API desplegada. Al cierre del Sprint 2, la especificación publicada contiene 60 rutas y 77 operaciones, todas bajo `/api/v1` y con las convenciones REST de la sección 5.1:
 
 - Swagger UI: [https://api.54-198-188-252.sslip.io/swagger-ui/index.html](https://api.54-198-188-252.sslip.io/swagger-ui/index.html)
 - Especificación OpenAPI: [https://api.54-198-188-252.sslip.io/v3/api-docs](https://api.54-198-188-252.sslip.io/v3/api-docs)
@@ -10989,7 +11055,7 @@ La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint
 | IAM | Institutions | `GET` y `POST /iam/institutions`, `POST /iam/institutions/onboardings`, `GET` y `PATCH /iam/institutions/{institutionId}`, `GET` y `POST …/domains`, `PATCH …/domains/{domainId}`, `GET …/users` | Alta de una institución en una sola operación; el dominio se verifica o retira mediante su estado | [Institutions](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Institutions) |
 | IAM | Invitations | `POST /iam/invitations`, `POST /iam/invitation-acceptances` | Respuestas `201 Created` con `Location` | [Invitations](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Invitations) |
 | Parking Configuration | Parking Lots | `GET` y `POST /parking-lots`, `GET` y `PATCH /parking-lots/{parkingLotId}` | La configuración operativa se actualiza con `PATCH` del estacionamiento | [Parking Lots](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Lots) |
-| Parking Configuration | Parking Layout | `GET` y `POST /parking-lots/{parkingLotId}/zones`, `GET` y `POST /zones/{zoneId}/levels`, `GET` y `POST /levels/{levelId}/spaces`, `GET /parking-lots/{parkingLotId}/layout`, `POST …/layout/publications` | Distribución con `ETag` y publicación versionada como recurso | [Parking Layout](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Layout) |
+| Parking Configuration | Parking Layout | `GET` y `POST /parking-lots/{parkingLotId}/zones`, `GET` y `POST /zones/{zoneId}/levels`, `GET` y `POST /levels/{levelId}/spaces`, `GET /parking-lots/{parkingLotId}/layout`, `POST …/layout/publications`, `PATCH /spaces/{spaceId}` | Distribución con `ETag`, publicación versionada como recurso que rechaza con `409` una versión desactualizada, y edición o desactivación de un espacio | [Parking Layout](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Layout) |
 | Parking Configuration | Parking Accesses | `GET` y `POST /parking-lots/{parkingLotId}/accesses`, `PATCH /accesses/{accessId}` | El conteo de flujo se activa con `PATCH` del acceso | [Parking Accesses](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Parking%20Accesses) |
 | Parking Configuration | Calendar Events | `GET` y `POST /calendar-events?parkingLotId&from&to`, `PATCH /calendar-events/{calendarEventId}` | Respuestas `201 Created` con `Location` | [Calendar Events](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Calendar%20Events) |
 | Parking Sensing | Devices | `GET` y `POST /devices`, `GET` y `DELETE /devices/{deviceId}`, `PUT …/assignment`, `POST …/replacements`, `POST …/gateway-keys`, `GET /devices/health` | Llaves de gateway para la ingesta de lecturas | [Devices](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Devices) |
@@ -10997,10 +11063,48 @@ La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint
 | Parking Sensing | Gateway Readings | `POST /gateway-readings` (autenticado con la llave del gateway) | Nueva ingesta HTTP, alternativa a MQTT | [Gateway Readings](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Gateway%20Readings) |
 | Occupancy | Occupancy | `GET /parking-lots/{parkingLotId}/occupancy`, `GET /zones/{zoneId}/occupancy`, `GET /levels/{levelId}/occupancy`, `GET /parking-lots/{parkingLotId}/space-statuses`, `GET /zones/{zoneId}/occupancy-snapshots` | Ocupación por zona y por nivel, y snapshots de una zona | [Occupancy](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Occupancy) |
 | Prediction & Advisory | Prediction & Advisory | `GET /parking-lots/{parkingLotId}/forecasts`, `GET …/forecasts/next-availability`, `POST /arrival-advices` | Pronósticos y próxima disponibilidad anidados bajo el estacionamiento | [Prediction & Advisory](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Prediction%20%26%20Advisory) |
-| Analytics | Analytics | `GET /analytics/occupancy`, `peak-hours`, `demand-patterns` y `prediction-accuracy` con `parkingLotId`, `from` y `to` | Nuevo Bounded Context; la precisión del modelo se consulta solo aquí | [Analytics](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Analytics) |
+| Analytics | Analytics | `GET /analytics/occupancy`, `peak-hours`, `demand-patterns` y `prediction-accuracy` con `parkingLotId`, `from` y `to`; `POST /analytics/reports` | Nuevo Bounded Context; la precisión del modelo se consulta solo aquí y el reporte se exporta por correo en CSV (`202 Accepted`) | [Analytics](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Analytics) |
 | Notifications | Notifications | `GET` y `POST /notification-subscriptions`, `DELETE …/{subscriptionId}`, `GET` y `PUT /parking-lots/{parkingLotId}/notification-rules`, `GET` y `PUT /notification-preferences`, `POST /device-tokens`, `DELETE /device-tokens/{token}` | Nuevo Bounded Context; reglas de alertas anidadas bajo el estacionamiento (US40) | [Notifications](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Notifications) |
-| Composition | Console | `GET /parking-lots/{parkingLotId}/overview` | Modelo de lectura de la vista de operación, con el flujo del periodo | [Console](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Console) |
+| Composition | Console | `GET /parking-lots/{parkingLotId}/overview` | Modelo de lectura de la vista de operación, con el flujo del periodo total y por acceso | [Console](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Console) |
 | Composition | Platform | `GET /platform/overview`, `GET /platform/institutions/{institutionId}`, `GET /platform/devices` | Modelos de lectura de la consola web de plataforma | [Platform](https://api.54-198-188-252.sslip.io/swagger-ui/index.html#/Platform) |
+
+Las capturas siguientes muestran la interacción con la documentación desde Swagger UI, con datos de muestra de una universidad de prueba en un entorno local. El token de acceso se oculta en el comando `curl` generado.
+
+![Grupos de recursos en Swagger UI](assets/capitulo-07/sprint2-services-swagger-groups.png)
+
+*Figura: Swagger UI de los Web Services con sus grupos de recursos.*
+
+![GET overview en Swagger UI](assets/capitulo-07/sprint2-services-overview.png)
+
+*Figura: `GET /parking-lots/{parkingLotId}/overview` responde `200` con el flujo del periodo y el detalle por acceso (`flow.accesses`).*
+
+![GET space-statuses en Swagger UI](assets/capitulo-07/sprint2-services-space-statuses.png)
+
+*Figura: `GET /parking-lots/{parkingLotId}/space-statuses` responde `200` con el estado de cada espacio y desde cuándo lo tiene.*
+
+![PATCH de un espacio en Swagger UI](assets/capitulo-07/sprint2-services-space-patch.png)
+
+*Figura: `PATCH /spaces/{spaceId}` cambia la etiqueta de un espacio y responde `200` con el espacio actualizado.*
+
+![POST de exportación de reporte en Swagger UI](assets/capitulo-07/sprint2-services-report-export.png)
+
+*Figura: `POST /analytics/reports` acepta la exportación en CSV y responde `202` con el correo del solicitante enmascarado.*
+
+![PATCH de retiro de dominio en Swagger UI](assets/capitulo-07/sprint2-services-domain-retire.png)
+
+*Figura: `PATCH /iam/institutions/{institutionId}/domains/{domainId}` con `RETIRED` retira un dominio y responde `204`.*
+
+Repositorio de los Web Services: [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-backend). Commits del Sprint 2 relacionados con la documentación de los Web Services:
+
+| Commit | Fecha | Cambio en la documentación |
+| --- | --- | --- |
+| `b262383` | 03/12/2026 | Rutas de IAM y Parking Configuration alineadas con el contrato REST, con su resumen y `operationId`. |
+| `a118e04` | 03/12/2026 | Rutas de Occupancy, Prediction & Advisory, Analytics, Notifications y Console alineadas con el contrato REST. |
+| `410f0a1` | 03/12/2026 | Operación documentada de exportación del reporte de analítica. |
+| `a2b528b` | 03/12/2026 | Retiro de un dominio institucional documentado en la actualización del dominio. |
+| `d280959` | 03/12/2026 | Edición de un espacio y rechazo de una publicación desactualizada del layout. |
+| `ae5c605` | 03/12/2026 | Flujo por acceso en el modelo de lectura de la vista de operación. |
+| `004a01e` | 03/12/2026 | Parámetro `parkingLotId` en la salud de dispositivos y respuestas `202` y `204` declaradas en la especificación. |
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
@@ -11014,9 +11118,23 @@ En el Sprint 2 se consolidó el despliegue de los productos digitales de Quadrap
 
 **Nodo sensor.** El firmware del repositorio `quadrapp-embeddedapp` envía por defecto sus lecturas al edge desplegado, de modo que el nodo simulado en Wokwi alimenta la ocupación de producción.
 
-**Aplicación móvil.** El workflow `android-release.yml` de `quadrapp-frontend-mobile` ejecuta las pruebas, compila el APK de release contra la API desplegada (Flutter 3.47.9) y lo publica como GitHub Release; la versión `v0.2.0` ([quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk), 64 MB) es la que descarga el botón "Descargar para Android" de la Landing Page.
+**Aplicación móvil.** El workflow `android-release.yml` de `quadrapp-frontend-mobile` ejecuta las pruebas, compila el APK de release contra la API desplegada (Flutter 3.47.9) y lo publica como GitHub Release; la versión `v0.3.1` ([quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk), 61,2 MB) es la que descarga el botón "Descargar para Android" de la Landing Page.
 
-*[Pendiente del equipo: capturas de la ejecución del workflow de GitHub Actions y del despliegue en Vercel]*
+![Ejecución del workflow backend-image del Sprint 2 en GitHub Actions](assets/capitulo-07/sprint2-deployment-backend-image.jpg)
+
+*Figura: ejecución del workflow `backend-image` que publicó en producción la versión final del Sprint 2 de los Web Services (commit `f5f6cb5`): pruebas, imagen y despliegue en la instancia EC2, en 6 min 20 s.*
+
+![Ejecución del workflow android-release en GitHub Actions](assets/capitulo-07/sprint2-deployment-android-release.jpg)
+
+*Figura: ejecución del workflow `android-release.yml`, que prueba la aplicación móvil, compila el APK de release y lo publica.*
+
+![Release v0.3.1 de la aplicación móvil en GitHub](assets/capitulo-07/sprint2-deployment-apk-release.jpg)
+
+*Figura: release `v0.3.1` de la aplicación móvil, con el instalador `quadrapp.apk` que enlaza la Landing Page.*
+
+![Despliegue de producción de la consola web de plataforma en Vercel](assets/capitulo-07/sprint2-deployment-vercel-console.jpg)
+
+*Figura: despliegue de producción de la consola web de plataforma en Vercel, publicado en `quadrapp-admin-web.vercel.app` desde la rama `main`.*
 
 La siguiente tabla resume los puntos de acceso de los productos desplegados al cierre del Sprint 2.
 
@@ -11489,6 +11607,7 @@ En conjunto, Quadrapp cuenta con una versión integrada de sus principales produ
 6. Continuar mejorando la experiencia de usuario de las aplicaciones de Quadrapp, priorizando la facilidad de navegación, la claridad de los indicadores y la presentación de la información sobre ocupación y disponibilidad. Asimismo, realizar pruebas de usabilidad con conductores y administradores que permitan identificar dificultades de interacción y adaptar las interfaces a sus necesidades.
 7. Realizar pruebas de carga, rendimiento y recuperación ante fallos que permitan evaluar el comportamiento de Quadrapp frente a un mayor número de usuarios, dispositivos IoT y estacionamientos conectados simultáneamente. Los resultados de estas pruebas permitirán identificar posibles limitaciones de la infraestructura y establecer mejoras que faciliten la incorporación de nuevas instituciones.
 8. Establecer un plan de mantenimiento preventivo y seguridad que contemple la supervisión de los dispositivos IoT, el monitoreo de los servicios desplegados, la actualización de dependencias, las copias de seguridad de la base de datos y la revisión periódica de los permisos de acceso. De esta manera, se podrá favorecer la continuidad operativa de la solución y proteger la información gestionada por cada institución.
+9. Evaluar una consola web de escritorio para el administrador y el operador de cada universidad, complementaria a la vista de administración de la aplicación móvil, a partir del prototipo funcional exploratorio del Anexo D. Si entra al alcance, actualizar los diagramas de contenedores y de despliegue, y las User Stories del personal del estacionamiento.
 
 ## Video About-the-Team
 
@@ -11569,6 +11688,7 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Landing Page, wireframes y wireflows | 6.3 y 6.4 | Figma | [https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=64-5&t=idG1AOA7wCpNoLc5-0](https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=64-5&t=idG1AOA7wCpNoLc5-0) |
 | Landing Page implementada | 6.3 | Netlify | [https://tubular-chebakia-191aa8.netlify.app](https://tubular-chebakia-191aa8.netlify.app) |
 | Código de la Landing Page | 6.3 | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page](https://github.com/1ASI0728-2620-9056-Quadrapp/Landing_Page) |
+| Prototipo funcional exploratorio de la consola web de administración | Anexo D | Vercel | [https://quadrapp-admin-ops-prototype.vercel.app](https://quadrapp-admin-ops-prototype.vercel.app) |
 | Informe del proyecto | — | GitHub | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-project-report) |
 
 ## Anexo C. Videos de Exposiciones
@@ -11579,3 +11699,26 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Trabajo Parcial (TB1) | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | Tercer Hito | No aplica |
 | Trabajo Final (TB2) | No aplica |
+
+## Anexo D. Prototipo funcional exploratorio de la consola web de administración
+
+Durante el Sprint 2, Alessandra Nicole Becerra Tejeda exploró una consola web de escritorio para el administrador y el operador de cada universidad. La consola reúne el inicio de operación, la configuración de estacionamientos, zonas, niveles, espacios y accesos, el inventario de dispositivos con sus incidencias, la analítica, el calendario académico y la gestión del equipo con sus dominios e invitaciones.
+
+El prototipo no forma parte de la arquitectura descrita en los capítulos 4 y 5: en la solución entregada, el administrador y el operador usan la vista de administración de la aplicación móvil, y la consola web publicada en `main` es la consola de plataforma del equipo de Integra Labs. Por eso se conserva en la rama `admin-operator-console` de `quadrapp-admin-web` y se publica aparte, con una franja que lo identifica como prototipo y sin indexarse en buscadores. Se conecta a la misma API REST con los permisos de cada rol, y se probó contra el backend con datos de demostración: el operador solo ve el inicio y los dispositivos, y las acciones de configuración quedan reservadas al administrador. Su posible incorporación se plantea en la Recomendación 9.
+
+| Elemento | Enlace |
+| --- | --- |
+| Prototipo desplegado | [https://quadrapp-admin-ops-prototype.vercel.app](https://quadrapp-admin-ops-prototype.vercel.app) |
+| Código (rama `admin-operator-console`) | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web/tree/admin-operator-console](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-admin-web/tree/admin-operator-console) |
+
+![Inicio de operación del prototipo de consola web de administración](assets/anexos/prototipo-consola-administracion-dashboard.png)
+
+*Figura D.1. Inicio de operación: ocupación por estacionamiento, dispositivos que requieren atención e incidencias abiertas.*
+
+![Configuración del estacionamiento en el prototipo de consola web de administración](assets/anexos/prototipo-consola-administracion-lots.png)
+
+*Figura D.2. Configuración del estacionamiento: zonas, niveles y espacios con su estado en tiempo real.*
+
+![Inventario de dispositivos en el prototipo de consola web de administración](assets/anexos/prototipo-consola-administracion-devices.png)
+
+*Figura D.3. Inventario de dispositivos del estacionamiento, con su estado, su batería, su última lectura y el espacio al que están asignados.*
