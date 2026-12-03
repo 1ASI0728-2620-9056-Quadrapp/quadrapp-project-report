@@ -8652,6 +8652,14 @@ Se aplican los principios de jerarquía (un solo titular dominante por sección,
 
 *Figura: wireframe de la Landing Page para Desktop Web Browser, elaborado en Figma.*
 
+**Mobile Web Browser**
+
+En la versión para Mobile Web Browser, el wireframe reorganiza la Landing Page en una sola columna de 390 px de ancho y mantiene el orden de las secciones del sitio implementado. La navegación se reduce al logotipo y a un menú hamburguesa que agrupa los enlaces de sección y el contacto institucional. Las tarjetas de pasos, señales y principios se apilan o se agrupan en una cuadrícula de dos columnas, y las llamadas a la acción ocupan todo el ancho para facilitar el toque. El formulario de contacto presenta un campo por fila con su etiqueta visible.
+
+![Wireframe de la Landing Page para Mobile Web Browser](assets/capitulo-06/landing/landing-wireframe-mobile-web.png)
+
+*Figura: wireframe de la Landing Page para Mobile Web Browser, elaborado en Figma ([ver en Figma](https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=154-2)).*
+
 ### 6.3.2. Landing Page Mock-up
 
 El mock-up aplica sobre el wireframe el Design System de la sección 6.1, sin cambiar la estructura ni los textos.
@@ -8667,6 +8675,14 @@ El mock-up aplica sobre el wireframe el Design System de la sección 6.1, sin ca
 ![Mock-up de la Landing Page para Desktop Web Browser](assets/capitulo-06/landing/landing-mockup-desktop.png)
 
 *Figura: mock-up de la Landing Page para Desktop Web Browser, elaborado en Figma.*
+
+**Mobile Web Browser**
+
+El mock-up para Mobile Web Browser aplica sobre el wireframe móvil la misma paleta, tipografía e imágenes de la versión de escritorio. La portada combina la fotografía del campus con un degradado azul petróleo que conserva el contraste del texto blanco. La vista previa de la aplicación muestra los horizontes de 15 a 60 minutos con los colores de estado acompañados de su porcentaje. Los botones "Descargar para iOS" y "Descargar para Android" conducen a la descarga de la aplicación móvil, y el pie de página incluye el acceso a la consola web, de modo que las llamadas a la acción dirigen a las aplicaciones.
+
+![Mock-up de la Landing Page para Mobile Web Browser](assets/capitulo-06/landing/landing-mockup-mobile-web.png)
+
+*Figura: mock-up de la Landing Page para Mobile Web Browser, elaborado en Figma ([ver en Figma](https://www.figma.com/design/orAlXnoI4TJUWComgfZ61m/Quadrapp?node-id=154-343)).*
 
 ## 6.4. Applications UX/UI Design
 
@@ -9014,7 +9030,34 @@ Los user flows muestran, sobre los mock-ups, el camino que sigue un usuario para
 
 ## 6.5. Applications Prototyping
 
-El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. En el siguiente video se muestra el recorrido de cada uno.
+El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. Las interacciones del prototipo se definieron con criterios que se apoyan directamente en los sistemas de navegación de la sección 6.2.5, de modo que cada transición del prototipo corresponde a un elemento de navegación ya descrito y a una necesidad concreta del usuario: anticipar la disponibilidad antes de llegar al campus, supervisar la operación del turno o dar de alta una universidad.
+
+| Criterio de interacción | Cómo se aplica en el prototipo | Relación con el sistema de navegación (6.2.5) |
+|---|---|---|
+| **Visibilidad del estado en tiempo real** | Los espacios se muestran como Libre, Ocupada o Sin datos; cada consulta indica la antigüedad del dato y avisa cuando está desactualizado o cuando una predicción tiene confianza baja. En la vista de administración, la capacidad, los espacios libres, ocupados y desconocidos, el flujo y la saturación prevista se actualizan sin recargar la pantalla. | **Indicadores de estado** y **Retroalimentación visual** de la vista del conductor; **Dashboard de operación** de la vista de administración. |
+| **Retroalimentación inmediata** | Cada acción produce una respuesta visible: la sección seleccionada queda resaltada y la información cambia en cuanto el usuario elige otro estacionamiento, zona u horizonte. | **Retroalimentación visual** y **Selector de horizonte** del conductor; **Estado de la sección activa** del administrador. |
+| **Consistencia** | Las tres vistas usan los mismos colores, etiquetas de estado y componentes definidos en las guías de estilo (6.1), y cada aplicación mantiene un único punto de navegación principal visible en todas sus pantallas. | **Menú inferior (tab bar)** del conductor, **Barra de navegación** del administrador y **Barra lateral** de la consola web. |
+| **Revelación progresiva** | La información se presenta de lo general a lo específico, sin mostrar todo al mismo tiempo: del estacionamiento a sus zonas y de la zona a sus espacios; en la administración, de la institución al espacio; en la consola web, el alta se divide en tres pasos. | **Navegación jerárquica** de ambas vistas de la aplicación móvil (Inicio → Elegir estacionamiento → Zonas → Zona → Mapa o lista de espacios, e Institución → Estacionamiento → Zona → Nivel → Espacio) y **Alta de universidad** de la consola web. |
+| **Prevención de errores** | El prototipo limita las opciones a valores válidos y advierte antes de que el usuario actúe con información incompleta: el selector de horizonte solo ofrece 15, 30, 45 y 60 minutos, la asesoría de llegada avisa "Activa tu ubicación para ver la asesoría de llegada" si falta el permiso, y el alta de universidad valida que ningún dominio pertenezca a otra universidad antes de crearla. | **Selector de horizonte** e **Indicadores de estado** del conductor; **Alta de universidad** de la consola web. |
+| **Acceso contextual con pocos pasos** | Las acciones aparecen junto a la información a la que se refieren: "Cómo llegar" se abre desde la predicción, la configuración de un estacionamiento incluye su distribución y las notificaciones push llevan directamente a la pantalla relacionada con la alerta. | **Navegación contextual** de ambas vistas de la aplicación móvil y **Ficha de universidad** de la consola web. |
+
+Con estos criterios, el prototipo permite validar el recorrido principal de cada aplicación antes de su implementación. A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+
+**Aplicación móvil (vista del conductor y vista de administración)**
+
+*[Pendiente del equipo: captura del video del prototipo de la aplicación móvil.]*
+
+Link de video (Microsoft Stream): *[Pendiente del equipo]*
+
+**Consola web de plataforma**
+
+*[Pendiente del equipo: captura del video del prototipo de la consola web de plataforma.]*
+
+Link de video (Microsoft Stream): *[Pendiente del equipo]*
+
+**Recorrido general del prototipo**
+
+En el siguiente video se muestra el recorrido de los tres tipos de usuario en una sola grabación.
 ![Prototype](./assets/capitulo-07/prototype_video.png)
 
 Link de video: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
