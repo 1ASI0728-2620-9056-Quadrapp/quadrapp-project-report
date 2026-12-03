@@ -10958,7 +10958,7 @@ La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
-En el Sprint 2 se publicó la primera versión de todos los productos digitales de Quadrapp salvo el instalador de la aplicación móvil. La release de los Web Services (release PR #25, commit `9aec5ad`) se desplegó de forma automática con el workflow `backend-image` de GitHub Actions: la ejecución 47076149467 pasó las etapas de prueba, imagen y despliegue en unos 6 minutos.
+En el Sprint 2 se consolidó el despliegue de los productos digitales de Quadrapp, incorporando la consola web de plataforma, el gateway edge, el modelo de predicción entrenado y la distribución de la aplicación móvil mediante un instalador APK. Los Web Services se actualizaron mediante el workflow `backend-image` de GitHub Actions, correspondiente a la release PR #25 y al commit `9aec5ad`. La ejecución 47076149467 completó satisfactoriamente las etapas de pruebas, construcción de la imagen y despliegue en aproximadamente seis minutos.
 
 **Web Services, broker MQTT, base de datos y gateway edge.** La instancia EC2 `quadrapp-prod` descrita en la sección 7.2.1.7 ejecuta ahora con Docker Compose los contenedores `caddy`, `backend`, `mosquitto`, `postgres` y `edge`. Caddy publica el gateway edge con HTTPS en [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io), y el edge publica las lecturas en el broker MQTT de la misma instancia. El modelo de predicción `model-v1` se monta en el contenedor del backend, que lo carga al iniciar.
 
@@ -10983,7 +10983,7 @@ La siguiente tabla resume los puntos de acceso de los productos desplegados al c
 | WebSocket STOMP | `wss://api.54-198-188-252.sslip.io/ws` |
 | Broker MQTT con TLS | `mqtt.54-198-188-252.sslip.io:8883` |
 | Gateway edge | [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io) |
-| Aplicación móvil (APK) | *[Pendiente del equipo]* |
+| Aplicación móvil (APK) | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk) |
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
