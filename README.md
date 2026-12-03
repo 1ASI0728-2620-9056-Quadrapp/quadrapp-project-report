@@ -11292,7 +11292,6 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí, podría salir un poco antes o dirigirme a otra zona si veo que hay pocas probabilidades de encontrar espacio donde suelo estacionar. | O1 |
 | 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Me pareció fácil de entender. Agregaría una indicación más visible de cuál es la zona con mayor probabilidad de encontrar espacio para tomar decisiones más rápido. | O5 |
 
-Calificación de confianza (pregunta 7): **4 de 5**.
 
 **Entrevista de validación 2**
 
@@ -11326,7 +11325,6 @@ Calificación de confianza (pregunta 7): **4 de 5**.
 | 10 | Con lo que viste, ¿cambiaría en algo tu hora de salida o tu elección de zona? | Sí. Si una zona está limitada y otra tiene más espacios, iría directamente a la que tiene más, y saldría antes si ve que la disponibilidad baja. | O1 |
 | 11 | ¿Qué falta, qué sobra o qué te confundió de lo que viste? | Al inicio no encontró dónde cambiar de sede porque el selector es pequeño; sugirió hacerlo más visible. Le gustó ver los sótanos y propuso un historial de cómo suele estar el estacionamiento por día y hora. No ve nada que sobre. | O5 |
 
-Calificación de confianza (pregunta 7): **4 de 5**.
 
 **Entrevista de validación 3**
 
@@ -11377,7 +11375,7 @@ Calificación de confianza (pregunta 7): **4 de 5**.
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
 | Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
-| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
+| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIWtXv9gD2TJ8L5FR7tbKpAernrxfeBUhTJJGi-6Z5BxA?e=JuuwhA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIWtXv9gD2TJ8L5FR7tbKpAernrxfeBUhTJJGi-6Z5BxA?e=JuuwhA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | Duración | 06:24 min |
 | Inicio | 02:46 min |
 | Captura | <img src="assets/capitulo-07/entrevistadovalidacionangel.jpeg" alt="Captura de la entrevista de validación a Angel Jesus Lazo Panduro" width="500"/> |
