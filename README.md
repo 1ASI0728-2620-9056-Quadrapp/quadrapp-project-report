@@ -11547,11 +11547,25 @@ Recomendación: Evaluar para el Sprint 2 un resumen de las horas de mayor demand
 
 ## 7.4. Video About-the-Product. 
 
-El video About-the-Product presenta Quadrapp desde la experiencia de sus usuarios: el problema de no saber si habrá espacio al llegar al campus, la propuesta de valor y un recorrido por la aplicación móvil, desde la consulta de disponibilidad hasta la predicción por horizontes de 15, 30, 45 y 60 minutos con su nivel de confianza. El video también está incrustado en la Landing Page.
+El video About-the-Product presenta Quadrapp mediante un recorrido por la aplicación móvil desde la experiencia de sus usuarios: el problema de no saber si habrá espacio al llegar al campus. El recorrido va desde el acceso con correo institucional y la consulta de disponibilidad hasta la predicción por horizontes de 15, 30, 45 y 60 minutos con su nivel de confianza, y termina con las herramientas de operación, analítica y configuración. El video tiene una duración total de 06:05 y también está incrustado en la Landing Page.
 
 ![AboutTheProduct-Quadrapp](assets/capitulo-07/AboutTheProduct_Quadrapp.jpg)
 
-**Enlace:** [https://www.youtube.com/watch?v=J5McKSZXYkY](https://www.youtube.com/watch?v=J5McKSZXYkY)
+**Enlace del video (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5)
+
+**Pauta de secuencias:**
+
+| Tiempo | Secuencia |
+|---|---|
+| 00:00 - 00:30 | Acceso a la aplicación: pantalla de bienvenida "Anticipa tu llegada al campus", ingreso con correo institucional y código de verificación. |
+| 00:30 - 00:55 | Consulta de disponibilidad: pantalla principal "¿Encontraré espacio al llegar?" con la probabilidad de encontrar espacio (82 %), tiempo de llegada, espacios libres y nivel de confianza. |
+| 00:55 - 01:10 | Ingreso del tiempo de llegada: selector "¿En cuántos minutos llegas?" y consulta de disponibilidad para ese horizonte. |
+| 01:10 - 01:35 | Predicción por horizontes: pantalla "Llegas en 27 min" con las probabilidades a 15, 30, 45 y 60 minutos y su nivel de confianza. |
+| 01:35 - 02:42 | Recorrido por sedes, zonas y sótanos (disponibilidad por zona y por espacio), y configuración de alertas y preferencias de notificación. |
+| 02:42 - 03:35 | Panel del administrador/operador: operación de turno (aforo, saturación prevista y alertas), gestión de estacionamientos, zonas y espacios, y accesos vehiculares con configuración del estacionamiento. |
+| 03:35 - 04:35 | Analítica y precisión: ocupación real vs. pronóstico, precisión del pronóstico por horizonte (84 %) y exportación de reportes en PDF o CSV. |
+| 04:35 - 05:35 | Dispositivos: salud de la red de sensores, incidencias del gateway y sensores, y reporte de problemas. |
+| 05:35 - 06:05 | Sección "Más": calendario del campus, dominios institucionales e invitación de administradores y operadores al equipo. |
 
 ---
 
