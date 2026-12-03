@@ -1897,15 +1897,15 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     cuando el administrador crea una nueva zona,<br>
     entonces la zona queda asociada a ese estacionamiento.<br><br>
     <strong>Escenario 2: Registrar espacio.</strong><br>
-    Dado que existe una zona configurada,<br>
-    cuando el administrador registra un espacio,<br>
-    entonces el espacio queda asociado a dicha zona.<br><br>
+    Dado que existe una zona configurada con al menos un nivel,<br>
+    cuando el administrador registra un espacio en uno de sus niveles,<br>
+    entonces el espacio queda asociado a dicho nivel.<br><br>
     <strong>Escenario 3: Espacio duplicado.</strong><br>
-    Dado que un espacio con la misma etiqueta ya existe dentro de la zona,<br>
+    Dado que un espacio con la misma etiqueta ya existe dentro del nivel,<br>
     cuando el administrador intenta registrarlo nuevamente,<br>
     entonces el sistema impide la duplicación.<br><br>
     <strong>Escenario 4: Publicación de la distribución.</strong><br>
-    Dado que el administrador terminó de configurar las zonas y los espacios,<br>
+    Dado que el administrador terminó de configurar las zonas, los niveles y los espacios,<br>
     cuando publica la distribución del estacionamiento,<br>
     entonces el sistema incrementa su versión y la deja disponible para las aplicaciones.
   </td>
@@ -2462,23 +2462,23 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
 
 <tr>
   <td><strong>TS02</strong></td>
-  <td>Composición de la vista principal de la aplicación móvil</td>
-  <td>Como Developer, quiero exponer un endpoint de composición para la aplicación móvil, para entregar en una sola carga la información que proviene de distintos módulos de Quadrapp.</td>
+  <td>Modelos de lectura de composición</td>
+  <td>Como Developer, quiero exponer modelos de lectura de composición nombrados según el recurso que resumen, para entregar en una sola carga a la vista de operación y a la consola web de plataforma la información que proviene de distintos módulos de Quadrapp.</td>
   <td>
-    <strong>Escenario 1: Composición de la vista principal.</strong><br>
-    Dado que el cliente móvil cuenta con un token de sesión vigente,<br>
-    cuando se envía GET /api/v1/mobile/home con un token válido, el identificador del estacionamiento y el tiempo estimado de llegada expresado en minutos,<br>
-    entonces la respuesta es 200 con el layout, la ocupación actual y la asesoría de llegada correspondiente a ese tiempo estimado, en una sola carga.<br><br>
+    <strong>Escenario 1: Composición de la vista de plataforma.</strong><br>
+    Dado que la solicitud presenta un token con el rol PLATFORM_ADMIN,<br>
+    cuando se envía GET /api/v1/platform/overview,<br>
+    entonces la respuesta es 200 con las instituciones, la ocupación global, la salud de los dispositivos y una fila por institución con sus estacionamientos, en una sola carga.<br><br>
     <strong>Escenario 2: Solicitud sin autenticación.</strong><br>
     Dado que la solicitud proviene de un cliente sin sesión válida,<br>
     cuando se envía una solicitud sin token o con un token inválido,<br>
     entonces la respuesta es 401 y la capa de seguridad del backend la rechaza antes de llegar a los módulos.<br><br>
-    <strong>Escenario 3: Modelo de predicción no disponible.</strong><br>
-    Dado que el modelo de predicción supera su tiempo límite de respuesta,<br>
-    cuando se compone la vista principal,<br>
+    <strong>Escenario 3: Módulo no disponible.</strong><br>
+    Dado que uno de los módulos consultados no responde dentro del tiempo límite,<br>
+    cuando se compone el modelo de lectura,<br>
     entonces la respuesta es 200 con los datos disponibles e indica qué información no pudo obtenerse.
   </td>
-  <td>EP01, EP02, EP03</td>
+  <td>EP01, EP02, EP04</td>
 </tr>
 
 <tr>
@@ -2492,7 +2492,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     entonces la respuesta es 201 y el registro se almacena únicamente en la base de datos del contexto de configuración.<br><br>
     <strong>Escenario 2: Lectura del estado de ocupación.</strong><br>
     Dado que el estacionamiento mantiene datos de ocupación vigentes,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/occupancy,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/occupancy,<br>
     entonces la respuesta es 200 con los datos provenientes del contexto de ocupación, sin consultar el modelo de escritura de otro contexto.<br><br>
     <strong>Escenario 3: Aislamiento por tenant.</strong><br>
     Dado que el token presentado pertenece a una institución distinta,<br>
@@ -2588,7 +2588,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Pronóstico disponible.</strong><br>
     Dado que el estacionamiento cuenta con un pronóstico vigente,<br>
-    cuando se envía GET /api/v1/forecasts?lotId={lotId}&horizon=30,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/forecasts?horizon=30,<br>
     entonces la respuesta es 200 con la ocupación esperada en porcentaje, el nivel de confianza y la versión del modelo utilizada.<br><br>
     <strong>Escenario 2: Horizonte no soportado.</strong><br>
     Dado que los horizontes admitidos son 15, 30, 45 y 60 minutos,<br>
@@ -2600,7 +2600,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
     entonces la respuesta es 200 con el resultado de la heurística de respaldo y un nivel de confianza bajo.<br><br>
     <strong>Escenario 4: Tiempo hasta la próxima liberación.</strong><br>
     Dado que el estacionamiento se encuentra sin espacios libres,<br>
-    cuando se envía GET /api/v1/forecasts/{lotId}/next-availability,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/forecasts/next-availability,<br>
     entonces la respuesta es 200 con el rango de minutos estimado y su nivel de confianza, calculados a partir de la velocidad de salidas y del pronóstico vigente; si no existen salidas registradas en la ventana configurada, la respuesta indica que la estimación no está disponible.
   </td>
   <td>EP03</td>
@@ -2634,7 +2634,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Consulta del estado actual.</strong><br>
     Dado que el estacionamiento cuenta con un estado consolidado,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/occupancy,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/occupancy,<br>
     entonces la respuesta es 200 e incluye la marca de tiempo del último dato consolidado.<br><br>
     <strong>Escenario 2: Suscripción a cambios.</strong><br>
     Dado que el cliente se encuentra autenticado y el estacionamiento está disponible para consulta,<br>
@@ -2718,7 +2718,7 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Layout sin cambios.</strong><br>
     Dado que el dispositivo almacena una versión del layout del estacionamiento,<br>
-    cuando se envía GET /api/v1/parking-lots/{lotId}/layout indicando la versión almacenada en el dispositivo,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/layout indicando la versión almacenada en el dispositivo,<br>
     entonces la respuesta es 304 y la aplicación conserva la copia local.<br><br>
     <strong>Escenario 2: Layout actualizado.</strong><br>
     Dado que el administrador publicó una nueva distribución del estacionamiento,<br>
@@ -2760,11 +2760,11 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
   <td>
     <strong>Escenario 1: Alta de la institución.</strong><br>
     Dado que la solicitud presenta un token con el rol PLATFORM_ADMIN,<br>
-    cuando se envía POST /api/v1/iam/institutions con el nombre de la institución y sus dominios de correo,<br>
+    cuando se envía POST /api/v1/iam/institutions/onboardings con el nombre de la institución, sus dominios de correo y el correo de su primer administrador,<br>
     entonces la respuesta es 201 con la institución creada y la invitación emitida para su primer administrador.<br><br>
     <strong>Escenario 2: Solicitud sin el rol de plataforma.</strong><br>
     Dado que la solicitud presenta un token con otro rol,<br>
-    cuando se envía POST /api/v1/iam/institutions,<br>
+    cuando se envía POST /api/v1/iam/institutions/onboardings,<br>
     entonces la respuesta es 403 y no se crea ninguna institución.<br><br>
     <strong>Escenario 3: Dominio ya utilizado.</strong><br>
     Dado que un dominio de correo ya pertenece a otra institución,<br>
@@ -2802,15 +2802,15 @@ Las User Stories dirigidas a la comunidad universitaria y al personal que admini
 <tr>
   <td><strong>TS17</strong></td>
   <td>Composición de la vista de operación</td>
-  <td>Como Developer, quiero exponer un endpoint de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno.</td>
+  <td>Como Developer, quiero exponer un modelo de lectura de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno.</td>
   <td>
     <strong>Escenario 1: Composición del estado de operación.</strong><br>
     Dado que la solicitud presenta un token con rol de operación,<br>
-    cuando se envía GET /api/v1/console/overview con el identificador del estacionamiento,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/overview,<br>
     entonces la respuesta es 200 con la capacidad, los espacios libres, ocupados y desconocidos, el flujo del periodo y la saturación prevista.<br><br>
     <strong>Escenario 2: Rol sin acceso a la vista de operación.</strong><br>
     Dado que la solicitud presenta un token con rol de conductor,<br>
-    cuando se envía GET /api/v1/console/overview,<br>
+    cuando se envía GET /api/v1/parking-lots/{parkingLotId}/overview,<br>
     entonces la respuesta es 403 y no se entrega información de operación.<br><br>
     <strong>Escenario 3: Modelo de predicción no disponible.</strong><br>
     Dado que el modelo de predicción no responde dentro del tiempo límite,<br>
@@ -2884,12 +2884,12 @@ La estimación utiliza la escala de Fibonacci de 1, 2, 3, 5 y 8 Story Points. El
 | 31 | TS14 | Reconciliación del conteo de accesos con la detección por espacio | Como Developer, quiero reconciliar periódicamente el conteo de entradas y salidas con los estados reportados por los sensores de espacio, para mantener coherente la ocupación del estacionamiento y la velocidad de flujo. | 5 |
 | 32 | US35 | Registrar el calendario académico y los eventos del campus | Como administrador de estacionamientos, quiero registrar el calendario académico y los eventos del campus para que las predicciones consideren los días de mayor demanda. | 3 |
 | 33 | US29 | Monitorear la operación del estacionamiento desde la aplicación móvil | Como operador del estacionamiento, quiero monitorear el estado actual del estacionamiento durante mi turno para anticipar la saturación y coordinar el flujo en los accesos. | 5 |
-| 34 | TS17 | Composición de la vista de operación | Como Developer, quiero exponer un endpoint de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno. | 5 |
+| 34 | TS17 | Composición de la vista de operación | Como Developer, quiero exponer un modelo de lectura de composición para la vista de operación de la aplicación móvil, para entregar en una sola respuesta la información que el personal del estacionamiento necesita durante su turno. | 5 |
 | 35 | US01 | Iniciar sesión con un correo autorizado | Como usuario autorizado por una institución, quiero iniciar sesión con mi correo verificado y un código de un solo uso para acceder a Quadrapp según el rol que me corresponde. | 5 |
 | 36 | US02 | Cerrar sesión | Como usuario autenticado, quiero cerrar mi sesión para evitar que otra persona pueda acceder a mi cuenta desde el dispositivo. | 1 |
 | 37 | US03 | Gestionar sesión expirada | Como usuario autenticado, quiero que el sistema controle la expiración de mi sesión para mantener protegido mi acceso a Quadrapp. | 2 |
 | 38 | TS01 | Configuración de autenticación y gestión de sesiones | Como Developer, quiero configurar el mecanismo de autenticación y gestión de sesiones de Quadrapp, para garantizar que los usuarios puedan acceder al sistema de forma segura y que las sesiones puedan validarse y finalizarse correctamente. | 5 |
-| 39 | TS02 | Composición de la vista principal de la aplicación móvil | Como Developer, quiero exponer un endpoint de composición para la aplicación móvil, para entregar en una sola carga la información que proviene de distintos módulos de Quadrapp. | 8 |
+| 39 | TS02 | Modelos de lectura de composición | Como Developer, quiero exponer modelos de lectura de composición nombrados según el recurso que resumen, para entregar en una sola carga a la vista de operación y a la consola web de plataforma la información que proviene de distintos módulos de Quadrapp. | 8 |
 | 40 | TS03 | Configuración de persistencia y aislamiento de datos por contexto | Como Developer, quiero configurar la persistencia de datos de cada bounded context de Quadrapp, para mantener separados los datos de cada contexto según sus responsabilidades. | 8 |
 | 41 | US30 | Gestionar los dominios de correo habilitados | Como administrador de estacionamientos, quiero gestionar los dominios de correo institucional habilitados para mi universidad para controlar quién puede registrarse en Quadrapp. | 3 |
 | 42 | US31 | Invitar administradores y operadores | Como administrador de estacionamientos, quiero invitar a otros administradores y a los operadores de mi institución para que accedan a la vista de administración de la aplicación móvil con el rol que les corresponde. | 3 |
@@ -3886,10 +3886,10 @@ La siguiente tabla resume las clases e interfaces principales de IAM. Los atribu
 | TenantRepository, UserAccountRepository, InvitationRepository, OtpChallengeRepository, RefreshTokenRepository | Domain | Repository. Abstracciones de persistencia de cada agregado. | — | save(), findById(), findBy…(), countByEmailSince() |
 | TenantProvisioned, EmailDomainEnabled, EmailDomainRetired, UserAccountCreated, RoleAssigned, InvitationIssued, InvitationAccepted, AccessGranted, AccessDenied, SessionRevoked, UserIdentityProvided, AuthorizedContextProvided | Domain | Domain Events publicados (Published Language). | Ver 5.1.1 | — |
 | *Command y *CommandHandler | Application | Casos de uso de escritura: acceso con código, sesión, instituciones, dominios, roles e invitaciones. | Dependencies | handle() |
-| *Query y *QueryHandler | Application | Casos de uso de lectura: validación de la sesión y claves de verificación de los tokens. | Dependencies | handle() |
+| *Query y *QueryHandler | Application | Casos de uso de lectura: validación de la sesión. | Dependencies | handle() |
 | AccessDeniedEventHandler | Application | Event Handler. Registra en la auditoría cada acceso rechazado por código inválido. | Dependencies | handle() |
 | EmailSender, TokenIssuer, CodeHasher, AuditLog, IamEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.1.3 |
-| AuthController, UserController, TenantController, EmailDomainController, InvitationController, KeyController | Interface | Controllers REST. | Handler dependencies | Ver 5.1.2 |
+| AuthController, UserController, TenantController, EmailDomainController, InvitationController | Interface | Controllers REST. | Handler dependencies | Ver 5.1.2 |
 | AuditEventListener | Interface | Consumer del evento `AccessDenied`. | Event Handler dependency | on() |
 | *RepositoryAdapter | Infrastructure | Implementan los repositorios sobre el esquema `iam`. | Persistence dependency | save(), find…() |
 | JwtTokenIssuer, EmailGatewayAdapter, HashingCodeHasher, PersistentAuditLog, IamEventPublisherAdapter | Infrastructure | Implementaciones de los puertos de salida. | Integration dependencies | Ver 5.1.4 |
@@ -4157,7 +4157,11 @@ Los atributos de cada evento salen solo de datos que el agregado ya guarda o que
 
 ### 5.1.2. Interface Layer
 
-La Interface Layer expone las capacidades de IAM a las vistas del conductor y de administración de la aplicación móvil y a la consola web de plataforma del equipo de Integra Labs, y recibe el evento propio que alimenta la auditoría. Recibe solicitudes, valida su forma, las transforma en Commands o Queries, delega en la Application Layer y representa el resultado. No contiene reglas de negocio. La API se documenta con OpenAPI (CON-12) y los textos devueltos respetan el idioma de la solicitud (es_419 o en_US). Las rutas de inicio de sesión, renovación, aceptación de invitación y claves públicas se autentican con su propio secreto (código, token de refresco o token de invitación) o son públicas; las demás exigen un token de acceso válido; el alta de instituciones exige además el rol `PLATFORM_ADMIN`.
+La Interface Layer expone las capacidades de IAM a las vistas del conductor y de administración de la aplicación móvil y a la consola web de plataforma del equipo de Integra Labs, y recibe el evento propio que alimenta la auditoría. Recibe solicitudes, valida su forma, las transforma en Commands o Queries, delega en la Application Layer y representa el resultado. No contiene reglas de negocio. La API se documenta con OpenAPI (CON-12) y los textos devueltos respetan el idioma de la solicitud (es_419 o en_US). Las rutas de inicio de sesión, renovación y aceptación de invitación se autentican con su propio secreto (código, token de refresco o token de invitación) o son públicas; las demás exigen un token de acceso válido; el alta de instituciones exige además el rol `PLATFORM_ADMIN`.
+
+**Convenciones REST de la API**
+
+Todas las rutas de Quadrapp siguen las mismas reglas en los siete bounded contexts. Viven bajo `/api/v1` y nombran recursos con sustantivos en plural y en kebab-case. No llevan verbos: una acción se modela como un recurso que se crea (`publications`, `replacements`, `acceptances`, `onboardings`). El anidamiento es superficial, con un solo recurso padre como máximo (`/parking-lots/{parkingLotId}/zones`, `/zones/{zoneId}/levels`, `/levels/{levelId}/spaces`). Los filtros viajan como parámetros de consulta, y el estacionamiento se filtra siempre con el nombre `parkingLotId`; cada concepto tiene un solo nombre en todas las rutas. GET no modifica datos, PUT reemplaza el recurso completo, PATCH lo modifica en parte y DELETE es idempotente. Una creación responde 201 con el encabezado `Location`; una eliminación, 204; y los errores usan 400, 401, 403, 404, 409 o 422 con el cuerpo de error común de la API. Las vistas que combinan datos de varios módulos solo existen como modelos de lectura de composición declarados en TS02 y llevan el nombre del recurso que resumen (`/parking-lots/{parkingLotId}/overview` para la vista de operación; `/platform/overview`, `/platform/institutions/{institutionId}` y `/platform/devices` para la consola web de plataforma). Las rutas `/iam/auth/*` son la única excepción aceptada, porque representan operaciones sobre tokens.
 
 **Controllers REST**
 
@@ -4169,17 +4173,16 @@ La Interface Layer expone las capacidades de IAM a las vistas del conductor y de
 |AuthController|`POST /api/v1/iam/auth/sign-out`|Envía `CloseSessionCommand`; 204 y revocación del token de refresco|US02|
 |UserController|`GET /api/v1/iam/users/me`|`SessionValidated`: ejecuta `ValidateSessionQuery`; 200 con usuario, institución, rol y permisos vigentes; 401 si la sesión no es válida|Canvas|
 |UserController|`GET /api/v1/iam/users/{userId}` y `GET /api/v1/iam/users?email=`|Consultan una cuenta por identificador o por correo; 200 con una sola cuenta; 404 si no existe; 403 si pertenece a otra institución|US31|
-|UserController|`PUT /api/v1/iam/users/{userId}/role`|`RoleAssignmentRequested`: envía `AssignRoleCommand`; 200 con el rol asignado; 403 si quien lo solicita no tiene el rol ADMIN|Canvas, US31 (ruta propuesta)|
-|InstitutionController|`POST /api/v1/iam/institutions`|Envía `ProvisionTenantCommand`; 201 con la institución y la invitación de su primer administrador; 403 si el token no tiene el rol PLATFORM_ADMIN; 409 si un dominio ya pertenece a otra institución|TS15|
-|InstitutionController|`GET /api/v1/iam/institutions/{institutionId}`|200 con la institución; 403 si no es la institución del token y el rol no es PLATFORM_ADMIN; 404 si no existe|TS15, US30|
+|UserController|`PATCH /api/v1/iam/users/{userId}`|`RoleAssignmentRequested`: con el cuerpo `{"role":"OPERATOR"}` envía `AssignRoleCommand`; 200 con la cuenta y el rol asignado; 403 si quien lo solicita no tiene el rol ADMIN|Canvas, US31 (ruta propuesta)|
+|InstitutionController|`GET` y `POST /api/v1/iam/institutions`|Listan las instituciones de la plataforma o crean una institución activa sin dominios; 200 o 201; 403 si el token no tiene el rol PLATFORM_ADMIN|TS15|
+|InstitutionController|`POST /api/v1/iam/institutions/onboardings`|Envía `ProvisionTenantCommand`: crea la institución con sus dominios de correo y emite la invitación de su primer administrador; 201 con la institución y la invitación; 403 si el token no tiene el rol PLATFORM_ADMIN; 409 si un dominio ya pertenece a otra institución|TS15|
+|InstitutionController|`GET` y `PATCH /api/v1/iam/institutions/{institutionId}`|Consultan la institución o cambian su nombre o su estado; 200; 403 si no es la institución del token y el rol no es PLATFORM_ADMIN (el cambio exige PLATFORM_ADMIN); 404 si no existe|TS15, US30|
 |InstitutionController|`GET` y `POST /api/v1/iam/institutions/{institutionId}/domains`|Listan los dominios o envían `AddEmailDomainCommand`; 200 o 201; 403 si `institutionId` no es la institución del token; 409 si el dominio pertenece a otra institución|US30|
-|InstitutionController|`PATCH /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Con el cuerpo `{"status":"VERIFIED"}` marca el dominio como verificado; 200; 400 con otro estado; 403 si el token no tiene el rol PLATFORM_ADMIN; 404 si el dominio no pertenece a esa institución|US30|
-|InstitutionController|`DELETE /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Envía `RetireEmailDomainCommand`; 204; 403 si el dominio es de otra institución|US30 (ruta propuesta)|
+|InstitutionController|`PATCH /api/v1/iam/institutions/{institutionId}/domains/{domainId}`|Con el cuerpo `{"status":"VERIFIED"}` marca el dominio como verificado (exige el rol PLATFORM_ADMIN) y con `{"status":"RETIRED"}` envía `RetireEmailDomainCommand` para retirarlo; 200; 400 con otro estado; 403 si el rol no puede aplicar ese cambio o el dominio es de otra institución; 404 si el dominio no pertenece a esa institución|US30|
 |InstitutionController|`GET /api/v1/iam/institutions/{institutionId}/users`|Lista las cuentas de la institución; 200; 403 si no es la institución del token|US31|
 |InvitationController|`POST /api/v1/iam/invitations`|Envía `IssueInvitationCommand`; 201 con la invitación registrada y el enlace enviado al correo|US31, escenario 1|
-|InvitationAcceptanceController|`POST /api/v1/iam/invitation-acceptances`|Ruta pública: recibe el token del enlace (`invitationToken`) y el nombre (`fullName`), y envía `AcceptInvitationCommand`; 200 con la cuenta creada; 404 si el token no corresponde a ninguna invitación; 409 si ya se usó; 410 si venció|US31, escenarios 2 y 3|
+|InvitationAcceptanceController|`POST /api/v1/iam/invitation-acceptances`|Ruta pública: recibe el token del enlace (`invitationToken`) y el nombre (`fullName`), y envía `AcceptInvitationCommand`; 201 con la cuenta creada; 404 si el token no corresponde a ninguna invitación; 409 si ya se usó; 410 si venció|US31, escenarios 2 y 3|
 |RoleController|`GET /api/v1/iam/roles`|Lista los roles que se pueden asignar por invitación (ADMIN y OPERATOR); 200; solo para ADMIN y PLATFORM_ADMIN|US31|
-|KeyController|`GET /.well-known/jwks.json`|Ejecuta `GetSigningKeysQuery`; 200 con las claves públicas con las que la capa de seguridad valida los tokens|DD-08 (ruta propuesta)|
 
 Solicitud de `POST /api/v1/iam/invitation-acceptances`:
 
@@ -4224,7 +4227,6 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |Query|Atributos|Query Handler|Resultado|
 |-|-|-|-|
 |ValidateSessionQuery|accessToken|ValidateSessionQueryHandler|SessionView (userId, tenantId, role, permissions)|
-|GetSigningKeysQuery|—|GetSigningKeysQueryHandler|JwkSetView (claves públicas vigentes)|
 
 **Event Handlers**
 
@@ -4276,7 +4278,7 @@ IAM no consume eventos de otros contextos: su único Event Handler procesa un ev
 |-|-|-|-|
 |TenantRepository, UserAccountRepository, InvitationRepository, OtpChallengeRepository, RefreshTokenRepository|Puertos (Domain Layer)|Ver 5.1.1|Persistencia de los agregados.|
 |EmailSender|Puerto hacia el servicio de correo|sendCode(email, code, locale); sendInvitation(email, link, locale)|Envía los códigos de acceso y los enlaces de invitación.|
-|TokenIssuer|Puerto de emisión de tokens|issueAccessToken(claims: TokenClaims): String; verify(accessToken: String): TokenClaims; publicKeys(): JwkSetView|Firma y verifica los tokens de acceso y publica sus claves.|
+|TokenIssuer|Puerto de emisión de tokens|issueAccessToken(claims: TokenClaims): String; verify(accessToken: String): TokenClaims|Firma y verifica los tokens de acceso.|
 |CodeHasher|Puerto criptográfico|generateCode(): String; generateToken(): String; hash(value: String): String|Genera los códigos de acceso y los tokens de invitación y de refresco, y calcula su hash; IAM guarda solo hashes.|
 |AuditLog|Puerto de auditoría|record(entry: AuditEntry)|Registra los accesos rechazados (401, 403 y 429).|
 |IamEventPublisher|Puerto de eventos|publish(events: `List<DomainEvent>`)|Publica los eventos de dominio.|
@@ -4295,12 +4297,12 @@ La Infrastructure Layer implementa los repositorios, la emisión de tokens, el c
 |InvitationRepositoryAdapter|Repository (implementación)|InvitationRepository|Spring Data JPA, PostgreSQL|Guarda la invitación en `invitations`; `findByTokenHash` usa el índice único de `token_hash`.|
 |OtpChallengeRepositoryAdapter|Repository (implementación)|OtpChallengeRepository|Spring Data JPA, PostgreSQL|Guarda el desafío en `otp_challenges`, con `OneTimeCode` y `AttemptCounter` en columnas propias; `countByEmailSince` usa el índice por correo y fecha.|
 |RefreshTokenRepositoryAdapter|Repository (implementación)|RefreshTokenRepository|Spring Data JPA, PostgreSQL|Guarda la sesión en `refresh_tokens`; `findByTokenHash` usa el índice único de `token_hash`.|
-|JwtTokenIssuer|Adapter (tokens)|TokenIssuer|Nimbus JOSE + JWT|Firma tokens de acceso con los claims de usuario, institución, rol y permisos (`UserIdentityProvided`, `AuthorizedContextProvided`) y publica las claves de verificación.|
+|JwtTokenIssuer|Adapter (tokens)|TokenIssuer|Nimbus JOSE + JWT|Firma tokens de acceso con los claims de usuario, institución, rol y permisos (`UserIdentityProvided`, `AuthorizedContextProvided`) con una clave secreta del backend (HMAC), por lo que no publica claves de verificación.|
 |HashingCodeHasher|Adapter (criptografía)|CodeHasher|`SecureRandom`, HMAC-SHA-256|Genera códigos y tokens aleatorios y calcula el hash de los códigos de un solo uso, de los tokens guardados y de los secretos de plataforma.|
 |EmailGatewayAdapter|Adapter (anti-corruption)|EmailSender|Cliente SMTP (Spring Mail) hacia Brevo, Resilience4j|Capa anticorrupción hacia el servicio de correo externo; aísla el modelo del proveedor del dominio y permite reemplazarlo (CON-03, CON-06). Si el proveedor falla, no se afecta la consulta de disponibilidad ni la predicción.|
 |PersistentAuditLog|Adapter (persistencia)|AuditLog|Spring Data JPA, PostgreSQL|Guarda en `audit_log` los accesos rechazados (401, 403 y 429), incluidos los `AccessDenied` del inicio de sesión, sin almacenar datos personales innecesarios.|
 |IamEventPublisherAdapter|Adapter (eventos)|IamEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos de dominio; los consumidores, como el de `TenantProvisioned` en Parking Configuration, los reciben con `@ApplicationModuleListener` después de confirmar la transacción.|
-|SecurityFilterChain|Configuración transversal|—|Spring Security|Valida el JWT con las claves de `JwtTokenIssuer`, el rol y la institución antes de cada controlador del backend, y registra en `AuditLog` los rechazos 401 y 403 (DD-08).|
+|SecurityFilterChain|Configuración transversal|—|Spring Security|Valida la firma del JWT con `JwtTokenIssuer`, el rol y la institución antes de cada controlador del backend, y registra en `AuditLog` los rechazos 401 y 403 (DD-08).|
 
 **Consideraciones**
 
@@ -4369,8 +4371,9 @@ La siguiente tabla resume las clases e interfaces principales de Parking Configu
 
 | Class / Interface | Layer | Purpose | Main attributes | Main operations |
 |---|---|---|---|---|
-| ParkingLot | Domain | Aggregate Root. Estacionamiento de una institución con sus zonas, espacios, accesos y parámetros de operación. | parkingLotId, tenantId, name, address, campus, location, timeZone, status, settings, layoutVersion, zones, accessPoints | register(), addZone(), addSpace(), configureAccessPoint(), enableFlowCounting(), updateSettings(), publishLayout(), capacity() |
-| ParkingZone | Domain | Entity. Sector, nivel o bloque que agrupa espacios. | zoneId, name, spaces | addSpace(), hasSpaceLabeled(), capacity() |
+| ParkingLot | Domain | Aggregate Root. Estacionamiento de una institución con sus zonas, niveles, espacios, accesos y parámetros de operación. | parkingLotId, tenantId, name, address, campus, location, timeZone, status, settings, layoutVersion, zones, accessPoints | register(), addZone(), addLevel(), addSpace(), configureAccessPoint(), enableFlowCounting(), updateSettings(), publishLayout(), capacity() |
+| ParkingZone | Domain | Entity. Sector o bloque que agrupa niveles. | zoneId, name, levels | addLevel(), capacity() |
+| ParkingLevel | Domain | Entity. Piso o nivel de una zona que agrupa espacios. | levelId, name, spaces | addSpace(), hasSpaceLabeled(), capacity() |
 | ParkingSpace | Domain | Entity. Lugar individual para estacionar. | spaceId, label, position | label() |
 | AccessPoint | Domain | Entity. Entrada o salida vehicular con sensores de paso. | accessPointId, name, type, flowCountingEnabled | enableFlowCounting(), countsFlow() |
 | Device | Domain | Aggregate Root. Sensor o gateway registrado en la institución. | deviceId, tenantId, parkingLotId, hardwareId, type, directional, reportInterval, status, currentAssignment, assignmentHistory | register(), assignTo(), releaseAssignment(), decommission(), isActive() |
@@ -4424,7 +4427,7 @@ Attributes
 |status|ParkingLotStatus|Private|DRAFT mientras no tiene layout publicado; PUBLISHED después de la primera publicación.|
 |settings|OperatingSettings|Private|Umbral de saturación, ventana de flujo, tiempo mínimo de detección y margen de precisión.|
 |layoutVersion|LayoutVersion|Private|Última versión publicada del layout; 0 si aún no se publicó.|
-|zones|`List<ParkingZone>`|Private|Zonas del estacionamiento con sus espacios.|
+|zones|`List<ParkingZone>`|Private|Zonas del estacionamiento con sus niveles y espacios.|
 |accessPoints|`List<AccessPoint>`|Private|Accesos vehiculares del estacionamiento.|
 |domainEvents|`List<DomainEvent>`|Private|Eventos de dominio pendientes de publicación.|
 
@@ -4434,7 +4437,8 @@ Methods
 |-|-|-|-|
 |register(tenantId: UUID, name: ParkingLotName, address: String, campus: CampusName, location: GeoPoint, settings: OperatingSettings)|ParkingLot|Public (static)|Crea el estacionamiento en estado DRAFT con la versión 0.|
 |addZone(name: String)|ParkingZone|Public|Agrega una zona; el nombre no puede repetirse dentro del estacionamiento.|
-|addSpace(zoneId: UUID, label: SpaceLabel, position: SpacePosition)|ParkingSpace|Public|Registra un espacio en la zona; rechaza una etiqueta repetida en la misma zona (US17, escenario 3).|
+|addLevel(zoneId: UUID, name: String)|ParkingLevel|Public|Agrega un nivel a la zona; el nombre no puede repetirse dentro de la zona.|
+|addSpace(levelId: UUID, label: SpaceLabel, position: SpacePosition)|ParkingSpace|Public|Registra un espacio en el nivel; rechaza una etiqueta repetida en el mismo nivel (US17, escenario 3).|
 |configureAccessPoint(name: String, type: AccessPointType)|AccessPoint|Public|Registra un acceso vehicular asociado al estacionamiento (US19, escenario 1).|
 |enableFlowCounting(accessPointId: UUID, directional: Boolean)|Void|Public|Habilita el acceso para el conteo de flujo solo si sus sensores distinguen la dirección (US19, escenarios 2 y 3).|
 |updateSettings(settings: OperatingSettings)|Void|Public|Reemplaza los parámetros de operación validados.|
@@ -4447,7 +4451,8 @@ Methods
 
 |Nombre|Categoría|Atributos|Métodos|Descripción|
 |-|-|-|-|-|
-|ParkingZone|Entity|zoneId: UUID, name: String, spaces: `List<ParkingSpace>`|addSpace(label, position): ParkingSpace; hasSpaceLabeled(label): Boolean; capacity(): Integer|Sector, nivel o bloque. Su capacidad es la cantidad de espacios que agrupa.|
+|ParkingZone|Entity|zoneId: UUID, name: String, levels: `List<ParkingLevel>`|addLevel(name): ParkingLevel; capacity(): Integer|Sector o bloque. Su capacidad es la cantidad de espacios de sus niveles.|
+|ParkingLevel|Entity|levelId: UUID, name: String, spaces: `List<ParkingSpace>`|addSpace(label, position): ParkingSpace; hasSpaceLabeled(label): Boolean; capacity(): Integer|Piso o nivel de una zona. Su capacidad es la cantidad de espacios que agrupa.|
 |ParkingSpace|Entity|spaceId: UUID, label: SpaceLabel, position: SpacePosition|label(): SpaceLabel|Lugar individual. Su identidad (`spaceId`) no cambia aunque se reemplace el sensor que lo vigila.|
 |AccessPoint|Entity|accessPointId: UUID, name: String, type: AccessPointType, flowCountingEnabled: Boolean|enableFlowCounting(directional): Void; countsFlow(): Boolean|Entrada o salida vehicular. Solo alimenta la velocidad de flujo cuando está habilitado.|
 
@@ -4587,7 +4592,7 @@ Methods
 
 1. Todo estacionamiento, dispositivo y calendario pertenece a una institución, y toda operación se hace dentro de la institución del usuario autenticado (CON-08).
 2. El nombre de un estacionamiento es único dentro de la institución (US16, escenario 3).
-3. La etiqueta de un espacio es única dentro de su zona (US17, escenario 3).
+3. La etiqueta de un espacio es única dentro de su nivel (US17, escenario 3).
 4. Cada publicación del layout crea una nueva versión inmutable; la versión publicada no se modifica (US17, escenario 4).
 5. Un layout sin espacios no se publica.
 6. Un sensor se asocia a un solo espacio o acceso, y un espacio tiene a lo sumo un sensor activo (US18, escenario 2). Un acceso puede tener varios sensores de paso.
@@ -4610,34 +4615,37 @@ La Interface Layer expone las capacidades del contexto a las vistas de operació
 |-|-|-|-|
 |ParkingLotController|`POST /api/v1/parking-lots`|201 con el estacionamiento creado; 400 si faltan datos; 409 si el nombre ya existe en la institución|US16|
 |ParkingLotController|`GET /api/v1/parking-lots`|200 con los estacionamientos de la institución, su sede, su ubicación, su estado y su versión de layout; lista vacía si no hay ninguno|US04|
-|ParkingLotController|`PUT /api/v1/parking-lots/{lotId}/settings`|200 con los parámetros actualizados; 400 si un valor está fuera de rango|US16 (ruta propuesta)|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/zones`|201 con la zona creada; 409 si el nombre se repite|US17, escenario 1|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/zones/{zoneId}/spaces`|201 con el espacio; 409 si la etiqueta ya existe en la zona|US17, escenarios 2 y 3|
-|LayoutController|`POST /api/v1/parking-lots/{lotId}/layout/publications`|201 con la nueva versión; 422 si el layout no tiene espacios|US17, escenario 4|
-|LayoutController|`GET /api/v1/parking-lots/{lotId}/layout`|200 con zonas, espacios, accesos y versión, con el encabezado `ETag`; 304 si la versión de la aplicación sigue vigente|US04, TS13|
-|AccessPointController|`POST /api/v1/parking-lots/{lotId}/access-points`|201 con el acceso registrado|US19, escenario 1|
-|AccessPointController|`PUT /api/v1/parking-lots/{lotId}/access-points/{accessPointId}/flow-counting`|200 con el acceso habilitado; 422 si sus sensores no distinguen la dirección|US19, escenarios 2 y 3|
+|ParkingLotController|`GET` y `PATCH /api/v1/parking-lots/{parkingLotId}`|Consultan el estacionamiento o cambian en parte sus datos y sus parámetros de operación (`settings`, mediante `UpdateOperatingSettingsCommand`); 200; 400 si un valor está fuera de rango; 404 si no existe o es de otra institución|US16 (ruta propuesta)|
+|LayoutController|`GET` y `POST /api/v1/parking-lots/{parkingLotId}/zones`|Listan las zonas o registran una; 200 o 201 con la zona creada; 409 si el nombre se repite|US17, escenario 1|
+|LayoutController|`GET` y `POST /api/v1/zones/{zoneId}/levels`|Listan los niveles de la zona o registran uno; 200 o 201 con el nivel creado; 409 si el nombre se repite en la zona|US17|
+|LayoutController|`GET` y `POST /api/v1/levels/{levelId}/spaces`|Listan los espacios del nivel o registran uno; 200 o 201 con el espacio creado; 409 si la etiqueta ya existe en el nivel|US17, escenarios 2 y 3|
+|LayoutController|`POST /api/v1/parking-lots/{parkingLotId}/layout/publications`|201 con la nueva versión; 422 si el layout no tiene espacios|US17, escenario 4|
+|LayoutController|`GET /api/v1/parking-lots/{parkingLotId}/layout`|200 con zonas, niveles, espacios, accesos y versión, con el encabezado `ETag`; 304 si la versión de la aplicación sigue vigente|US04, TS13|
+|AccessPointController|`GET` y `POST /api/v1/parking-lots/{parkingLotId}/accesses`|Listan los accesos vehiculares o registran uno; 200 o 201 con el acceso registrado|US19, escenario 1|
+|AccessPointController|`PATCH /api/v1/accesses/{accessId}`|Con el cuerpo `{"flowCountingEnabled":true}` envía `EnableFlowCountingCommand`; 200 con el acceso habilitado; 422 si sus sensores no distinguen la dirección|US19, escenarios 2 y 3|
 |DeviceInventoryController|`POST /api/v1/devices`|201 con el dispositivo registrado; 409 si el identificador técnico ya existe|US32, escenario 1|
-|DeviceInventoryController|`GET /api/v1/devices?parkingLotId={lotId}` o `GET /api/v1/devices?hardwareId={hardwareId}`|200 con el inventario y la asociación vigente de cada dispositivo; con `hardwareId`, una lista de cero o un dispositivo; 400 si no se indica ninguno de los dos parámetros|US32|
+|DeviceInventoryController|`GET /api/v1/devices?parkingLotId={parkingLotId}` o `GET /api/v1/devices?hardwareId={hardwareId}`|200 con el inventario y la asociación vigente de cada dispositivo; con `hardwareId`, una lista de cero o un dispositivo; 400 si no se indica ninguno de los dos parámetros|US32|
+|DeviceInventoryController|`GET /api/v1/devices/{deviceId}`|200 con el dispositivo y su asociación vigente; 404 si no existe o es de otra institución|US32|
 |DeviceInventoryController|`PUT /api/v1/devices/{deviceId}/assignment`|200 con la asociación; 409 si el sensor o el espacio ya tienen una asociación vigente; 422 si el tipo no coincide con el destino|US18, escenarios 1 y 2|
-|DeviceInventoryController|`POST /api/v1/devices/{deviceId}/replacement`|200 con la asociación trasladada al dispositivo indicado en `replacementDeviceId`|US32, escenario 2 (ruta propuesta)|
-|DeviceInventoryController|`DELETE /api/v1/devices/{deviceId}`|Baja lógica: 200 con el dispositivo dado de baja, que deja de aceptar lecturas y deja su espacio sin sensor operativo|US18, escenario 3; US32, escenario 3|
+|DeviceInventoryController|`POST /api/v1/devices/{deviceId}/replacements`|201 con el reemplazo registrado: la asociación pasa al dispositivo indicado en `replacementDeviceId`|US32, escenario 2 (ruta propuesta)|
+|DeviceInventoryController|`DELETE /api/v1/devices/{deviceId}`|Baja lógica: 204; el dispositivo deja de aceptar lecturas y su espacio queda sin sensor operativo|US18, escenario 3; US32, escenario 3|
 |CalendarEventController|`POST /api/v1/calendar-events`|201 con el periodo académico (`CLASSES`, `EXAMS` o `RECESS`) o el evento del campus (`CAMPUS_EVENT`) registrado|US35, escenarios 1 y 2|
 |CalendarEventController|`PATCH /api/v1/calendar-events/{calendarEventId}`|Con el cuerpo `{"status":"CANCELLED"}` cancela el evento, que se conserva; 200 con el evento cancelado; 400 con otro estado|US35, escenario 3|
-|CalendarEventController|`GET /api/v1/calendar-events?from={from}&to={to}`|200 con los eventos del intervalo|US35|
+|CalendarEventController|`GET /api/v1/calendar-events?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con los eventos del intervalo; `parkingLotId` es opcional y limita los eventos del campus a un estacionamiento|US35|
 
-Respuesta de `GET /api/v1/parking-lots/{lotId}/layout`:
+Respuesta de `GET /api/v1/parking-lots/{parkingLotId}/layout`:
 
 ```json
 {
-  "lotId": "5b0e…",
+  "parkingLotId": "5b0e…",
   "layoutVersion": 4,
   "publishedAt": "2026-10-05T14:02:11Z",
   "zones": [
-    { "zoneId": "a1f3…", "name": "Sótano 1", "capacity": 42,
-      "spaces": [ { "spaceId": "c7d2…", "label": "A01", "x": 12.5, "y": 4.0 } ] }
+    { "zoneId": "a1f3…", "name": "Bloque A", "capacity": 42,
+      "levels": [ { "levelId": "d4e8…", "name": "Sótano 1",
+        "spaces": [ { "spaceId": "c7d2…", "label": "A01", "x": 12.5, "y": 4.0 } ] } ] }
   ],
-  "accessPoints": [ { "accessPointId": "e9b4…", "name": "Puerta Norte", "type": "ENTRY_EXIT", "flowCountingEnabled": true } ]
+  "accesses": [ { "accessId": "e9b4…", "name": "Puerta Norte", "type": "ENTRY_EXIT", "flowCountingEnabled": true } ]
 }
 ```
 
@@ -4656,7 +4664,7 @@ Methods
 |profileOf(tenantId: UUID, parkingLotId: UUID)|ParkingLotProfileView|Public|Prediction & Advisory, Analytics, Occupancy|Umbral de saturación, umbral de poca disponibilidad, ventana de flujo y margen de precisión.|
 |activeLots()|`List<ActiveLotView>`|Public|Prediction & Advisory, Notifications|Estacionamientos con layout publicado, con su institución.|
 |calendarEventsAround(tenantId: UUID, from: Instant, to: Instant)|`List<CalendarEventView>`|Public|Prediction & Advisory|Periodos académicos y eventos programados del intervalo.|
-|lotsOf(tenantId: UUID)|`List<ParkingLotSummaryView>`|Public|Módulo de composición, Notifications|Con su sede, ubicación y zona horaria. Estacionamientos para la pantalla de inicio y la vista de operación.|
+|lotsOf(tenantId: UUID)|`List<ParkingLotSummaryView>`|Public|Módulo de composición, Notifications|Con su sede, ubicación y zona horaria. Estacionamientos para los modelos de lectura de composición (TS02, TS17).|
 |layoutOf(tenantId: UUID, parkingLotId: UUID)|LayoutView|Public|Módulo de composición, Occupancy y Notifications|Layout publicado vigente, con sus zonas, espacios, asociaciones y accesos. Occupancy lo lee al recibir `ParkingLayoutProvided`.|
 |resolveDevice(hardwareId: String)|DeviceDirectoryEntry?|Public|Parking Sensing|Dispositivo, institución, estacionamiento, estado, destino vigente y tiempo mínimo de detección. Responde vacío si el identificador no está registrado.|
 
@@ -4677,7 +4685,8 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |RegisterParkingLotCommand|tenantId, name, address, campus, location, settings|RegisterParkingLotCommandHandler|ParkingLotRepository, ConfigurationEventPublisher|US16|
 |UpdateOperatingSettingsCommand|tenantId, parkingLotId, settings|UpdateOperatingSettingsCommandHandler|ParkingLotRepository|US16|
 |AddZoneCommand|tenantId, parkingLotId, name|AddZoneCommandHandler|ParkingLotRepository|US17|
-|AddSpaceCommand|tenantId, parkingLotId, zoneId, label, position|AddSpaceCommandHandler|ParkingLotRepository|US17|
+|AddLevelCommand|tenantId, zoneId, name|AddLevelCommandHandler|ParkingLotRepository|US17|
+|AddSpaceCommand|tenantId, levelId, label, position|AddSpaceCommandHandler|ParkingLotRepository|US17|
 |PublishLayoutCommand|tenantId, parkingLotId|PublishLayoutCommandHandler|ParkingLotRepository, DeviceRepository, LayoutPublicationService, ConfigurationEventPublisher, Clock|US17|
 |ConfigureAccessPointCommand|tenantId, parkingLotId, name, type|ConfigureAccessPointCommandHandler|ParkingLotRepository|US19|
 |EnableFlowCountingCommand|tenantId, parkingLotId, accessPointId|EnableFlowCountingCommandHandler|ParkingLotRepository, DeviceRepository, DeviceAssignmentService|US19|
@@ -4747,7 +4756,7 @@ La Infrastructure Layer implementa los repositorios y la publicación de eventos
 
 |Nombre|Categoría|Implementa|Tecnología|Descripción|
 |-|-|-|-|-|
-|ParkingLotRepositoryAdapter|Repository (implementación)|ParkingLotRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `parking_lots`, `parking_zones`, `parking_spaces` y `access_points`, y cada versión publicada en `layout_versions`.|
+|ParkingLotRepositoryAdapter|Repository (implementación)|ParkingLotRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `parking_lots`, `parking_zones`, `parking_levels`, `parking_spaces` y `access_points`, y cada versión publicada en `layout_versions`.|
 |DeviceRepositoryAdapter|Repository (implementación)|DeviceRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `devices` y su historial en `device_assignments`. Los índices únicos parciales impiden dos asociaciones activas para el mismo sensor o el mismo espacio, aun con solicitudes simultáneas.|
 |AcademicCalendarRepositoryAdapter|Repository (implementación)|AcademicCalendarRepository|Spring Data JPA, PostgreSQL|Guarda el agregado en `academic_calendars`, `academic_periods` y `campus_events`.|
 |ConfigurationEventPublisherAdapter|Adapter (eventos)|ConfigurationEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos de dominio. Los consumidores los reciben con `@ApplicationModuleListener` después de confirmar la transacción.|
@@ -5098,18 +5107,18 @@ El mensaje no contiene etiquetas de espacios ni datos de vehículos (CON-15, CON
 
 |Controller|Endpoint|Resultado|Origen|
 |-|-|-|-|
-|DeviceHealthController|`GET /api/v1/devices/health?parkingLotId={lotId}`|200 con el estado, el nivel de batería, la señal, la última comunicación, el motivo de falla y la marca de mantenimiento de cada dispositivo|TS10, escenario 1; US20 (ruta propuesta)|
-|DeviceIncidentController|`POST /api/v1/device-incidents`|201 con la incidencia reportada para un dispositivo|US20|
-|DeviceIncidentController|`GET /api/v1/device-incidents?parkingLotId={lotId}&status={status}`|200 con las incidencias de la institución, de la más reciente a la más antigua; `parkingLotId` y `status` (OPEN o RESOLVED) son opcionales; 400 con otro estado|TS04, US20|
+|DeviceHealthController|`GET /api/v1/devices/health?parkingLotId={parkingLotId}`|200 con el estado, el nivel de batería, la señal, la última comunicación, el motivo de falla y la marca de mantenimiento de cada dispositivo|TS10, escenario 1; US20 (ruta propuesta)|
+|DeviceIncidentController|`POST /api/v1/device-incidents`|201 con la incidencia reportada para un dispositivo y el encabezado `Location`|US20|
+|DeviceIncidentController|`GET /api/v1/device-incidents?parkingLotId={parkingLotId}&status={status}`|200 con las incidencias de la institución, de la más reciente a la más antigua; `parkingLotId` y `status` (OPEN o RESOLVED) son opcionales; 400 con otro estado|TS04, US20|
 |DeviceIncidentController|`PATCH /api/v1/device-incidents/{incidentId}`|Con el cuerpo `{"status":"RESOLVED"}` resuelve la incidencia; 200; 400 con otro estado|US20|
 
-Ambas rutas exigen el rol `ADMIN` o `OPERATOR`. `tenantId` se toma del token.
+Todas estas rutas exigen el rol `ADMIN` o `OPERATOR`. `tenantId` se toma del token.
 
 **Open Host Service: ParkingSensingFacade**
 
 |Nombre|Tipo de retorno|Consumidor|Descripción|
 |-|-|-|-|
-|healthSummaryOf(tenantId: UUID, parkingLotId: UUID)|DeviceHealthSummaryView|Módulo de composición (`GET /console/overview`, TS17)|Cantidad de dispositivos operativos, en falla y marcados para mantenimiento, y gateways desconectados.|
+|healthSummaryOf(tenantId: UUID, parkingLotId: UUID)|DeviceHealthSummaryView|Módulo de composición (`GET /api/v1/parking-lots/{parkingLotId}/overview`, TS17)|Cantidad de dispositivos operativos, en falla y marcados para mantenimiento, y gateways desconectados.|
 
 **Procesos programados: SensingSchedulers**
 
@@ -5199,7 +5208,7 @@ La Infrastructure Layer contiene la conexión con el broker, la traducción de l
 |SensorFeedRepositoryAdapter, DeviceHealthRepositoryAdapter, GatewayLinkRepositoryAdapter|Repository (implementación)|Repositorios del dominio|Spring Data JPA, PostgreSQL|Persisten los agregados con bloqueo optimista (`version`), para que dos lecturas simultáneas del mismo sensor no se sobrescriban.|
 |JdbcReadingDeduplicationStore|Adapter (persistencia)|ReadingDeduplicationStore|JDBC, PostgreSQL|`INSERT … ON CONFLICT DO NOTHING` sobre `processed_readings`; un proceso diario elimina las filas con más de 7 días. Esa retención supera la autonomía de 24 horas del gateway, de modo que ningún reenvío tardío se procesa dos veces.|
 |JpaIncidentLog, JpaRejectedReadingStore|Adapter (persistencia)|IncidentLog, RejectedReadingStore|Spring Data JPA|Guardan incidencias y mensajes rechazados.|
-|DeviceDirectoryAdapter|Adapter (anti-corruption)|DeviceDirectory|Llamada en proceso a `ParkingConfigurationFacade`, caché Caffeine|Consulta `resolveDevice` y guarda el resultado en caché; los eventos de Parking Configuration invalidan las entradas afectadas en todas las réplicas mediante un mensaje por Redis pub/sub, y cada entrada vence a los 60 s como respaldo.|
+|DeviceDirectoryAdapter|Adapter (anti-corruption)|DeviceDirectory|Llamada en proceso a `ParkingConfigurationFacade`, caché Caffeine|Consulta `resolveDevice` y guarda el resultado en caché; los eventos de Parking Configuration invalidan las entradas afectadas, y cada entrada vence a los 60 s como respaldo.|
 |SensingEventPublisherAdapter|Adapter (eventos)|SensingEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Guarda los eventos de dominio en el registro de publicación dentro de la misma transacción; Occupancy los recibe con `@ApplicationModuleListener` después de confirmarla, y los pendientes se vuelven a publicar al reiniciar.|
 
 **Consideraciones**
@@ -5285,7 +5294,7 @@ Las principales responsabilidades del Bounded Context Occupancy son:
 - Recalcular la disponibilidad por zona y por estacionamiento con cada cambio de estado, y publicar `OccupancyUpdated`.
 - Registrar los ingresos y salidas de los accesos habilitados para el conteo de flujo, y publicar `EntryExitRecorded`.
 - Reconciliar periódicamente el conteo de accesos con la detección por espacio, que prevalece.
-- Actualizar el read model en Redis y entregar los cambios a los clientes suscritos.
+- Actualizar el read model de disponibilidad y entregar los cambios a los clientes suscritos.
 - Indicar la antigüedad del dato y marcarlo como desactualizado cuando supera el tiempo máximo de vigencia.
 - Responder, mediante su fachada (Open Host Service), las consultas de Prediction & Advisory y del módulo de composición.
 
@@ -5309,19 +5318,19 @@ La siguiente tabla resume las clases e interfaces principales de Occupancy.
 | *Query y *QueryHandler | Application | Casos de uso de lectura. | Dependencies | handle() |
 | SensingEventHandler, LayoutProvidedEventHandler, SpaceStatusChangedEventHandler | Application | Event Handlers. | Dependencies | handle() |
 | LayoutReader, AvailabilityReadModel, OccupancyEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.4.3 |
-| OccupancyQueryController | Interface | Controller REST de disponibilidad, espacios y flujo. | Query Handler dependencies | getOccupancy(), getSpaces(), getFlow() |
+| OccupancyQueryController | Interface | Controller REST de disponibilidad por estacionamiento, zona y nivel, estado de los espacios e historial por zona. | Query Handler dependencies | getOccupancy(), getSpaces(), getZoneOccupancy(), getLevelOccupancy(), getZoneSnapshots() |
 | OccupancyRealtimeEndpoint | Interface | Suscripción en tiempo real a un estacionamiento. | Read model dependency | subscribe() |
 | OccupancyFacade | Interface | Open Host Service en proceso. | Query Handler dependencies | currentOccupancy(), freeSpaces(), exitsInWindow(), recentSnapshots(), availabilityOf() |
 | SensingEventListener, LayoutEventListener | Interface | Consumers de los eventos de Parking Sensing y Parking Configuration. | Event Handler dependencies | on() |
 | OccupancySchedulers | Interface | Reconciliación y registro del historial. | Command Handler dependencies | reconcile(), recordSnapshots() |
 | *RepositoryAdapter | Infrastructure | Persistencia en el esquema `occupancy`. | Persistence dependency | save(), find…() |
-| RedisAvailabilityReadModel | Infrastructure | Read model en Redis y difusión entre réplicas. | Redis dependency | write(), read(), broadcast() |
+| ThrottledOccupancyBroadcaster | Infrastructure | Entrega los cambios de disponibilidad a los clientes suscritos, como máximo un mensaje por zona por segundo. | STOMP dependency | publish() |
 | ConfigurationLayoutReaderAdapter | Infrastructure | Lee el layout publicado mediante la fachada de Parking Configuration. | Facade dependency | layoutOf() |
 | OccupancyEventPublisherAdapter | Infrastructure | Publica los eventos tras confirmar la transacción. | Messaging dependency | publish() |
 
 ### 5.4.1. Domain Layer
 
-La Domain Layer contiene las reglas del estado de los espacios, de la disponibilidad y del flujo. No depende de Redis, de WebSocket, de la base de datos ni de Spring. Los dos agregados salen del paso 9 del EventStorming (sección 4.2.1): `SpaceOccupancy` y `LotOccupancy`. Se separaron porque cambian con estímulos distintos: un espacio cambia con su detección, y el estacionamiento cambia con el recálculo de sus zonas, con los pasos de vehículos y con la reconciliación. Además, separarlos evita que cada detección bloquee el estacionamiento completo.
+La Domain Layer contiene las reglas del estado de los espacios, de la disponibilidad y del flujo. No depende de WebSocket, de la base de datos ni de Spring. Los dos agregados salen del paso 9 del EventStorming (sección 4.2.1): `SpaceOccupancy` y `LotOccupancy`. Se separaron porque cambian con estímulos distintos: un espacio cambia con su detección, y el estacionamiento cambia con el recálculo de sus zonas, con los pasos de vehículos y con la reconciliación. Además, separarlos evita que cada detección bloquee el estacionamiento completo.
 
 **Aggregate 1: SpaceOccupancy**
 
@@ -5409,7 +5418,7 @@ Methods
 |ReconciliationPolicy|Value Object|toleranceSpaces: Integer, periodMinutes: Integer|Diferencia tolerada (3 espacios por defecto) y frecuencia de la reconciliación (5 min).|
 |ReconciliationResult|Value Object|countedOccupied, detectedOccupied, difference: Integer, divergent: Boolean, reconciledAt: Instant|Resultado de una reconciliación.|
 |FreshnessPolicy|Value Object|staleAfterSeconds: Integer|Tiempo máximo de vigencia del dato consolidado (300 s por defecto).|
-|OccupancySnapshot|Value Object|parkingLotId: UUID, takenAt: Instant, availability: Availability|Foto de la disponibilidad de un minuto, para el historial reciente que consulta Prediction & Advisory.|
+|OccupancySnapshot|Value Object|parkingLotId: UUID, zoneId: UUID?, takenAt: Instant, availability: Availability|Foto de la disponibilidad de un minuto del estacionamiento (sin `zoneId`) o de una zona, para el historial reciente que consultan Prediction & Advisory y la vista de operación.|
 |PassageDirection|Enumeration|IN, OUT|Dirección del paso.|
 
 **Domain Services**
@@ -5423,7 +5432,7 @@ El contexto no necesita Domain Services: cada regla se resuelve dentro de un agr
 |SpaceOccupancyRepository|save(space), findById(spaceId), findByParkingLot(parkingLotId), countByZone(parkingLotId)|Persistencia de `SpaceOccupancy` y conteo por zona y estado.|
 |LotOccupancyRepository|save(lot), findById(parkingLotId), findAll()|Persistencia de `LotOccupancy`.|
 |VehiclePassageRepository|append(passage), countBetween(parkingLotId, direction, from, to)|Registro de los pasos; `append` devuelve falso si el `eventId` ya existía.|
-|OccupancySnapshotRepository|append(snapshot), findBetween(parkingLotId, from, to)|Historial reciente por minuto.|
+|OccupancySnapshotRepository|append(snapshot), findBetween(parkingLotId, from, to), findZoneBetween(zoneId, from, to)|Historial reciente por minuto del estacionamiento y de cada zona.|
 
 **Domain Events**
 
@@ -5461,15 +5470,19 @@ La Interface Layer expone la ocupación a las vistas del conductor y de operaci�
 
 |Controller|Endpoint|Resultado|Origen|
 |-|-|-|-|
-|OccupancyQueryController|`GET /api/v1/parking-lots/{lotId}/occupancy`|200 con la disponibilidad del estacionamiento y de cada zona, `consolidatedAt` y `stale`|TS09, escenarios 1 y 3; US05; US06|
+|OccupancyQueryController|`GET /api/v1/parking-lots/{parkingLotId}/occupancy`|200 con la disponibilidad del estacionamiento y de cada zona, `consolidatedAt` y `stale`|TS09, escenarios 1 y 3; US05; US06|
 |OccupancyQueryController|`GET /api/v1/parking-lots/{parkingLotId}/space-statuses`|200 con el estado y el motivo de UNKNOWN de cada espacio, para superponerlos al layout|US05, US08|
-|OccupancyQueryController|`GET /api/v1/parking-lots/{lotId}/flow?windowMinutes={n}`|200 con los ingresos y salidas de la ventana|TS14, US29 (ruta propuesta)|
+|OccupancyQueryController|`GET /api/v1/zones/{zoneId}/occupancy`|Ejecuta `GetZoneOccupancyQuery`; 200 con la capacidad y los espacios libres, ocupados y desconocidos de la zona, `consolidatedAt` y `stale`; 404 si la zona no existe o es de otra institución|US05, US06|
+|OccupancyQueryController|`GET /api/v1/levels/{levelId}/occupancy`|Ejecuta `GetLevelOccupancyQuery`; 200 con la capacidad y los espacios libres, ocupados y desconocidos del nivel; 404 si el nivel no existe o es de otra institución|US05|
+|OccupancyQueryController|`GET /api/v1/zones/{zoneId}/occupancy-snapshots?from={from}&to={to}`|Ejecuta `GetZoneSnapshotsQuery`; 200 con las fotos por minuto de la zona en el intervalo, o de las últimas 24 horas si no se indica; 400 si solo se indica uno de los dos límites o `from` es posterior a `to`; 404 si la zona no existe o es de otra institución|US29 (ruta propuesta)|
 
-Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
+Los ingresos y las salidas de la ventana de flujo (TS14, US29) no tienen una ruta propia: se entregan en el modelo de lectura de la vista de operación (`GET /api/v1/parking-lots/{parkingLotId}/overview`, TS17), que los obtiene de `OccupancyFacade`.
+
+Respuesta de `GET /api/v1/parking-lots/{parkingLotId}/occupancy`:
 
 ```json
 {
-  "lotId": "5b0e…",
+  "parkingLotId": "5b0e…",
   "capacity": 180,
   "free": 23,
   "occupied": 150,
@@ -5489,7 +5502,7 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 
 |Nombre|Categoría|Descripción|
 |-|-|-|
-|OccupancyRealtimeEndpoint|Endpoint WebSocket (STOMP)|El cliente autenticado se suscribe a `/topic/parking-lots/{lotId}/occupancy` y recibe un mensaje por cada cambio de estado de un espacio y por cada recálculo de la disponibilidad (TS09, escenario 2). La suscripción se autoriza con el mismo token y solo para estacionamientos de su institución. Ambas vistas de la app usan el mismo canal. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo.|
+|OccupancyRealtimeEndpoint|Endpoint WebSocket (STOMP)|El cliente autenticado se suscribe a `/topic/parking-lots/{parkingLotId}/occupancy` y recibe un mensaje por cada cambio de estado de un espacio y por cada recálculo de la disponibilidad (TS09, escenario 2). La suscripción se autoriza con el mismo token y solo para estacionamientos de su institución. Ambas vistas de la app usan el mismo canal. Durante el reenvío del búfer de un gateway, los cambios se agrupan y se envía como máximo el último estado de cada zona por segundo.|
 
 **Open Host Service: OccupancyFacade**
 
@@ -5499,7 +5512,8 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 |freeSpaces(parkingLotId: UUID)|Integer|Prediction & Advisory|Espacios libres; los desconocidos no cuentan.|
 |exitsInWindow(parkingLotId: UUID, windowMinutes: Integer)|Integer|Prediction & Advisory|Salidas registradas en la ventana.|
 |recentSnapshots(parkingLotId: UUID, from: Instant, to: Instant)|`List<OccupancySnapshotView>`|Prediction & Advisory|Historial por minuto del intervalo (hasta 8 semanas), del que sale la heurística de respaldo.|
-|availabilityOf(tenantId: UUID, parkingLotId: UUID)|OccupancyView|Módulo de composición|Disponibilidad por zona para la pantalla de inicio y la vista de operación (TS02, TS17).|
+|availabilityOf(tenantId: UUID, parkingLotId: UUID)|OccupancyView|Módulo de composición|Disponibilidad por zona para los modelos de lectura de composición (TS02, TS17).|
+|flowOf(tenantId: UUID, parkingLotId: UUID, windowMinutes: Integer)|FlowView|Módulo de composición|Ingresos y salidas de la ventana para la vista de operación (TS14, TS17, US29).|
 
 **Event Consumers**
 
@@ -5513,7 +5527,7 @@ Respuesta de `GET /api/v1/parking-lots/{lotId}/occupancy`:
 |Método|Frecuencia|Command|Descripción|
 |-|-|-|-|
 |reconcile()|Cada 5 min|ReconcileAccessCountCommand|Reconcilia el conteo de accesos de cada estacionamiento (TS14, escenario 3).|
-|recordSnapshots()|Cada 1 min|RecordSnapshotCommand|Guarda una foto de la disponibilidad de cada estacionamiento.|
+|recordSnapshots()|Cada 1 min|RecordSnapshotCommand|Guarda una foto de la disponibilidad de cada estacionamiento y de cada una de sus zonas.|
 
 En el despliegue con varias réplicas, cada proceso se ejecuta en una sola réplica a la vez, con un bloqueo en la base de datos (ShedLock).
 
@@ -5542,6 +5556,9 @@ La Application Layer coordina la traducción de los eventos de entrada, la actua
 |GetSpaceStatusesQuery|tenantId, parkingLotId|GetSpaceStatusesQueryHandler|`List<SpaceStatusView>`|
 |GetFlowQuery|tenantId, parkingLotId, windowMinutes|GetFlowQueryHandler|FlowView (ingresos y salidas)|
 |GetRecentSnapshotsQuery|parkingLotId, from, to|GetRecentSnapshotsQueryHandler|`List<OccupancySnapshotView>`|
+|GetZoneOccupancyQuery|tenantId, zoneId|GetZoneOccupancyQueryHandler|ZoneOccupancyView, leído del read model|
+|GetLevelOccupancyQuery|tenantId, levelId|GetLevelOccupancyQueryHandler|LevelOccupancyView: cuenta el estado de los espacios del nivel según el layout publicado|
+|GetZoneSnapshotsQuery|tenantId, zoneId, from, to|GetZoneSnapshotsQueryHandler|`List<OccupancySnapshotView>` de la zona|
 
 **Event Handlers**
 
@@ -5561,7 +5578,7 @@ La Application Layer coordina la traducción de los eventos de entrada, la actua
 1. Carga el `SpaceOccupancy` y aplica `applyDetection`; si el evento ya fue aplicado o está fuera de orden, termina sin cambios.
 2. Guarda el espacio y, al confirmar la transacción, publica `SpaceMarkedOccupied` o `SpaceMarkedFree`.
 3. `SpaceStatusChangedEventHandler` envía el cambio del espacio a los suscriptores y ejecuta `RecalculateAvailabilityCommand`.
-4. El recálculo obtiene los conteos con `countByZone`, llama a `LotOccupancy.recalculate`, actualiza el read model en Redis y publica `OccupancyUpdated`. Como recalcula desde los espacios guardados, es idempotente: repetirlo no altera el resultado.
+4. El recálculo obtiene los conteos con `countByZone`, llama a `LotOccupancy.recalculate`, guarda la disponibilidad resultante en el read model y publica `OccupancyUpdated`. Como recalcula desde los espacios guardados, es idempotente: repetirlo no altera el resultado.
 
 `ApplyLayoutCommandHandler`:
 
@@ -5592,9 +5609,9 @@ La Infrastructure Layer implementa la persistencia, el read model, la difusión 
 |-|-|-|-|-|
 |SpaceOccupancyRepositoryAdapter, LotOccupancyRepositoryAdapter|Repository (implementación)|SpaceOccupancyRepository, LotOccupancyRepository|Spring Data JPA, PostgreSQL|Persisten los agregados con bloqueo optimista (`version`). `countByZone` es una consulta agrupada por zona y estado.|
 |JdbcVehiclePassageRepository|Repository (implementación)|VehiclePassageRepository|JDBC, PostgreSQL|`INSERT … ON CONFLICT DO NOTHING` sobre `vehicle_passages`; elimina los registros con más de 7 días.|
-|JdbcOccupancySnapshotRepository|Repository (implementación)|OccupancySnapshotRepository|JDBC, PostgreSQL|Guarda una foto por minuto; elimina las de más de 8 semanas, el período que usa la heurística de respaldo de Prediction & Advisory.|
-|RedisAvailabilityReadModel|Adapter (read model)|AvailabilityReadModel|Spring Data Redis, Redis Pub/Sub|Guarda la disponibilidad por estacionamiento y zona y el estado de los espacios. Publica cada cambio en un canal de Redis para que todas las réplicas lo entreguen a sus clientes conectados (QAS-04).|
-|StompRealtimeConfiguration|Configuración de mensajería|—|Spring WebSocket, STOMP|Expone el endpoint de suscripción y entrega a cada cliente los cambios recibidos del canal de Redis.|
+|JdbcOccupancySnapshotRepository|Repository (implementación)|OccupancySnapshotRepository|JDBC, PostgreSQL|Guarda una foto por minuto del estacionamiento (`occupancy_snapshots`) y de cada zona (`zone_occupancy_snapshots`); elimina las de más de 8 semanas, el período que usa la heurística de respaldo de Prediction & Advisory.|
+|ThrottledOccupancyBroadcaster|Adapter (tiempo real)|OccupancyRealtimePort|Spring WebSocket, STOMP|Entrega a los clientes suscritos a un estacionamiento los cambios de disponibilidad confirmados, como máximo un mensaje por zona por segundo; la disponibilidad por estacionamiento y zona se lee del esquema `occupancy`. Con un broker STOMP en memoria, cada réplica entrega los cambios que procesó a sus propios clientes.|
+|StompRealtimeConfiguration|Configuración de mensajería|—|Spring WebSocket, STOMP|Expone el endpoint de suscripción y autoriza cada suscripción según la institución del token.|
 |ConfigurationLayoutReaderAdapter|Adapter (anti-corruption)|LayoutReader|Llamada en proceso a `ParkingConfigurationFacade`|Traduce el layout publicado al modelo de Occupancy.|
 |OccupancyEventPublisherAdapter|Adapter (eventos)|OccupancyEventPublisher|Eventos de aplicación de Spring, registro de publicación de Spring Modulith (outbox)|Publica los eventos; Analytics los recibe con `@ApplicationModuleListener` después de confirmar la transacción.|
 
@@ -5602,29 +5619,28 @@ La Infrastructure Layer implementa la persistencia, el read model, la difusión 
 
 |Tema|Decisión|
 |-|-|
-|CQRS|Las escrituras actualizan PostgreSQL y luego el read model en Redis; las consultas de ambas vistas de la aplicación leen Redis (DD-04). Si Redis no responde, la consulta se resuelve en PostgreSQL y se informa igual la antigüedad del dato (QAS-06).|
-|Frescura|La cadena detección confirmada, guardado, recálculo, Redis y notificación se hace en el mismo proceso, para cumplir 5 s o menos desde la confirmación hasta la aplicación móvil (QAS-02).|
+|CQRS|Las escrituras actualizan el estado de los espacios y luego la disponibilidad por estacionamiento y zona, que es el read model que leen ambas vistas de la aplicación (DD-04). En el prototipo, ese read model se guarda en el esquema `occupancy` de PostgreSQL; cada respuesta informa la antigüedad del dato (QAS-06).|
+|Frescura|La cadena detección confirmada, guardado, recálculo y notificación se hace en el mismo proceso, para cumplir 5 s o menos desde la confirmación hasta la aplicación móvil (QAS-02).|
 |Propiedad de datos|Este contexto es el único que escribe en el esquema `occupancy` y en el read model. El historial de largo plazo pertenece a Analytics; aquí solo se conservan las fotos por minuto de 8 semanas y los pasos de 7 días. Prediction & Advisory no consulta a Analytics, porque Analytics ya depende de sus eventos y la consulta crearía un ciclo entre módulos que Spring Modulith rechaza.|
-|Multi-tenancy|`tenant_id` se guarda en todas las tablas, y las claves de Redis incluyen la institución. Las consultas filtran por el tenant del token.|
-|Tecnología|Módulo del monolito modular en Java 25 y Spring Boot 4, con el esquema `occupancy` de PostgreSQL y Redis, según DD-01 y DD-04.|
+|Multi-tenancy|`tenant_id` se guarda en todas las tablas. Las consultas y las suscripciones en tiempo real filtran por el tenant del token.|
+|Tecnología|Módulo del monolito modular en Java 25 y Spring Boot 4, con el esquema `occupancy` de PostgreSQL, según DD-01 y DD-04.|
 
 ### 5.4.6. Bounded Context Software Architecture Component Level Diagrams
 
-El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backend, organizado por capas. Muestra la entrada de las detecciones desde Parking Sensing y del layout desde Parking Configuration, el recálculo y la publicación de la disponibilidad, el read model en Redis con la suscripción en tiempo real de la aplicación, y las consultas de Prediction & Advisory y del módulo de composición a través de la fachada.
+El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backend, organizado por capas. Muestra la entrada de las detecciones desde Parking Sensing y del layout desde Parking Configuration, el recálculo y la publicación de la disponibilidad, el read model de disponibilidad con la suscripción en tiempo real de la aplicación, y las consultas de Prediction & Advisory y del módulo de composición a través de la fachada.
 
 #### Containers considerados
 
 | Container | Tecnología | Responsabilidad |
 |---|---|---|
 | Quadrapp Backend | Java 25, Spring Boot 4 (monolito modular) | Mantiene el estado de los espacios, la disponibilidad y el flujo. |
-| Base de datos | PostgreSQL (esquema `occupancy`) | Almacena el estado de los espacios y las zonas, los pasos, el historial reciente y las reconciliaciones. |
-| Read model de disponibilidad | Redis | Sirve la disponibilidad a ambas vistas de la aplicación, y difunde los cambios entre réplicas. |
+| Base de datos | PostgreSQL (esquema `occupancy`) | Almacena el estado de los espacios y las zonas, el read model de disponibilidad, los pasos, el historial reciente y las reconciliaciones. |
 
 #### Componentes del módulo Occupancy
 
 | Componente | Capa | Responsabilidad | Tecnología | Clases que lo componen |
 |---|---|---|---|---|
-| Occupancy Query Controller | Interface | Disponibilidad, estado de los espacios y flujo. | Spring MVC `@RestController` | OccupancyQueryController |
+| Occupancy Query Controller | Interface | Disponibilidad por estacionamiento, zona y nivel, estado de los espacios e historial por zona. | Spring MVC `@RestController` | OccupancyQueryController |
 | Occupancy Realtime Endpoint | Interface | Suscripción a los cambios de un estacionamiento. | Spring WebSocket, STOMP | OccupancyRealtimeEndpoint, StompRealtimeConfiguration |
 | Occupancy Facade | Interface | Open Host Service en proceso. | Spring bean | OccupancyFacade y las vistas `*View` |
 | Sensing Event Listener | Interface | Capa anticorrupción de los eventos de Parking Sensing. | `@ApplicationModuleListener` | SensingEventListener |
@@ -5634,7 +5650,7 @@ El diagrama descompone el módulo Occupancy dentro del contenedor Quadrapp Backe
 | Occupancy Query Handlers | Application | Casos de uso de lectura. | Spring `@Service` | Queries y Query Handlers |
 | Occupancy Aggregates | Domain | Reglas del estado, la disponibilidad y el flujo. | Java (dominio puro) | SpaceOccupancy, LotOccupancy, Value Objects y enumeraciones |
 | Occupancy Repositories | Infrastructure | Persistencia en el esquema `occupancy`. | Spring Data JPA, JDBC | *RepositoryAdapter, JdbcVehiclePassageRepository, JdbcOccupancySnapshotRepository |
-| Availability Read Model | Infrastructure | Read model y difusión entre réplicas. | Spring Data Redis, Pub/Sub | RedisAvailabilityReadModel |
+| Availability Read Model | Infrastructure | Mantiene la disponibilidad por estacionamiento y zona y avisa cada cambio al endpoint en tiempo real. | Spring Data JPA, STOMP | LotOccupancyRepositoryAdapter, ThrottledOccupancyBroadcaster |
 | Layout Reader Adapter | Infrastructure | Lee el layout publicado. | Adaptador Java | ConfigurationLayoutReaderAdapter |
 | Occupancy Event Publisher | Infrastructure | Publica `OccupancyUpdated` y `EntryExitRecorded`. | Eventos de aplicación de Spring | OccupancyEventPublisherAdapter |
 
@@ -5653,7 +5669,7 @@ El diagrama presenta los dos agregados con su entidad, Value Objects y enumeraci
 
 #### 5.4.7.2. Bounded Context Database Design Diagram
 
-El esquema `occupancy` de PostgreSQL separa el estado de cada espacio (`space_occupancy`) del estado del estacionamiento (`lot_occupancy` y `zone_occupancy`), igual que los agregados. `vehicle_passages` usa el `eventId` de Parking Sensing como clave para no registrar dos veces un paso, y `occupancy_snapshots` guarda el historial reciente por minuto. No hay claves foráneas hacia otros esquemas: la estructura del estacionamiento se referencia por identificador (CON-02). El read model de Redis no se incluye porque es una proyección que se reconstruye desde estas tablas.
+El esquema `occupancy` de PostgreSQL separa el estado de cada espacio (`space_occupancy`) del estado del estacionamiento (`lot_occupancy` y `zone_occupancy`), igual que los agregados. `vehicle_passages` usa el `eventId` de Parking Sensing como clave para no registrar dos veces un paso, y `occupancy_snapshots` y `zone_occupancy_snapshots` guardan el historial reciente por minuto del estacionamiento y de cada zona. No hay claves foráneas hacia otros esquemas: la estructura del estacionamiento se referencia por identificador (CON-02). El read model de Redis no se incluye porque es una proyección que se reconstruye desde estas tablas.
 
 ![Occupancy Database Design Diagram](./assets/capitulo-05/OccupancyDatabaseDesignDiagram.png)
 
@@ -5671,7 +5687,7 @@ Este Bounded Context soporta principalmente:
 - US13, US14 y US15 — Recibir asesoría de llegada (probabilidad de encontrar espacio, categoría y confianza) a partir del tiempo estimado de llegada (ETA).
 - US36 — Conocer la próxima disponibilidad cuando el estacionamiento está lleno.
 - TS07 — Servicio de predicción de ocupación con modelo principal y respaldo (FALLBACK).
-- TS02 — Es consumido por el módulo de composición (`GET /mobile/home`) para componer la pantalla de inicio.
+- TS02 y TS17 — Aporta la saturación prevista al modelo de lectura de la vista de operación (`GET /api/v1/parking-lots/{parkingLotId}/overview`); la pantalla de inicio de la app consulta directamente la ocupación, los pronósticos y la asesoría.
 - US35 — Regenerar los pronósticos cuando se registra o se cancela un evento del campus.
 
 
@@ -5738,8 +5754,8 @@ La siguiente tabla resume las clases e interfaces principales requeridas por Pre
 | ForecastScheduler | Interface | Dispara de forma periódica la generación de pronósticos. | Command Handler dependencies | generateForecasts() |
 | CampusEventListener | Interface | Consumer de los eventos `CampusEventProvided` y `CampusEventCancelled` de Parking Configuration. | Event Handler dependency | on() |
 | CampusEventChangedEventHandler | Application | Event Handler que decide si un evento del campus obliga a regenerar los pronósticos. | Dependencies | handle() |
-| ArrivalAdviceRequest | Interface | Representación de la solicitud de asesoría. Solo admite dos campos. | lotId, etaMinutes | — |
-| ForecastResponse | Interface | Representación del pronóstico entregado al cliente. | lotId, horizon, expectedOccupancyPct, confidence, method, generatedAt, validUntil, saturation, serverTime | — |
+| ArrivalAdviceRequest | Interface | Representación de la solicitud de asesoría. Solo admite dos campos. | parkingLotId, etaMinutes | — |
+| ForecastResponse | Interface | Representación del pronóstico entregado al cliente. | parkingLotId, horizon, expectedOccupancyPct, confidence, method, generatedAt, validUntil, saturation, serverTime | — |
 | ArrivalAdviceResponse | Interface | Representación de la asesoría entregada al cliente. | etaMinutes, probabilityOfSpace, category, confidence, horizonUsed, generatedAt, serverTime | — |
 | NextAvailabilityResponse | Interface | Representación de la próxima disponibilidad entregada al cliente. | available, minMinutes, maxMinutes, reason, serverTime | — |
 | ForecastRepositoryAdapter | Infrastructure | Implementa la persistencia de pronósticos sobre la tabla `prediction.forecasts`. | Persistence dependency | save(), findById(), findLatest(), findLatestByLot() |
@@ -6123,7 +6139,7 @@ Methods
 16. La próxima disponibilidad solo se estima cuando no hay espacios libres; un espacio sin dato (UNKNOWN) nunca cuenta como libre.
 17. Si el estacionamiento está lleno y no hubo salidas en la ventana de flujo, se informa NO_EXITS y no se estima. Si las hubo, el rango se calcula como `ventana / salidas`, ampliado por `rangeSpread`, con un mínimo de 1 minuto.
 18. La asesoría y la próxima disponibilidad se calculan en cada solicitud y no se persisten.
-19. El servidor recibe solo `lotId` y `etaMinutes`; nunca recibe, guarda ni registra coordenadas ni trayectos.
+19. El servidor recibe solo `parkingLotId` y `etaMinutes`; nunca recibe, guarda ni registra coordenadas ni trayectos.
 20. Todo acceso se realiza dentro de la institución del usuario autenticado.
 21. El contexto no modifica el estado de Occupancy, no procesa señales de sensores y no calcula las métricas de precisión que muestra Analytics.
 
@@ -6149,14 +6165,14 @@ Methods
 
 |Nombre|Tipo de retorno|Visibilidad|Descripción|
 |-|-|-|-|
-|getForecast(lotId: UUID, horizon: Integer)|`ResponseEntity<ForecastResponse>`|Public|`GET /api/v1/forecasts?lotId={lotId}&horizon={15,30,45,60}`. Un pronóstico vencido se devuelve igual; el cliente compara `validUntil` con `serverTime`.|
-|getNextAvailability(lotId: UUID)|`ResponseEntity<NextAvailabilityResponse>`|Public|`GET /api/v1/forecasts/{lotId}/next-availability`. Devuelve el rango o el motivo de no estimación.|
+|getForecast(parkingLotId: UUID, horizon: Integer)|`ResponseEntity<ForecastResponse>`|Public|`GET /api/v1/parking-lots/{parkingLotId}/forecasts?horizon={15,30,45,60}`. Un pronóstico vencido se devuelve igual; el cliente compara `validUntil` con `serverTime`.|
+|getNextAvailability(parkingLotId: UUID)|`ResponseEntity<NextAvailabilityResponse>`|Public|`GET /api/v1/parking-lots/{parkingLotId}/forecasts/next-availability`. Devuelve el rango o el motivo de no estimación.|
 
 Respuesta de `getForecast`:
 
 ```json
 {
-  "lotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "horizon": 30, "expectedOccupancyPct": 86.5,
+  "parkingLotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "horizon": 30, "expectedOccupancyPct": 86.5,
   "confidence": { "value": 0.72, "level": "MEDIUM" }, "method": "PRIMARY_MODEL",
   "generatedAt": "2026-03-10T13:41:05.120Z", "validUntil": "2026-03-10T14:11:05.120Z",
   "saturation": { "expectedAt": "2026-03-10T14:02:00Z", "pct": 90 }, "serverTime": "2026-03-10T13:44:12.400Z"
@@ -6174,7 +6190,7 @@ Respuesta de `getForecast`:
 
 |Nombre|Categoría|Descripción|
 |-|-|-|
-|ArrivalAdviceController|Controller (REST)|Recibe `lotId` y `etaMinutes` y devuelve la asesoría de llegada.|
+|ArrivalAdviceController|Controller (REST)|Recibe `parkingLotId` y `etaMinutes` y devuelve la asesoría de llegada.|
 
 Attributes
 
@@ -6191,7 +6207,7 @@ Methods
 Solicitud y respuesta:
 
 ```json
-{ "lotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "etaMinutes": 20 }
+{ "parkingLotId": "7c1f2b0e-5a3d-4c61-9f0e-2b6a1d8e4c10", "etaMinutes": 20 }
 
 { "etaMinutes": 20, "probabilityOfSpace": 0.64, "category": "LIMITED",
   "confidence": { "value": 0.55, "level": "MEDIUM" }, "horizonUsed": 30,
@@ -6250,8 +6266,8 @@ Methods
 
 |Nombre|Categoría|Atributos|Descripción|
 |-|-|-|-|
-|ArrivalAdviceRequest|Request DTO|lotId, etaMinutes|Entrada de la asesoría; no admite otros campos.|
-|ForecastResponse|Response DTO|lotId, horizon, expectedOccupancyPct, confidence, method, modelVersion, generatedAt, validUntil, saturation, serverTime|Pronóstico entregado al cliente.|
+|ArrivalAdviceRequest|Request DTO|parkingLotId, etaMinutes|Entrada de la asesoría; no admite otros campos.|
+|ForecastResponse|Response DTO|parkingLotId, horizon, expectedOccupancyPct, confidence, method, modelVersion, generatedAt, validUntil, saturation, serverTime|Pronóstico entregado al cliente.|
 |ArrivalAdviceResponse|Response DTO|etaMinutes, probabilityOfSpace, category, confidence, horizonUsed, generatedAt, serverTime|Asesoría entregada al cliente.|
 |NextAvailabilityResponse|Response DTO|available, minMinutes, maxMinutes, reason, serverTime|Próxima disponibilidad entregada al cliente.|
 
@@ -6379,7 +6395,7 @@ El modelo no es un servicio web: se entrena fuera del backend y se ejecuta dentr
 |Publicación|El trabajo exporta el modelo con `skl2onnx` como `model-vN.onnx`, junto con un metadato que declara la versión, la fecha, el orden de las variables y el MAE por horizonte. `OnnxModelRunner` carga la versión más reciente sin reiniciar el backend.|
 |Respaldo|Sin modelo cargado o ante un error de inferencia, se aplica la regla 6 con confianza LOW.|
 
-Cuando una corrida termina, el backend publica en `/topic/parking-lots/{lotId}/forecasts` un aviso de que hay pronósticos nuevos. La app vuelve a pedir la asesoría de llegada con el último tiempo estimado, descontando los minutos transcurridos, sin volver a calcular la ruta.
+Cuando una corrida termina, el backend publica en `/topic/parking-lots/{parkingLotId}/forecasts` un aviso de que hay pronósticos nuevos. La app vuelve a pedir la asesoría de llegada con el último tiempo estimado, descontando los minutos transcurridos, sin volver a calcular la ruta.
 
 ### 5.5.6. Bounded Context Software Architecture Component Level Diagrams
 
@@ -6399,7 +6415,7 @@ El diagrama descompone el módulo Prediction & Advisory dentro del contenedor Qu
 | Componente | Capa | Responsabilidad | Tecnología | Clases que lo componen |
 |---|---|---|---|---|
 | Forecast Query Controller | Interface | Recibe consultas de pronóstico y próxima disponibilidad. | Spring MVC `@RestController` | ForecastQueryController, ForecastResponse, NextAvailabilityResponse |
-| Arrival Advice Controller | Interface | Recibe `lotId` y `etaMinutes`. | Spring MVC `@RestController` | ArrivalAdviceController, ArrivalAdviceRequest, ArrivalAdviceResponse |
+| Arrival Advice Controller | Interface | Recibe `parkingLotId` y `etaMinutes`. | Spring MVC `@RestController` | ArrivalAdviceController, ArrivalAdviceRequest, ArrivalAdviceResponse |
 | Prediction Advisory Facade | Interface | Punto de entrada de los casos de uso para los controladores REST. | Spring bean | PredictionAdvisoryFacade |
 | Forecast Scheduler | Interface | Dispara la generación periódica. | Spring `@Scheduled` | ForecastScheduler |
 | Campus Event Listener | Interface | Recibe los eventos del campus y solicita la regeneración. | `@ApplicationModuleListener` | CampusEventListener, CampusEventChangedEventHandler |
@@ -6793,10 +6809,10 @@ Los resultados se agrupan por estacionamiento, horizonte (15, 30, 45 y 60 minuto
 
 |Método y ruta|Respuesta|
 |-|-|
-|`GET /api/v1/analytics/occupancy?lotId={lotId}&from={from}&to={to}&zoneId={zoneId}`|200 con la ocupación agregada por hora y por día; 400 si el rango es inválido.|
-|`GET /api/v1/analytics/peak-hours?lotId={lotId}&from={from}&to={to}`|200 con los períodos de mayor ocupación; si el historial no alcanza, lo indica y no devuelve horas pico (regla 12).|
-|`GET /api/v1/analytics/demand-patterns?lotId={lotId}&from={from}&to={to}`|200 con la ocupación promedio por día de la semana y franja horaria.|
-|`GET /api/v1/analytics/prediction-accuracy?lotId={lotId}&from={from}&to={to}`|200 con el MAE y el porcentaje dentro del margen por horizonte y versión del modelo.|
+|`GET /api/v1/analytics/occupancy?parkingLotId={parkingLotId}&from={from}&to={to}&zoneId={zoneId}`|200 con la ocupación agregada por hora y por día; 400 si el rango es inválido.|
+|`GET /api/v1/analytics/peak-hours?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con los períodos de mayor ocupación; si el historial no alcanza, lo indica y no devuelve horas pico (regla 12).|
+|`GET /api/v1/analytics/demand-patterns?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con la ocupación promedio por día de la semana y franja horaria.|
+|`GET /api/v1/analytics/prediction-accuracy?parkingLotId={parkingLotId}&from={from}&to={to}`|200 con el MAE y el porcentaje dentro del margen por horizonte y versión del modelo.|
 
 
 **Ámbito institucional de las consultas:**
@@ -7493,10 +7509,10 @@ La siguiente tabla resume las clases e interfaces principales de Notifications. 
 | NotificationSubscriptionRepository, NotificationPreferencesRepository, NotificationRuleRepository, NotifiedConditionRepository, DeviceRegistrationRepository, NotificationRepository | Domain | Repository. Abstracciones de persistencia de cada agregado. | — | save(), findById(), findBy…(), deleteByUser(), lastSentAt(), findRetryable() |
 | SubscriptionCreated, SubscriptionCancelled, PreferenceUpdated, NotificationRuleConfigured, DeviceTokenInvalidated, UserNotificationDelivered, PushSent, NotificationSkipped | Domain | Domain Events publicados. | Ver 5.7.1 | — |
 | *Command y *CommandHandler | Application | Casos de uso de escritura: suscripciones, preferencias, dispositivos, reglas, generación, envío y reintento de alertas. | Dependencies | handle() |
-| *Query y *QueryHandler | Application | Casos de uso de lectura: suscripciones, preferencias, reglas e historial. | Dependencies | handle() |
+| *Query y *QueryHandler | Application | Casos de uso de lectura: suscripciones, preferencias y reglas. | Dependencies | handle() |
 | SaturationPredictedEventHandler, LowAvailabilityEventHandler, StaleDataEventHandler, CampusEventChangedEventHandler, RoleAssignedEventHandler | Application | Event Handlers. Identifican a los destinatarios de cada tipo de alerta y ejecutan `RaiseAlertCommand` o `CloseConditionCommand`. | Dependencies | handle() |
 | PushSender, NotificationMessageCatalog, ParkingLotDirectory, OccupancyReader, IdentityContext, NotificationEventPublisher, Clock | Application | Puertos de salida. | — | Ver 5.7.3 |
-| SubscriptionController, PreferencesController, DeviceController, RuleController, HistoryController | Interface | Controllers REST. | Handler dependencies | Ver 5.7.2 |
+| SubscriptionController, PreferencesController, DeviceController, RuleController | Interface | Controllers REST. | Handler dependencies | Ver 5.7.2 |
 | PredictionEventConsumer, OccupancyEventConsumer, SensingEventConsumer, ConfigurationEventConsumer, IamEventConsumer, NotificationRetryScheduler | Interface | Consumers de los eventos de los demás módulos y proceso programado de reintentos. | Handler dependencies | on(), retryFailedNotifications() |
 | *RepositoryAdapter | Infrastructure | Implementan los repositorios sobre el esquema `notifications`. | Persistence dependency | save(), find…() |
 | PushGatewayAdapter, MessageCatalogAdapter, ParkingLotDirectoryAdapter, OccupancyReaderAdapter, IdentityContextAdapter, NotificationEventPublisherAdapter | Infrastructure | Implementaciones de los puertos de salida. | Integration dependencies | Ver 5.7.4 |
@@ -7808,7 +7824,7 @@ Los atributos de cada evento salen solo de datos que el agregado ya guarda o que
 
 ### 5.7.2. Interface Layer
 
-La Interface Layer expone las capacidades de Notifications a las vistas del conductor y de operación de la aplicación móvil, recibe los eventos de Prediction & Advisory, Occupancy, Parking Sensing, Parking Configuration e IAM, y dispara el proceso programado de reintentos. Recibe solicitudes o eventos, valida su forma, los transforma en Commands o Queries y delega en la Application Layer. No contiene reglas de negocio. Las rutas HTTP requieren una sesión vigente: el usuario, la institución y el rol se toman del token validado por la capa de seguridad del backend (`UserIdentityProvided`), de modo que las respuestas incluyen solo los datos del propio usuario (CON-08). El idioma de la solicitud (en_US o es_419) se toma de su encabezado `Accept-Language`, con en_US por defecto.
+La Interface Layer expone las capacidades de Notifications a las vistas del conductor y de operación de la aplicación móvil, recibe los eventos de Prediction & Advisory, Occupancy, Parking Sensing, Parking Configuration e IAM, y dispara el proceso programado de reintentos. Recibe solicitudes o eventos, valida su forma, los transforma en Commands o Queries y delega en la Application Layer. No contiene reglas de negocio. Las rutas HTTP, salvo la eliminación de un token de dispositivo, requieren una sesión vigente: el usuario, la institución y el rol se toman del token validado por la capa de seguridad del backend (`UserIdentityProvided`), de modo que las respuestas incluyen solo los datos del propio usuario (CON-08). El idioma de la solicitud (en_US o es_419) se toma de su encabezado `Accept-Language`, con en_US por defecto.
 
 **Controllers REST**
 
@@ -7816,14 +7832,15 @@ La Interface Layer expone las capacidades de Notifications a las vistas del cond
 |-|-|-|-|
 |SubscriptionController|`POST /api/v1/notification-subscriptions`|Envía `CreateSubscriptionCommand`; 201 con la suscripción creada; 404 si el estacionamiento no pertenece a la institución del usuario|TS12, US33|
 |SubscriptionController|`GET /api/v1/notification-subscriptions`|Ejecuta `GetSubscriptionsQuery`; 200 con las suscripciones del usuario|US33 (ruta propuesta)|
-|SubscriptionController|`DELETE /api/v1/notification-subscriptions/{id}`|Envía `CancelSubscriptionCommand`; 204; conserva las demás suscripciones|US33 (ruta propuesta)|
+|SubscriptionController|`DELETE /api/v1/notification-subscriptions/{subscriptionId}`|Envía `CancelSubscriptionCommand`; 204; conserva las demás suscripciones|US33 (ruta propuesta)|
 |PreferencesController|`PUT /api/v1/notification-preferences`|`PreferenceUpdated`: envía `UpdatePreferencesCommand`; 200 y aplicación a los envíos posteriores; 400 si incluye un tipo no dirigido a conductores|TS12, US24|
 |PreferencesController|`GET /api/v1/notification-preferences`|Ejecuta `GetPreferencesQuery`; 200 con las preferencias actuales|US24 (ruta propuesta)|
-|DeviceController|`POST /api/v1/notification-devices`|Envía `RegisterDeviceCommand` con el token FCM, la plataforma (ANDROID o IOS) y el idioma de la solicitud; 201 si registra el token, 200 si ya existía y lo actualiza|US33, escenario 2 (ruta propuesta)|
-|DeviceController|`DELETE /api/v1/notification-devices/{token}`|Envía `DeregisterDeviceCommand`; 204. La aplicación móvil la invoca al cerrar sesión|US02, CON-07 (ruta propuesta)|
-|RuleController|`PUT /api/v1/notification-rules`|`NotificationRuleConfigured`: envía `ConfigureNotificationRuleCommand`; 200 con la regla guardada; 403 si el rol no es ADMIN|Canvas (ruta propuesta)|
-|RuleController|`GET /api/v1/notification-rules?parkingLotId={lotId}`|Ejecuta `GetNotificationRulesQuery`; 200 con las reglas del estacionamiento|US40|
-|HistoryController|`GET /api/v1/notifications`|`NotificationHistoryProvided`: ejecuta `GetNotificationHistoryQuery`; 200 con el historial de notificaciones del usuario|Canvas (ruta propuesta)|
+|DeviceController|`POST /api/v1/device-tokens`|Envía `RegisterDeviceCommand` con el token FCM, la plataforma (ANDROID o IOS) y el idioma de la solicitud; 201 si registra el token, 200 si ya existía y lo actualiza|US33, escenario 2 (ruta propuesta)|
+|RuleController|`GET /api/v1/parking-lots/{parkingLotId}/notification-rules`|Ejecuta `GetNotificationRulesQuery`; 200 con la regla de cada tipo de alerta del estacionamiento (habilitada e intervalo mínimo); 403 si el rol no es ADMIN; 404 si el estacionamiento no pertenece a la institución|US40|
+|RuleController|`PUT /api/v1/parking-lots/{parkingLotId}/notification-rules`|`NotificationRuleConfigured`: reemplaza el conjunto de reglas del estacionamiento y envía un `ConfigureNotificationRuleCommand` por cada tipo de alerta del cuerpo; 200 con las reglas guardadas; 400 si un valor no es válido; 403 si el rol no es ADMIN; 404 si el estacionamiento no pertenece a la institución. El umbral de disponibilidad limitada es un parámetro de operación del estacionamiento y se cambia con `PATCH /api/v1/parking-lots/{parkingLotId}`|US40|
+|DeviceController|`DELETE /api/v1/device-tokens/{token}`|Envía `DeregisterDeviceCommand`; 204. Ruta pública, porque el token del dispositivo es el secreto; la aplicación móvil la invoca al cerrar sesión|US02, CON-07 (ruta propuesta)|
+
+Las alertas se entregan solo como notificaciones push, por lo que la API no expone un historial de notificaciones; los registros de `Notification` sirven para la deduplicación y los reintentos.
 
 **Event Consumers**
 
@@ -7856,7 +7873,7 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |UpdatePreferencesCommand|userId, tenantId, enabled, enabledTypes|UpdatePreferencesCommandHandler|NotificationPreferencesRepository, NotificationEventPublisher, Clock|US24, TS12|
 |RegisterDeviceCommand|userId, tenantId, role, token, platform, locale|RegisterDeviceCommandHandler|DeviceRegistrationRepository, Clock|US33|
 |DeregisterDeviceCommand|userId, token|DeregisterDeviceCommandHandler|DeviceRegistrationRepository|US02, CON-07|
-|ConfigureNotificationRuleCommand|tenantId, parkingLotId, alertType, enabled, minIntervalMinutes|ConfigureNotificationRuleCommandHandler|NotificationRuleRepository, NotificationEventPublisher, Clock|Canvas|
+|ConfigureNotificationRuleCommand|tenantId, parkingLotId, alertType, enabled, minIntervalMinutes|ConfigureNotificationRuleCommandHandler|NotificationRuleRepository, NotificationEventPublisher, Clock|US40|
 |RaiseAlertCommand|tenantId, parkingLotId, type, recipients (userId y segmento), conditionKey, messageParams, occurredAt|RaiseAlertCommandHandler|NotificationPreferencesRepository, NotificationRuleRepository, NotifiedConditionRepository, NotificationRepository, DeviceRegistrationRepository, NotificationMessageCatalog, ParkingLotDirectory, AlertPolicy, DeduplicationPolicy, DispatchNotificationCommandHandler, NotificationEventPublisher, Clock|US23, US24, US33|
 |CloseConditionCommand|conditionKey o (parkingLotId, type)|CloseConditionCommandHandler|NotifiedConditionRepository, Clock|US23|
 |DispatchNotificationCommand|notificationId|DispatchNotificationCommandHandler|NotificationRepository, DeviceRegistrationRepository, PushSender, NotificationEventPublisher, Clock|US23, TS12, DD-07|
@@ -7869,7 +7886,6 @@ La Application Layer coordina los casos de uso: carga los agregados, invoca sus 
 |GetSubscriptionsQuery|userId|GetSubscriptionsQueryHandler|`List<SubscriptionView>`|
 |GetPreferencesQuery|userId|GetPreferencesQueryHandler|PreferencesView|
 |GetNotificationRulesQuery|tenantId, parkingLotId|GetNotificationRulesQueryHandler|`List<NotificationRuleView>`|
-|GetNotificationHistoryQuery|userId|GetNotificationHistoryQueryHandler|`List<NotificationView>` (`NotificationHistoryProvided`)|
 
 **Event Handlers**
 
