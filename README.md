@@ -11546,27 +11546,30 @@ Recomendación: Evaluar para el Sprint 2 un resumen de las horas de mayor demand
 
 ## 7.4. Video About-the-Product. 
 
-El video About-the-Product presenta Quadrapp mediante un recorrido por la aplicación móvil desde la experiencia de sus usuarios: el problema de no saber si habrá espacio al llegar al campus. El recorrido va desde el acceso con correo institucional y la consulta de disponibilidad hasta la predicción por horizontes de 15, 30, 45 y 60 minutos con su nivel de confianza, y termina con las herramientas de operación, analítica y configuración. El video tiene una duración total de 06:05 y también está incrustado en la Landing Page.
+El video About-the-Product presenta Quadrapp desde la experiencia de sus usuarios: el problema de no saber si habrá espacio al llegar al campus, la propuesta de valor y un recorrido por la aplicación móvil para ambos segmentos, desde la consulta de disponibilidad hasta la predicción por horizontes de 15, 30, 45 y 60 min y la operación del estacionamiento. Cierra con una entrevista de validación, en la que un conductor de la comunidad educativa revisa la Landing Page y la aplicación móvil y comenta qué entiende, qué no hace el producto y qué le resultó confuso. El video dura 13 minutos y 22 segundos; la tabla siguiente indica el inicio de cada sección.
 
 ![AboutTheProduct-Quadrapp](assets/capitulo-07/AboutTheProduct_Quadrapp.jpg)
 
-**Enlace del video (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQD80jXSJCv2SJWKcubVlS9ZARKI2YEMoZPrXG30ZnlyRMk?e=79NLL5)
+| Inicio | Sección |
+| --- | --- |
+| 00:00:00 | Portada: Integra Labs, Quadrapp y datos del curso |
+| 00:00:05 | Acceso a la aplicación: pantalla de bienvenida "Anticipa tu llegada al campus", ingreso con correo institucional y código de verificación |
+| 00:00:30 | Consulta de disponibilidad: pantalla principal "¿Encontraré espacio al llegar?" con la probabilidad de encontrar espacio (82 %), tiempo de llegada, espacios libres y nivel de confianza |
+| 00:00:55 | Ingreso del tiempo de llegada: selector "¿En cuántos minutos llegas?" y consulta de disponibilidad para ese horizonte |
+| 00:01:10 | Predicción por horizontes: pantalla "Llegas en 27 min" con las probabilidades a 15, 30, 45 y 60 minutos y su nivel de confianza |
+| 00:01:35 | Recorrido por sedes, zonas y sótanos (disponibilidad por zona y por espacio), y configuración de alertas y preferencias de notificación |
+| 00:02:42 | Panel del administrador/operador: operación de turno (aforo, saturación prevista y alertas), gestión de estacionamientos, zonas y espacios, y accesos vehiculares con configuración del estacionamiento |
+| 00:03:35 | Analítica y precisión: ocupación real vs. pronóstico, precisión del pronóstico por horizonte (84 %) y exportación de reportes en PDF o CSV |
+| 00:04:35 | Dispositivos: salud de la red de sensores, incidencias del gateway y sensores, y reporte de problemas |
+| 00:05:35 | Sección "Más": calendario del campus, dominios institucionales e invitación de administradores y operadores al equipo |
+| 00:06:10 | Validación con usuario: presentación de la entrevista |
+| 00:06:14 | Entrevista: revisión de la Landing Page |
+| 00:08:44 | Entrevista: uso de la aplicación móvil y comentarios finales |
 
-**Enlace del video (Youtube):** [https://youtu.be/J5McKSZXYkY?si=5Y9NdYY3wXWvi5Z7](https://youtu.be/J5McKSZXYkY?si=5Y9NdYY3wXWvi5Z7)
-
-**Pauta de secuencias:**
-
-| Tiempo | Secuencia |
-|---|---|
-| 00:00 - 00:30 | Acceso a la aplicación: pantalla de bienvenida "Anticipa tu llegada al campus", ingreso con correo institucional y código de verificación. |
-| 00:30 - 00:55 | Consulta de disponibilidad: pantalla principal "¿Encontraré espacio al llegar?" con la probabilidad de encontrar espacio (82 %), tiempo de llegada, espacios libres y nivel de confianza. |
-| 00:55 - 01:10 | Ingreso del tiempo de llegada: selector "¿En cuántos minutos llegas?" y consulta de disponibilidad para ese horizonte. |
-| 01:10 - 01:35 | Predicción por horizontes: pantalla "Llegas en 27 min" con las probabilidades a 15, 30, 45 y 60 minutos y su nivel de confianza. |
-| 01:35 - 02:42 | Recorrido por sedes, zonas y sótanos (disponibilidad por zona y por espacio), y configuración de alertas y preferencias de notificación. |
-| 02:42 - 03:35 | Panel del administrador/operador: operación de turno (aforo, saturación prevista y alertas), gestión de estacionamientos, zonas y espacios, y accesos vehiculares con configuración del estacionamiento. |
-| 03:35 - 04:35 | Analítica y precisión: ocupación real vs. pronóstico, precisión del pronóstico por horizonte (84 %) y exportación de reportes en PDF o CSV. |
-| 04:35 - 05:35 | Dispositivos: salud de la red de sensores, incidencias del gateway y sensores, y reporte de problemas. |
-| 05:35 - 06:05 | Sección "Más": calendario del campus, dominios institucionales e invitación de administradores y operadores al equipo. |
+| Versión | Enlace |
+| --- | --- |
+| Microsoft Stream | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQASVtUfqz3oRJT9CiZ_3LwaAfRVS0Xz8HyqL3pLzKaPXag](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQASVtUfqz3oRJT9CiZ_3LwaAfRVS0Xz8HyqL3pLzKaPXag) |
+| YouTube | [https://youtu.be/MiXk_jPeWRU](https://youtu.be/MiXk_jPeWRU) |
 
 ---
 
@@ -11626,11 +11629,25 @@ En conjunto, Quadrapp cuenta con una versión integrada de sus principales produ
 
 ## Video About-the-Team
 
-En esta sección se presenta a los integrantes del equipo, quienes exponen sus responsabilidades, actividades y roles desempeñados durante el desarrollo de Quadrapp. El video tiene una duración total de 08:29.
+El video About-the-Team abre con un resumen del proceso de trabajo de Integra Labs narrado en voz en off: el equipo, la coordinación virtual, las entrevistas con usuarios, el diseño con Domain-Driven Design y el modelo C4, la organización con Scrum y la entrega continua. Ese resumen se acompaña con material real del proyecto: el archivo de Figma, las contribuciones en GitHub, una entrevista del Hito 1, el Context Map, el diagrama de contenedores C4, el tablero de Trello y el flujo de despliegue en GitHub Actions. Después, cada integrante se presenta ante cámara y describe su participación en el desarrollo de Quadrapp. El video dura 9 minutos y 21 segundos; la tabla siguiente indica el inicio de cada sección.
 
 ![AboutTheTeam-Quadrapp](assets/capitulo-07/AboutTheTeam_Quadrapp.png)
 
-**Enlace del video (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQC8IOrjFOVyTIV2yvOkoe6jAdnMcjUo-314UZz80Vhi_4A?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mV7jor)
+| Inicio | Sección |
+| --- | --- |
+| 00:00:00 | Portada: Integra Labs, Quadrapp y datos del curso |
+| 00:00:05 | Resumen del proceso de trabajo (voz en off) |
+| 00:00:57 | Sulca Sanchez, Piero Angel |
+| 00:02:08 | Melgarejo Gomez, Marcia Victoria |
+| 00:04:32 | Nanfuñay Liza, Pedro Jesus |
+| 00:06:00 | Bejarano Martinez, Alvaro Leandro |
+| 00:07:14 | Becerra Tejeda, Alessandra Nicole |
+| 00:09:16 | Cierre |
+
+| Versión | Enlace |
+| --- | --- |
+| Microsoft Stream | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQB1f8TUc9-0Qp0HFXixyBqdAd43K4ATfDuvaNv6iyNphSU](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQB1f8TUc9-0Qp0HFXixyBqdAd43K4ATfDuvaNv6iyNphSU) |
+| YouTube | [https://youtu.be/uULrpdWm8vU](https://youtu.be/uULrpdWm8vU) |
 
 **Enlace del video (YouTube):** [https://youtu.be/CN0aCElCHSs](https://youtu.be/CN0aCElCHSs)
 
