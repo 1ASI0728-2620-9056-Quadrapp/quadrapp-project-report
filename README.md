@@ -306,6 +306,15 @@ El informe se elabora de forma colaborativa en el repositorio [https://github.co
       - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
       - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
       - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+    - [7.2.2. Sprint 2](#722-sprint-2)
+      - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+      - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+      - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+      - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+      - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
+      - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
+      - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
+      - [7.2.2.8. Team Collaboration Insights during Sprint](#7228-team-collaboration-insights-during-sprint)
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -9034,37 +9043,67 @@ Los user flows muestran, sobre los mock-ups, el camino que sigue un usuario para
 
 ## 6.5. Applications Prototyping
 
-El prototipo de Quadrapp se elaboró en Figma a partir de los mock-ups y permite navegar por las pantallas principales de cada tipo de usuario: el conductor y el administrador de universidad en la aplicación móvil, y el administrador de plataforma en la consola web. Las interacciones del prototipo se definieron con criterios que se apoyan directamente en los sistemas de navegación de la sección 6.2.5, de modo que cada transición del prototipo corresponde a un elemento de navegación ya descrito y a una necesidad concreta del usuario: anticipar la disponibilidad antes de llegar al campus, supervisar la operación del turno o dar de alta una universidad.
+El prototipo interactivo de Quadrapp se elaboró en Figma a partir de los mock-ups definidos en la sección anterior, con el propósito de representar los principales recorridos de navegación y validar la interacción de los usuarios con las funcionalidades propuestas antes de su implementación.
 
-| Criterio de interacción | Cómo se aplica en el prototipo | Relación con el sistema de navegación (6.2.5) |
-|---|---|---|
-| **Visibilidad del estado en tiempo real** | Los espacios se muestran como Libre, Ocupada o Sin datos; cada consulta indica la antigüedad del dato y avisa cuando está desactualizado o cuando una predicción tiene confianza baja. En la vista de administración, la capacidad, los espacios libres, ocupados y desconocidos, el flujo y la saturación prevista se actualizan sin recargar la pantalla. | **Indicadores de estado** y **Retroalimentación visual** de la vista del conductor; **Dashboard de operación** de la vista de administración. |
-| **Retroalimentación inmediata** | Cada acción produce una respuesta visible: la sección seleccionada queda resaltada y la información cambia en cuanto el usuario elige otro estacionamiento, zona u horizonte. | **Retroalimentación visual** y **Selector de horizonte** del conductor; **Estado de la sección activa** del administrador. |
-| **Consistencia** | Las tres vistas usan los mismos colores, etiquetas de estado y componentes definidos en las guías de estilo (6.1), y cada aplicación mantiene un único punto de navegación principal visible en todas sus pantallas. | **Menú inferior (tab bar)** del conductor, **Barra de navegación** del administrador y **Barra lateral** de la consola web. |
-| **Revelación progresiva** | La información se presenta de lo general a lo específico, sin mostrar todo al mismo tiempo: del estacionamiento a sus zonas y de la zona a sus espacios; en la administración, de la institución al espacio; en la consola web, el alta se divide en tres pasos. | **Navegación jerárquica** de ambas vistas de la aplicación móvil (Inicio → Elegir estacionamiento → Zonas → Zona → Mapa o lista de espacios, e Institución → Estacionamiento → Zona → Nivel → Espacio) y **Alta de universidad** de la consola web. |
-| **Prevención de errores** | El prototipo limita las opciones a valores válidos y advierte antes de que el usuario actúe con información incompleta: el selector de horizonte solo ofrece 15, 30, 45 y 60 minutos, la asesoría de llegada avisa "Activa tu ubicación para ver la asesoría de llegada" si falta el permiso, y el alta de universidad valida que ningún dominio pertenezca a otra universidad antes de crearla. | **Selector de horizonte** e **Indicadores de estado** del conductor; **Alta de universidad** de la consola web. |
-| **Acceso contextual con pocos pasos** | Las acciones aparecen junto a la información a la que se refieren: "Cómo llegar" se abre desde la predicción, la configuración de un estacionamiento incluye su distribución y las notificaciones push llevan directamente a la pantalla relacionada con la alerta. | **Navegación contextual** de ambas vistas de la aplicación móvil y **Ficha de universidad** de la consola web. |
+El diseño contempla dos aplicaciones: la aplicación móvil, que incorpora las vistas del conductor y del administrador universitario, y la consola web de plataforma, destinada al personal de Integra Labs responsable del aprovisionamiento y supervisión de las instituciones.
 
-Con estos criterios, el prototipo permite validar el recorrido principal de cada aplicación antes de su implementación. A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+Los criterios de interacción se definieron considerando las necesidades de cada tipo de usuario, las Style Guidelines de la sección 6.1 y los sistemas de navegación establecidos en la sección 6.2.5. De esta manera, se busca mantener la consistencia visual, facilitar la comprensión de la información y reducir la cantidad de pasos necesarios para realizar las principales actividades.
 
-**Aplicación móvil (vista del conductor y vista de administración)**
+<br>
+
+**Criterios de interacción y relación con el sistema de navegación:**
+
+| Criterio de interacción | Aplicación en el prototipo | Relación con Navigation Systems (6.2.5) |
+| --- | --- | --- |
+| Visibilidad del estado del sistema | La interfaz diferencia los espacios libres, ocupados y desconocidos, e informa la antigüedad de los datos y el nivel de confianza de los pronósticos. | Indicadores de estado, retroalimentación visual y dashboard de operación. |
+| Retroalimentación inmediata | Cada acción presenta una respuesta visual que permite identificar la opción seleccionada, los cambios de información y el resultado de una operación. | Selector de horizonte, estado de la sección activa y navegación contextual. |
+| Consistencia | Las aplicaciones mantienen los colores, componentes, etiquetas y convenciones de interacción establecidos en las guías de estilo. | Menú inferior de la aplicación móvil, barra de navegación de administración y barra lateral de la consola web. |
+| Revelación progresiva | La información se organiza desde una vista general del estacionamiento hasta sus zonas, niveles y espacios. El aprovisionamiento de instituciones se divide en pasos consecutivos. | Navegación jerárquica y flujo de alta de instituciones. |
+| Prevención de errores | Se presentan opciones válidas, mensajes de advertencia, validaciones y restricciones según el contexto de cada operación. | Selector de horizonte, indicadores de estado y formularios de aprovisionamiento. |
+| Acceso contextual | Las acciones se ubican junto a la información relacionada, reduciendo desplazamientos innecesarios entre pantallas. | Navegación contextual, ficha de universidad y acceso a información desde las notificaciones. |
+
+Estos criterios permiten establecer una relación directa entre los requerimientos funcionales, la arquitectura de información y los recorridos representados en los prototipos.
+
+A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+
+**Prototipo de la Aplicación móvil**
+
+El prototipo de la aplicación móvil representa la experiencia de los conductores de la comunidad educativa y del personal encargado de la administración de los estacionamientos universitarios.
+
+La vista del conductor permite recorrer el proceso de autenticación institucional, consulta de estacionamientos, visualización de disponibilidad por zonas, consulta de pronósticos, asesoría de llegada y configuración de alertas.
+
+La vista de administración permite representar el monitoreo de ocupación, la configuración de estacionamientos y sus espacios, la supervisión de dispositivos IoT, el registro de incidencias y la consulta de información histórica.
+
+Ambas vistas mantienen una navegación adaptada a dispositivos móviles, con información organizada según las responsabilidades y necesidades de cada usuario.
 
 *[Pendiente del equipo: captura del video del prototipo de la aplicación móvil.]*
 
-Link de video (Microsoft Stream): *[Pendiente del equipo]*
+Enlace: *[Pendiente del equipo]*
 
-**Consola web de plataforma**
+<br>
+
+**Prototipo de la consola web de plataforma**
+
+El prototipo de la consola web de plataforma representa las actividades realizadas por el equipo de Integra Labs para incorporar nuevas instituciones a Quadrapp y supervisar su configuración general.
+
+El recorrido contempla la autenticación del administrador de plataforma, la consulta de instituciones registradas, el proceso de alta de una universidad, la configuración y verificación de dominios institucionales, la invitación de su primer administrador y la consulta de los recursos asociados a cada institución.
+
+La navegación utiliza una barra lateral que permite acceder a las secciones principales y mantener visible el contexto de la operación. Los formularios organizan las actividades de aprovisionamiento mediante pasos consecutivos, facilitando la revisión de los datos y reduciendo errores durante el registro.
+
 
 *[Pendiente del equipo: captura del video del prototipo de la consola web de plataforma.]*
 
-Link de video (Microsoft Stream): *[Pendiente del equipo]*
+Enlace: *[Pendiente del equipo]*
+
+<br>
 
 **Recorrido general del prototipo**
 
-En el siguiente video se muestra el recorrido de los tres tipos de usuario en una sola grabación.
+Se presenta una grabación que reúne los principales recorridos de los tres tipos de usuario de Quadrapp, permitiendo visualizar la relación entre las aplicaciones y sus funcionalidades.
+
 ![Prototype](./assets/capitulo-07/prototype_video.png)
 
-Link de video: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+Enlace: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCYMPmvdWVGQ4Q_u47g2kRoAZ9bkfNsJLMCFGAqq43Dkc8?e=a50PmE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 # Capítulo VII: Product Implementation, Validation & Deployment
 
@@ -10958,7 +10997,7 @@ La sección 7.2.1.6 conserva el detalle de los endpoints publicados en el Sprint
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
-En el Sprint 2 se publicó la primera versión de todos los productos digitales de Quadrapp salvo el instalador de la aplicación móvil. La release de los Web Services (release PR #25, commit `9aec5ad`) se desplegó de forma automática con el workflow `backend-image` de GitHub Actions: la ejecución 47076149467 pasó las etapas de prueba, imagen y despliegue en unos 6 minutos.
+En el Sprint 2 se consolidó el despliegue de los productos digitales de Quadrapp, incorporando la consola web de plataforma, el gateway edge, el modelo de predicción entrenado y la distribución de la aplicación móvil mediante un instalador APK. Los Web Services se actualizaron mediante el workflow `backend-image` de GitHub Actions, correspondiente a la release PR #25 y al commit `9aec5ad`. La ejecución 47076149467 completó satisfactoriamente las etapas de pruebas, construcción de la imagen y despliegue en aproximadamente seis minutos.
 
 **Web Services, broker MQTT, base de datos y gateway edge.** La instancia EC2 `quadrapp-prod` descrita en la sección 7.2.1.7 ejecuta ahora con Docker Compose los contenedores `caddy`, `backend`, `mosquitto`, `postgres` y `edge`. Caddy publica el gateway edge con HTTPS en [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io), y el edge publica las lecturas en el broker MQTT de la misma instancia. El modelo de predicción `model-v1` se monta en el contenedor del backend, que lo carga al iniciar.
 
@@ -10983,7 +11022,7 @@ La siguiente tabla resume los puntos de acceso de los productos desplegados al c
 | WebSocket STOMP | `wss://api.54-198-188-252.sslip.io/ws` |
 | Broker MQTT con TLS | `mqtt.54-198-188-252.sslip.io:8883` |
 | Gateway edge | [https://edge.54-198-188-252.sslip.io](https://edge.54-198-188-252.sslip.io) |
-| Aplicación móvil (APK) | *[Pendiente del equipo]* |
+| Aplicación móvil (APK) | [https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk](https://github.com/1ASI0728-2620-9056-Quadrapp/quadrapp-frontend-mobile/releases/latest/download/quadrapp.apk) |
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
@@ -11397,7 +11436,7 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 1. El trabajo realizado respalda el problema planteado para los conductores de la comunidad educativa. Las tres entrevistas exploratorias con conductores (sección 2.2.2) muestran que los participantes no conocen la disponibilidad antes de llegar, recurren a la intuición o a consultas por WhatsApp y han experimentado retrasos asociados con el tráfico, las colas o la búsqueda de un espacio. Estos resultados sustentan la necesidad de ofrecer información oportuna antes y durante el desplazamiento. Sin embargo, todavía no demuestran que la predicción reduzca el tiempo de búsqueda, ya que esta hipótesis requiere la implementación y evaluación de la solución.
 
-2. En el segmento de administradores, la entrevista exploratoria de la sección 2.2.2, la única de este segmento en esa etapa, evidencia una gestión principalmente reactiva: la ocupación se estima mediante la experiencia, reportes de las tranqueras y revisiones de cámaras, mientras que los registros se consolidan manualmente al terminar el turno. Este resultado respalda la utilidad potencial de una vista de administración que reúna la ocupación actual, la saturación prevista y el análisis histórico. Las dos entrevistas de validación con administradores de la sección 7.3 amplían esta evidencia (punto 11), pero en total se entrevistó a dos administradores, uno de ellos en ambas etapas, por lo que el hallazgo todavía no puede generalizarse a otras instituciones.
+2. Durante la etapa de investigación inicial, se realizó una entrevista a un administrador de estacionamientos universitarios, en la que se identificó que la gestión de la ocupación se realiza principalmente mediante la experiencia del personal, los reportes de las tranqueras y la revisión de cámaras. Además, se observó que la información se consolida de forma manual, lo que dificulta anticiparse a situaciones de alta demanda. Posteriormente, se realizaron dos entrevistas de validación con administradores, uno de los cuales también participó en la etapa inicial. Estos resultados respaldan la necesidad de contar con una herramienta que centralice la información y facilite la toma de decisiones, aunque se requiere ampliar la cantidad de participantes para conocer la realidad de otras instituciones.
 
 3. Las evidencias obtenidas respaldan parcialmente los supuestos de Lean UX relacionados con la incertidumbre, la necesidad de anticipación y el valor de conocer la disponibilidad esperada al momento de llegada. Los criterios de éxito definidos, como reducir en 20 % el tiempo de búsqueda, alcanzar 80 % de precisión, lograr que 60 % de los conductores consulte la predicción y mantener más de 95 % de disponibilidad de datos, permanecen como metas por validar. Tampoco se ha comprobado todavía la adopción regular del dashboard ni la disposición de una institución para implementar un piloto.
 
@@ -11415,7 +11454,7 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 10. El primer sprint de implementación convirtió el diseño en productos desplegados. De las 14 historias planificadas (45 story points), 10 se completaron y 4 quedaron en curso, entre ellas la autenticación (TS01), que pasa al siguiente sprint. La Landing Page está publicada en Netlify y los Web Services, el broker MQTT y la base de datos corren en una instancia EC2 de AWS que se actualiza automáticamente con cada merge a `main`, después de que pasan las 256 pruebas automatizadas de los niveles unitario, de integración y de aceptación.
 
-11. Las entrevistas de validación (sección 7.3) respaldan la comprensión de la propuesta. En las cinco sesiones, tres con conductores y dos con administradores de estacionamientos, los participantes entendieron qué hace Quadrapp y qué no hace. Los conductores interpretaron la asesoría de llegada como la probabilidad de encontrar espacio al llegar y no solo como la disponibilidad actual, y calificaron su confianza en la información entre 3 y 4 sobre 5. En el segmento de administradores, Mario Josue Grandez Salvador priorizaría la ocupación actual por zonas y el estado de los accesos, y consideró que las predicciones de 30 a 60 minutos le permitirían organizar al personal antes de que las áreas se saturen. Así, el segmento de administradores pasó de una entrevista exploratoria a dos sesiones de validación. Estas respuestas reflejan comprensión y preferencia declarada sobre un prototipo, no uso real, por lo que los Business Outcomes siguen pendientes de validar.
+11. Las cinco entrevistas de validación, realizadas a tres conductores y dos administradores de estacionamientos, permitieron conocer la percepción de los usuarios sobre la propuesta de Quadrapp. Los conductores comprendieron la diferencia entre consultar la disponibilidad actual y conocer la disponibilidad estimada al momento de su llegada. Por otro lado, los administradores valoraron la posibilidad de monitorear la ocupación por zonas, supervisar los accesos y anticiparse a periodos de alta demanda mediante los pronósticos. Si bien los resultados fueron favorables, todavía es necesario evaluar el uso de la solución en un entorno real para determinar su impacto en la experiencia de los conductores y en la gestión de los estacionamientos.
 
 12. La evaluación heurística identificó diez problemas de usabilidad, ninguno crítico: uno de severidad 3, seis de severidad 2 y el resto de severidad 1. Los más relevantes se refieren a la claridad de las alertas cuando una zona está llena, a destacar la zona con mayor probabilidad de encontrar espacio y a explicar el margen de error de las predicciones, lo que confirma que la confianza en la estimación es tan importante como la estimación misma. Estas mejoras se recogen en las recomendaciones de esta sección.
 
@@ -11423,17 +11462,26 @@ El video About-the-Product presenta Quadrapp desde la experiencia de sus usuario
 
 14. MQTT es el mecanismo que desacopla los dispositivos del backend. Es un protocolo ligero de publicación y suscripción, adecuado para dispositivos con pocos recursos y redes inestables: el gateway publica en un broker con QoS 1 y sesión persistente, de modo que las lecturas publicadas durante una desconexión no se pierden, y el backend las consume como suscriptor sin depender de cada dispositivo (CON-05 y DD-02; ver 4.1.4 y 4.3.3). El backend consume con una suscripción compartida, por lo que, al agregar réplicas, cada lectura se procesa en una sola de ellas, y la idempotencia del consumidor absorbe los duplicados que QoS 1 puede generar (ver 4.1.4 y 5.3). En el Sprint 1 se implementó la ingesta del backend mediante una suscripción compartida de MQTT 5 (ver 7.2.1.3) y se desplegó el broker Mosquitto con conexiones cifradas por TLS en el puerto 8883 (ver 7.2.1.7).
 
-15. La predicción con modelos de aprendizaje automático es lo que diferencia a Quadrapp de un tablero de ocupación actual: la asesoría de llegada responde si el conductor encontrará espacio cuando llegue, a partir de su tiempo estimado de llegada. El diseño define un modelo `HistGradientBoostingRegressor` por horizonte de 15 a 60 minutos, entrenado en Python con scikit-learn, exportado a ONNX y ejecutado dentro del backend con ONNX Runtime, sin un servicio web adicional (DD-05 y DD-10; ver 4.1.4 y 5.5). Como todavía no existe historial del campus, el entrenamiento se plantea con datos públicos de sensores de la ciudad de Melbourne, y la confianza de cada horizonte se deriva de su error absoluto medio (ver 5.5.4). Cuando no hay un modelo cargado o el historial no es suficiente, el backend aplica una heurística estadística de respaldo, el promedio histórico de la misma franja horaria, con confianza baja, de modo que el conductor siempre recibe una estimación y sabe cuánto confiar en ella (ver 5.5.1). En el estado actual todavía no se ha publicado un modelo entrenado para producción, por lo que los pronósticos se generan con esta heurística y la meta de 80 % de precisión sigue sin evaluarse. Además, el tiempo estimado de llegada se calcula en el dispositivo y el servidor recibe solo los minutos (ver 4.2.5), lo que permite personalizar la asesoría sin tratar la ubicación del conductor.
+15. La incorporación de modelos de aprendizaje automático constituye uno de los principales elementos diferenciadores de Quadrapp, al permitir estimar la ocupación futura de los estacionamientos y proporcionar asesoría de llegada a los conductores. Durante el Sprint 2 se entrenó el modelo de predicción `model-v1` utilizando Python y scikit-learn, se exportó al formato ONNX y se incorporó al despliegue de los Web Services mediante ONNX Runtime. El modelo permite generar pronósticos para horizontes de 15, 30, 45 y 60 minutos, manteniendo una heurística estadística de respaldo cuando el modelo o los datos disponibles no permiten generar una estimación confiable. Si bien la implementación y carga del modelo constituyen un avance técnico, todavía es necesario evaluar su precisión con información histórica obtenida de un estacionamiento universitario real para determinar el cumplimiento de la meta del 80 % establecida en el proyecto.
 
-En conjunto, Quadrapp cuenta con una primera versión desplegada de sus productos digitales, una suite de pruebas automatizadas que protege cada despliegue, una validación inicial de su propuesta con ambos segmentos y una arquitectura que integra IoT, MQTT y predicción con aprendizaje automático de forma desacoplada. Las hipótesis de impacto y los criterios cuantitativos, como reducir en 20 % el tiempo de búsqueda o alcanzar 80 % de precisión en la predicción, todavía no se consideran alcanzados: requieren instalar sensores físicos, publicar un modelo entrenado y probar el producto en un piloto en un entorno universitario real.
+16. Durante el segundo sprint se logró integrar los principales componentes de Quadrapp, desde la generación de lecturas mediante el nodo sensor simulado hasta su procesamiento en los Web Services a través del gateway y el protocolo MQTT. Esta integración permitió registrar información de ocupación y comprobar la comunicación entre los diferentes componentes de la arquitectura. Los resultados obtenidos demuestran la viabilidad técnica de la solución en un entorno de pruebas, aunque todavía es necesario validar su funcionamiento con dispositivos físicos instalados en un estacionamiento universitario.
+
+17. La incorporación de pruebas automatizadas y procesos de integración y despliegue continuo contribuyó a mejorar la calidad y estabilidad del software. Durante el desarrollo, la cantidad de pruebas aprobadas del backend aumentó de 256 a 317, complementándose con pruebas en la aplicación móvil, la consola web y el gateway. Esto permitió verificar las reglas de negocio, detectar errores durante la implementación y reducir el riesgo de introducir fallos al incorporar nuevas funcionalidades.
+
+18. El desarrollo de Quadrapp permitió materializar una propuesta tecnológica que integra Internet de las Cosas, aplicaciones de software, analítica de datos y aprendizaje automático para abordar la problemática de los estacionamientos universitarios. La implementación y el despliegue de sus principales componentes representan un avance significativo respecto al diseño inicial. Sin embargo, el cumplimiento de los objetivos relacionados con la reducción del tiempo de búsqueda, la precisión de las predicciones y la mejora de la gestión operativa deberá comprobarse mediante el uso de la solución en condiciones reales.
+
+En conjunto, Quadrapp cuenta con una versión integrada de sus principales productos digitales, sustentada en una arquitectura de monolito modular que incorpora tecnologías IoT, comunicación mediante MQTT, servicios REST, analítica histórica y predicción de ocupación mediante aprendizaje automático. El desarrollo incremental, las pruebas automatizadas, el despliegue continuo y las entrevistas de validación permitieron fortalecer la coherencia entre los requerimientos, el diseño arquitectónico y la implementación. No obstante, los objetivos cuantitativos relacionados con la reducción del tiempo de búsqueda, la precisión de los pronósticos y la disponibilidad de los datos todavía requieren una evaluación mediante un piloto con sensores físicos, información histórica del campus y usuarios reales.
 
 ### Recomendaciones
 
 1. Realizar un piloto en un estacionamiento universitario con sensores físicos instalados para medir los criterios de éxito del Lean UX: la reducción de 20 % del tiempo de búsqueda, el 80 % de precisión, el 60 % de conductores que consultan la predicción y más de 95 % de disponibilidad de datos.
-2. Entrenar el modelo de predicción con el historial del propio campus durante el piloto, publicarlo con su error absoluto medio por horizonte y reemplazar la heurística de respaldo solo en los horizontes en los que el modelo la supere (ver 5.5.4).
+2. Evaluar y recalibrar el modelo de predicción `model-v1` utilizando información histórica obtenida de un estacionamiento universitario real durante el piloto. Comparar su desempeño con la heurística de respaldo y registrar el error absoluto medio por horizonte, con el propósito de mejorar progresivamente la confiabilidad de las estimaciones y verificar el cumplimiento de los criterios de precisión establecidos.
 3. Desplegar el gateway de borde en el campus, conectarlo con el broker MQTT según DD-02 y probar el firmware en hardware real, además de la simulación en Wokwi.
 4. Ampliar las entrevistas del segmento de administradores a otras instituciones, hasta contar con tres a cinco por segmento, y repetir la validación con el producto en uso.
 5. Incorporar al backlog las mejoras de la evaluación heurística (ver 7.3.3): alertas más claras cuando una zona está llena, destacar la zona con mayor probabilidad de encontrar espacio y explicar el margen de error de las predicciones.
+6. Continuar mejorando la experiencia de usuario de las aplicaciones de Quadrapp, priorizando la facilidad de navegación, la claridad de los indicadores y la presentación de la información sobre ocupación y disponibilidad. Asimismo, realizar pruebas de usabilidad con conductores y administradores que permitan identificar dificultades de interacción y adaptar las interfaces a sus necesidades.
+7. Realizar pruebas de carga, rendimiento y recuperación ante fallos que permitan evaluar el comportamiento de Quadrapp frente a un mayor número de usuarios, dispositivos IoT y estacionamientos conectados simultáneamente. Los resultados de estas pruebas permitirán identificar posibles limitaciones de la infraestructura y establecer mejoras que faciliten la incorporación de nuevas instituciones.
+8. Establecer un plan de mantenimiento preventivo y seguridad que contemple la supervisión de los dispositivos IoT, el monitoreo de los servicios desplegados, la actualización de dependencias, las copias de seguridad de la base de datos y la revisión periódica de los permisos de acceso. De esta manera, se podrá favorecer la continuidad operativa de la solución y proteger la información gestionada por cada institución.
 
 ## Video About-the-Team
 
@@ -11521,3 +11569,6 @@ Los artefactos elaborados en herramientas en línea pueden consultarse en los si
 | Entrega | Enlace al video |
 | --- | --- |
 | Primer Hito | [https://youtu.be/4N4Y5rLdgGs](https://youtu.be/4N4Y5rLdgGs) |
+| Trabajo Parcial (TB1) | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423711_upc_edu_pe/IQCvqMVzsFLxTLwy21AnsAQyAXaDY_jHaCDW7p7QEGXtStM?e=bIobde&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Tercer Hito | No aplica |
+| Trabajo Final (TB2) | No aplica |
