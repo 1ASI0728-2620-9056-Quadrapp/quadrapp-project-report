@@ -94,7 +94,8 @@
 | 3.23 | 2026-12-03 | Nanfuñay Liza, Pedro Jesus | Corrección y ampliación de las conclusiones y recomendaciones según la retroalimentación del docente, considerando los resultados del Sprint 2, la integración de tecnologías emergentes, las pruebas automatizadas y las oportunidades de mejora de la solución. |
 | 3.24 | 2026-12-03 | Nanfuñay Liza, Pedro Jesus | Actualización de la sección Applications Prototyping (6.5), detallando los criterios de interacción, su relación con los sistemas de navegación y los recorridos de los prototipos de la aplicación móvil y la consola web de plataforma. |
 | 3.25 | 2026-12-03 | Nanfuñay Liza, Pedro Jesus | Revisión y actualización del contenido del informe, incluyendo la incorporación del Sprint 2 en la tabla de contenido y la mejora de la descripción de las evidencias de despliegue de los productos digitales. |
-
+| 3.26 | 2026-12-03 | Becerra Tejeda, Alessandra Nicole | Actualización del Video About-the-Product (7.4): reemplazo de la pauta de secuencias con los tiempos y el contenido reales del video (acceso, consulta de disponibilidad, predicción por horizontes de 15, 30, 45 y 60 minutos, panel del administrador, analítica, dispositivos y gestión del equipo), incorporación de su duración total y enlace a Microsoft Stream. |
+| 3.27 | 2026-12-03 | Becerra Tejeda, Alessandra Nicole | Actualización del Video About-the-Team (7.X): incorporación de la pauta de secuencias con los tiempos reales de la presentación de cada integrante y enlace a Youtube (duración total de 08:29). |
 
 # Project Report Collaboration Insights
 
