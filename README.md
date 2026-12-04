@@ -11301,7 +11301,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Estudiante de Ingeniería Industrial en la Universidad de Lima y conductora |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alessandra Becerra |
-| Material mostrado | Landing Page implementada y mockups de la aplicación móvil (Figma) |
+| Material mostrado | Landing Page implementada y mockups de la aplicación móvil y web (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQDQieJCKwc7T6BFmjytYKCKAcD_KHd4h57nT9Z6X8m0nnE?e=qzN1EO](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQDQieJCKwc7T6BFmjytYKCKAcD_KHd4h57nT9Z6X8m0nnE?e=qzN1EO) |
 | Duración | 07:06 min|
 | Inicio | 02:46 min |
@@ -11334,7 +11334,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Estudiante de la universidad|
 | Fecha y medio | 14/11/2026, por Meet |
 | Entrevistador | Marcia Melgarejo |
-| Material mostrado | Landing Page implementada y mockups de la aplicación móvil (Figma) |
+| Material mostrado | Landing Page implementada y mockups de la aplicación móvil y web (Figma) |
 | Enlace de la grabación | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231c505_upc_edu_pe/IQCHrJezy4eRQIhReiU2Fwi_AUv8nfkHKsuAE2_skWO1FyM?e=1koyWg&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D|
 | Duración | 07:08 min |
 | Inicio | 00:00 min |
@@ -11367,7 +11367,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Estudiante de Universidad |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Pedro Nanfuñay |
-| Material mostrado | Landing Page implementada y mockups de la aplicación móvil (Figma) |
+| Material mostrado | Landing Page implementada y mockups de la aplicación móvil y web (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQCfzEqqTbcoR668ZzHOfyC0AeDJjfN6pcPOeWBd-xhcZDk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L1V1AN](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQCfzEqqTbcoR668ZzHOfyC0AeDJjfN6pcPOeWBd-xhcZDk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L1V1AN)|
 | Duración | 07:30 min |
 | Inicio | 00:00 min |
@@ -11388,7 +11388,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil y web(Figma) |
 | Enlace de la grabación | ([https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQB3tVunDqVIR6o_FmzECahJAfQn4sZGw_IVoGNi_QDE-Kg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=FKDGSl) |
 | Duración | 06:19 min |
 | Inicio | 02:57 min |
@@ -11405,7 +11405,7 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
 | Fecha y medio | 14/11/2026, por Zoom |
 | Entrevistador | Alvaro Bejarano |
-| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil (Figma) |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil y web (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIWtXv9gD2TJ8L5FR7tbKpAernrxfeBUhTJJGi-6Z5BxA?e=JuuwhA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIWtXv9gD2TJ8L5FR7tbKpAernrxfeBUhTJJGi-6Z5BxA?e=JuuwhA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | Duración | 06:24 min |
 | Inicio | 02:46 min |
@@ -11420,6 +11420,9 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Edad | 23 años |
 | Distrito de residencia | Callao |
 | Ocupación y vínculo con la universidad | Encargado de estacionamientos |
+| Fecha y medio | 03/12/2026, por Zoom |
+| Entrevistador | Alvaro Bejarano |
+| Material mostrado | Landing Page implementada y wireframes y wireflows de la vista de administración de la aplicación móvil y web (Figma) |
 | Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQCcz3jx_r2fSqqCIY3mxbqMAfaP2tj_0UsvgmTHfMIrIvw?e=XbwLMj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQCcz3jx_r2fSqqCIY3mxbqMAfaP2tj_0UsvgmTHfMIrIvw?e=XbwLMj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | Duración | 05:56 min |
 | Inicio | 02:22 min |
