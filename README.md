@@ -11069,7 +11069,7 @@ En el Sprint 2 la aplicación móvil incorporó la vista del administrador y del
 
 *[Pendiente del equipo: captura del nodo sensor en Wokwi]*
 
-Video de la navegación lograda en el Sprint 2: *[Pendiente del equipo]*
+Video de la navegación lograda en el Sprint 2: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQChBXgTj-ddTK-WCYSUdiubAZww9NAJryHRo6Lb7CUooPw?e=iylwW3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQChBXgTj-ddTK-WCYSUdiubAZww9NAJryHRo6Lb7CUooPw?e=iylwW3)
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
