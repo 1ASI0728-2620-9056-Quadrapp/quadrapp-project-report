@@ -11412,6 +11412,8 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Captura | <img src="assets/capitulo-07/entrevistadovalidacionangel.jpeg" alt="Captura de la entrevista de validación a Angel Jesus Lazo Panduro" width="500"/> |
 | Resumen | El entrevistado entendió correctamente el propósito de Quadrapp y consideró que la herramienta sería útil para conocer la disponibilidad de estacionamientos y anticipar las condiciones al momento de llegar a la universidad. Calificó su utilidad con 4 sobre 5, ya que le permitiría decidir si adelanta su llegada o cambia de zona cuando existan pocas probabilidades de encontrar un espacio. Además, valoró la posibilidad de visualizar la ocupación de las diferentes zonas y contar con predicciones que faciliten su decisión. Respecto a la interfaz, sugirió resaltar con mayor claridad las zonas con mayor disponibilidad e incluir una explicación sobre el margen de error de las predicciones, para comprender mejor qué tan confiable es la información mostrada. |
 
+**Entrevista de validación 6**
+
 | Campo | Información |
 | --- | --- |
 | Nombres y apellidos | Valentino Sandoval Paiva |
