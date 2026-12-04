@@ -96,6 +96,7 @@
 | 3.25 | 2026-12-03 | Nanfuñay Liza, Pedro Jesus | Revisión y actualización del contenido del informe, incluyendo la incorporación del Sprint 2 en la tabla de contenido y la mejora de la descripción de las evidencias de despliegue de los productos digitales. |
 | 3.26 | 2026-12-03 | Becerra Tejeda, Alessandra Nicole | Actualización del Video About-the-Product (7.4): reemplazo de la pauta de secuencias con los tiempos y el contenido reales del video (acceso, consulta de disponibilidad, predicción por horizontes de 15, 30, 45 y 60 minutos, panel del administrador, analítica, dispositivos y gestión del equipo), incorporación de su duración total y enlace a Microsoft Stream. |
 | 3.27 | 2026-12-03 | Becerra Tejeda, Alessandra Nicole | Actualización del Video About-the-Team (7.X): incorporación de la pauta de secuencias con los tiempos reales de la presentación de cada integrante y enlace a Youtube (duración total de 08:29). |
+| 3.28 | 2026-12-03 | Becerra Tejeda, Alessandra Nicole | Corrección de Execution Evidence for Sprint Review (7.2.2.5) según la retroalimentación del docente: incorporación del enlace al video de navegación de la consola web de plataforma lograda en el Sprint 2 y del despliegue de la primera versión de los productos digitales. |
 
 # Project Report Collaboration Insights
 
@@ -11067,7 +11068,10 @@ En el Sprint 2 la aplicación móvil incorporó la vista del administrador y del
   </tr>
 </table>
 
-*[Pendiente del equipo: captura del nodo sensor en Wokwi]*
+**Vista del nodo sensor en Wokwi**
+
+<td><img src="assets/capitulo-07/sprint2-wokwi.jpeg" alt="Wokwi" width="200"/></td>
+
 
 Video de la navegación lograda en el Sprint 2: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQChBXgTj-ddTK-WCYSUdiubAZww9NAJryHRo6Lb7CUooPw?e=iylwW3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202318947_upc_edu_pe/IQChBXgTj-ddTK-WCYSUdiubAZww9NAJryHRo6Lb7CUooPw?e=iylwW3)
 
