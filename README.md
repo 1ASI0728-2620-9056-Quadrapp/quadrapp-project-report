@@ -1229,6 +1229,20 @@ Cada entrevista se registró en video y se documenta con los datos del entrevist
 | Captura | <img src="assets/capitulo-02/entrevista-mario-grandes.png" alt="Captura de la entrevista a Mario Grandez" width="500"/> |
 | Resumen | Encargado del estacionamiento de un campus universitario. Su función principal durante el turno es monitorear el flujo vehicular, supervisar al personal en las tranqueras y resolver los cuellos de botella en las horas punta. Conoce la disponibilidad de espacios por experiencia y mirando los reportes básicos de las tranqueras, que describe como poco confiables porque se actualizan con lentitud. El registro de ingresos lo realiza el personal de seguridad de forma manual y él arma los reportes diarios en una hoja de cálculo al finalizar el día. Relata que el lunes a las 8 de la mañana el estacionamiento estuvo cerca de llenarse: lo detectó revisando cámaras, se comunicó con los vigilantes para desviar vehículos hacia zonas alternas y, aunque la situación fue caótica, evitaron el bloqueo de la vía principal. Identifica como problema recurrente las filas en las tranqueras durante el cambio de hora de las 8 de la mañana, y lo atribuye a la falta de visibilidad en tiempo real sobre qué zonas tienen espacios libres. En el inicio de ciclo, los exámenes y los eventos masivos el flujo se dispara alrededor de un 50 por ciento: se preparan asignando más personal, pero carecen de datos históricos para dimensionar cuántos vehículos llegarán. La semana previa a la entrevista falló la lectora de una tranquera principal y debieron operarla manualmente durante 45 minutos hasta que soporte técnico reinició el sistema. Al preguntarle qué información le haría falta, responde que una plataforma analítica capaz de predecir la demanda y anticipar cuántos vehículos llegarán por hora, para organizar los accesos sin depender de suposiciones. |
 
+**Entrevista 2**
+
+| Campo | Información |
+| --- | --- |
+| Nombres y apellidos | Angel Jesus Lazo Panduro |
+| Edad | 24 años |
+| Distrito de residencia | Lince |
+| Ocupación y vínculo con la universidad | Encargado de estacionamientos |
+| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQBhoGyu1JvTTLyMT_hc9nIGAW-1vimPtJidnBcparH9VmA?e=POew3n&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQBhoGyu1JvTTLyMT_hc9nIGAW-1vimPtJidnBcparH9VmA?e=POew3n&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración | 02:30 min |
+| Inicio | 00:08 min |
+| Captura | <img src="assets/capitulo-02/entrevista-angel-lazo.png" alt="Captura de la entrevista a Angel Jesus Lazo Panduro" width="500"/> |
+| Resumen | Encargado de estacionamientos de una universidad, cuya función principal es supervisar el flujo vehicular, controlar los ingresos y salidas y verificar el correcto funcionamiento de los accesos. Durante su turno, monitorea la disponibilidad de espacios mediante los registros de entrada y salida y la información proporcionada por el personal, aunque no siempre cuenta con datos exactos en tiempo real. El registro de vehículos se realiza de manera manual, lo que dificulta mantener la información centralizada y actualizada. Entre los problemas más frecuentes identifica la congestión en horas punta y la llegada de conductores cuando el estacionamiento está próximo a llenarse. Durante el inicio de ciclo, los exámenes y eventos universitarios, la demanda aumenta considerablemente, por lo que es necesario reforzar el personal para controlar los accesos y evitar congestiones. Asimismo, cuando ocurre una falla en los equipos, se continúa registrando manualmente los ingresos y salidas, aunque esto vuelve más lento el proceso. Finalmente, considera que disponer de información sobre la ocupación en tiempo real y contar con predicciones de cuándo se llenará el estacionamiento permitiría organizar mejor al personal y gestionar los accesos de manera más eficiente. |
+
 ### 2.2.3. Análisis de entrevistas
 
 Esta sección analiza, para cada segmento objetivo, las características objetivas y subjetivas identificadas en las entrevistas que sustentan la construcción de los arquetipos. El análisis se apoya en los registros de la sección anterior y se actualizará con el sustento porcentual correspondiente a medida que se completen las entrevistas de cada segmento.
@@ -9664,6 +9678,8 @@ Al cierre del Sprint 1, la Landing Page está publicada en Netlify y la aplicaci
     <td></td>
   </tr>
 </table>
+
+Video sprint 1: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAjBZwKKX7ERaW7mV1mn8aBAaZJ22D9blIqc-Myeha9bgo?e=pykFSo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAjBZwKKX7ERaW7mV1mn8aBAaZJ22D9blIqc-Myeha9bgo?e=pykFSo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 #### 7.2.1.6. Services Documentation Evidence for Sprint Review
 
