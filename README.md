@@ -1243,6 +1243,20 @@ Cada entrevista se registró en video y se documenta con los datos del entrevist
 | Captura | <img src="assets/capitulo-02/entrevistaangel.png" alt="Captura de la entrevista a Angel Jesus Lazo Panduro" width="500"/> |
 | Resumen | Encargado de estacionamientos de una universidad, cuya función principal es supervisar el flujo vehicular, controlar los ingresos y salidas y verificar el correcto funcionamiento de los accesos. Durante su turno, monitorea la disponibilidad de espacios mediante los registros de entrada y salida y la información proporcionada por el personal, aunque no siempre cuenta con datos exactos en tiempo real. El registro de vehículos se realiza de manera manual, lo que dificulta mantener la información centralizada y actualizada. Entre los problemas más frecuentes identifica la congestión en horas punta y la llegada de conductores cuando el estacionamiento está próximo a llenarse. Durante el inicio de ciclo, los exámenes y eventos universitarios, la demanda aumenta considerablemente, por lo que es necesario reforzar el personal para controlar los accesos y evitar congestiones. Asimismo, cuando ocurre una falla en los equipos, se continúa registrando manualmente los ingresos y salidas, aunque esto vuelve más lento el proceso. Finalmente, considera que disponer de información sobre la ocupación en tiempo real y contar con predicciones de cuándo se llenará el estacionamiento permitiría organizar mejor al personal y gestionar los accesos de manera más eficiente. |
 
+**Entrevista 3**
+
+| Campo | Información |
+| --- | --- |
+| Nombres y apellidos | Valentino Sandoval Paiva |
+| Edad | 23 años |
+| Distrito de residencia | Callao |
+| Ocupación y vínculo con la universidad | Encargado de estacionamientos |
+| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIjuuLjUYDQ5a4nNaQEjTLAQcavSt3EwGaIaQzfaga1qM?e=mEQvdT&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQAIjuuLjUYDQ5a4nNaQEjTLAQcavSt3EwGaIaQzfaga1qM?e=mEQvdT&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración | 02:11 min |
+| Inicio | 00:08 min |
+| Captura | <img src="assets/capitulo-02/entrevistavalentino1.png" alt="Captura de la entrevista a Valentino Sandoval Paiva" width="500"/> |
+| Resumen | Encargado de estacionamientos universitarios, responsable de supervisar el funcionamiento del estacionamiento, controlar el ingreso y salida de vehículos y apoyar al personal durante los horarios de mayor demanda. Actualmente, conoce la disponibilidad de espacios mediante los reportes del personal y los registros de entrada y salida, aunque no siempre cuenta con información exacta en tiempo real. Identifica como problemas frecuentes la acumulación de vehículos en los accesos y la llegada de conductores cuando quedan pocos espacios disponibles. Durante el inicio de ciclo, los exámenes y los eventos universitarios, la demanda aumenta y resulta más complicado organizar al personal debido a la falta de información anticipada. Asimismo, menciona que cuando falla algún equipo deben continuar trabajando mediante verificaciones manuales. Considera que conocer la ocupación en tiempo real y contar con predicciones de demanda permitiría organizar mejor al personal y evitar congestiones. |
+
 ### 2.2.3. Análisis de entrevistas
 
 Esta sección analiza, para cada segmento objetivo, las características objetivas y subjetivas identificadas en las entrevistas que sustentan la construcción de los arquetipos. El análisis se apoya en los registros de la sección anterior y se actualizará con el sustento porcentual correspondiente a medida que se completen las entrevistas de cada segmento.
@@ -11397,6 +11411,18 @@ El entrevistador muestra primero la sección de la Landing Page dirigida a insti
 | Inicio | 02:46 min |
 | Captura | <img src="assets/capitulo-07/entrevistadovalidacionangel.jpeg" alt="Captura de la entrevista de validación a Angel Jesus Lazo Panduro" width="500"/> |
 | Resumen | El entrevistado entendió correctamente el propósito de Quadrapp y consideró que la herramienta sería útil para conocer la disponibilidad de estacionamientos y anticipar las condiciones al momento de llegar a la universidad. Calificó su utilidad con 4 sobre 5, ya que le permitiría decidir si adelanta su llegada o cambia de zona cuando existan pocas probabilidades de encontrar un espacio. Además, valoró la posibilidad de visualizar la ocupación de las diferentes zonas y contar con predicciones que faciliten su decisión. Respecto a la interfaz, sugirió resaltar con mayor claridad las zonas con mayor disponibilidad e incluir una explicación sobre el margen de error de las predicciones, para comprender mejor qué tan confiable es la información mostrada. |
+
+| Campo | Información |
+| --- | --- |
+| Nombres y apellidos | Valentino Sandoval Paiva |
+| Edad | 23 años |
+| Distrito de residencia | Callao |
+| Ocupación y vínculo con la universidad | Encargado de estacionamientos |
+| Enlace de la grabación | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQCcz3jx_r2fSqqCIY3mxbqMAfaP2tj_0UsvgmTHfMIrIvw?e=XbwLMj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202311640_upc_edu_pe/IQCcz3jx_r2fSqqCIY3mxbqMAfaP2tj_0UsvgmTHfMIrIvw?e=XbwLMj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración | 05:56 min |
+| Inicio | 02:22 min |
+| Captura | <img src="assets/capitulo-02/entrevistavalentino2.png" alt="Captura de la entrevista de validación a Valentino Sandoval Paiva" width="500"/> |
+| Resumen | Durante la validación de Quadrapp, el entrevistado reconoce que la plataforma permitiría consultar la ocupación actual de los estacionamientos y anticipar posibles situaciones de saturación. Considera que la información más útil durante su turno sería conocer los espacios disponibles por zona y las predicciones de ocupación. Señala que contar con una anticipación de 30 a 60 minutos ayudaría a organizar al personal de las tranqueras y orientar a los conductores hacia otras zonas disponibles. También considera importante que, ante fallas de sensores, el sistema permita identificar la información que no está confirmada para realizar verificaciones manuales. Respecto a las funcionalidades de administración, sugiere incorporar una vista previa antes de publicar cambios en el layout, confirmaciones para las modificaciones de dispositivos y un historial de acciones. Asimismo, considera útil conocer la confiabilidad de las predicciones y los permisos asignados a los operadores. Finalmente, califica la utilidad de la vista de administración con 4 de 5 puntos y recomienda incorporar alertas cuando el estacionamiento esté próximo a llenarse y cuando existan sensores fuera de funcionamiento. |
 
 ### 7.3.3. Evaluaciones según heurísticas.
 
