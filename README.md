@@ -9116,7 +9116,7 @@ Los criterios de interacción se definieron considerando las necesidades de cada
 
 Estos criterios permiten establecer una relación directa entre los requerimientos funcionales, la arquitectura de información y los recorridos representados en los prototipos.
 
-A continuación se presenta, para cada aplicación, una captura del video y el enlace al video que demuestra y explica sus principales flujos de interacción.
+A continuación se presenta, para cada aplicación, una captura y el enlace donde se pueden revisar sus principales flujos de interacción: el video About-the-Product para la aplicación móvil y la versión desplegada para la consola web de plataforma.
 
 **Prototipo de la Aplicación móvil**
 
@@ -9128,9 +9128,11 @@ La vista de administración permite representar el monitoreo de ocupación, la c
 
 Ambas vistas mantienen una navegación adaptada a dispositivos móviles, con información organizada según las responsabilidades y necesidades de cada usuario.
 
-*[Pendiente del equipo: captura del video del prototipo de la aplicación móvil.]*
+![Captura del recorrido de la aplicación móvil en el video About-the-Product](assets/capitulo-06/prototype-mobile-video.png)
 
-Enlace: *[Pendiente del equipo]*
+*Figura: pantalla principal del conductor en el recorrido de la aplicación móvil (video About-the-Product, minuto 00:00:35).*
+
+Enlace: [https://youtu.be/MiXk_jPeWRU?t=5](https://youtu.be/MiXk_jPeWRU?t=5) (el recorrido de la vista del conductor y de la vista de administración va del minuto 00:00:05 al 00:06:10).
 
 <br>
 
@@ -9143,9 +9145,11 @@ El recorrido contempla la autenticación del administrador de plataforma, la con
 La navegación utiliza una barra lateral que permite acceder a las secciones principales y mantener visible el contexto de la operación. Los formularios organizan las actividades de aprovisionamiento mediante pasos consecutivos, facilitando la revisión de los datos y reduciendo errores durante el registro.
 
 
-*[Pendiente del equipo: captura del video del prototipo de la consola web de plataforma.]*
+![Pantalla de acceso de la consola web de plataforma](assets/capitulo-06/prototype-console-web.png)
 
-Enlace: *[Pendiente del equipo]*
+*Figura: pantalla de acceso de la consola web de plataforma desplegada en Vercel.*
+
+Enlace: [https://quadrapp-admin-web.vercel.app](https://quadrapp-admin-web.vercel.app)
 
 <br>
 
@@ -11218,7 +11222,25 @@ Durante el Sprint 2, el equipo trabajó en seis repositorios de la organización
 
 El repositorio de la Landing Page no tuvo commits en el Sprint 2. El commit de Marcia Melgarejo en los Web Services (`a7e2589`, 198 archivos) incorporó los Bounded Contexts Analytics y Notifications, y Pedro Nanfuñay lo integró en `develop` con el PR #21.
 
-*[Pendiente del equipo: capturas de los analíticos de Contributors de cada repositorio al cierre del Sprint 2]*
+![Contributors de quadrapp-backend](assets/capitulo-07/sprint2-contributors-quadrapp-backend.png)
+
+*Figura: analítico de Contributors de `quadrapp-backend` (Web Services), últimos tres meses.*
+
+![Contributors de quadrapp-frontend-mobile](assets/capitulo-07/sprint2-contributors-quadrapp-frontend-mobile.png)
+
+*Figura: analítico de Contributors de `quadrapp-frontend-mobile` (aplicación móvil), últimos tres meses.*
+
+![Contributors de quadrapp-admin-web](assets/capitulo-07/sprint2-contributors-quadrapp-admin-web.png)
+
+*Figura: analítico de Contributors de `quadrapp-admin-web` (consola web de plataforma), últimos tres meses.*
+
+![Contributors de quadrapp-edge](assets/capitulo-07/sprint2-contributors-quadrapp-edge.png)
+
+*Figura: analítico de Contributors de `quadrapp-edge` (edge), últimos tres meses.*
+
+![Contributors de quadrapp-embeddedapp](assets/capitulo-07/sprint2-contributors-quadrapp-embeddedapp.png)
+
+*Figura: analítico de Contributors de `quadrapp-embeddedapp` (nodo embebido (Wokwi)), últimos tres meses.*
 
 
 ## 7.3. Validation Interviews
