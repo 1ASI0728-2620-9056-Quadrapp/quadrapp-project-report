@@ -3912,35 +3912,6 @@ Este despliegue corresponde al prototipo. La instancia es un punto único de fal
 
 ![Deployment diagram de Quadrapp - Producción](assets/capitulo-04/c4/c4-deployment.png)
 
-
-## 4.3. Software Architecture
-## 4.1.1. Design Purpose: Tecnologías emergentes y uso de n8n
-
-**Papel de las tecnologías emergentes:**
-
-Quadrapp incorpora tecnologías emergentes que permiten mejorar la gestión de los estacionamientos universitarios y brindar información útil tanto a los conductores como a los administradores.
-
-- **Internet de las cosas (IoT):** Se utiliza para obtener información sobre la ocupación de los espacios mediante sensores instalados en el estacionamiento. Estos dispositivos permiten registrar cambios de ocupación y transmitir información actualizada al sistema.
-
-- **Analítica predictiva:** Permite procesar la información actual y los datos históricos para estimar la disponibilidad futura de los estacionamientos. De esta manera, Quadrapp puede anticipar posibles situaciones de saturación y brindar recomendaciones a los conductores según su tiempo estimado de llegada.
-
-Estas tecnologías permiten que Quadrapp no se limite a mostrar la disponibilidad actual, sino que también proporcione información anticipada para mejorar la toma de decisiones.
-
-**Uso de n8n con justificación:**
-
-Se propone utilizar **n8n** de manera hipotética para automatizar el proceso de envío de alertas cuando Quadrapp detecte una posible saturación del estacionamiento. Su participación comenzaría cuando el sistema genere un pronóstico de disponibilidad (`ForecastGenerated`).
-
-El flujo de automatización tendría las siguientes etapas:
-
-1. **Evaluar:** n8n recibe el pronóstico mediante un Webhook y verifica si la ocupación prevista supera un umbral establecido. Por ejemplo, si el Sótano 2 alcanzará el 92 % de ocupación a las 8:00 a. m. y el límite definido es 85 %.
-2. **Decidir:** Consulta la API de Quadrapp para identificar qué conductores tienen activadas las alertas para esa sede y franja horaria.
-3. **Notificar:** Envía una notificación push a los conductores correspondientes, indicando que una zona está próxima a llenarse y mostrando otras zonas con mayor disponibilidad.
-4. **Registrar:** Almacena la alerta generada, los destinatarios y el pronóstico que la originó, permitiendo evaluar posteriormente su utilidad.
-
-**Justificación:** n8n permitiría gestionar este proceso mediante un flujo visual y configurable, evitando incorporar toda la lógica de automatización directamente en el backend. Además, facilitaría modificar los umbrales, horarios y canales de notificación sin necesidad de volver a desplegar el sistema.
-
-Cabe señalar que este uso de n8n es una propuesta hipotética para el proyecto y no forma parte de la implementación actual de Quadrapp.
-
 ---
 
 
